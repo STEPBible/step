@@ -81,7 +81,12 @@ public class ColorCoderProviderImpl {
 		LOGGER.debug("Identifying grammar for [{}]", morph);
 
 		final int firstSpace = curMorph.indexOf(' ');
+		// The rest of the list, tried if the first code has no colour class.
+		// firstSpace indexes curMorph (prefix already removed), so take the
+		// remainder from curMorph, not from morph.
+		String remainingMorphs = null;
 		if (firstSpace != -1) {
+			remainingMorphs = curMorph.substring(firstSpace + 1);
 			curMorph = curMorph.substring(0, firstSpace);
 		}
 		final EntityDoc[] results = this.morphology.searchExactTermBySingleField("code", 1, curMorph);
@@ -171,9 +176,9 @@ public class ColorCoderProviderImpl {
 //			}
 //		}
 
-		if (isBlank(classes) && firstSpace != -1) {
-			// redo the same process, but with less of the string,
-			return getColorClass(morph.substring(firstSpace + 1));
+		if (isBlank(classes) && remainingMorphs != null) {
+			// redo the same process with the next code in the list
+			return getColorClass(remainingMorphs);
 		}
         return classes != null ? classes : "";
     }

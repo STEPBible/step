@@ -13,6 +13,7 @@ $ ααρων=G0002 ============================
 @FLsjUnicodeUnaccented=	
 @FLsjDefs=	
 @StrNo=	G0002
+@dStrNo=	G0002
 @AltStrongTags=	
 @STEP_LexicalTag=	G0002
 @ABNo=	 = Aaron
@@ -39,6 +40,7 @@ $ ααρων=G0002 ============================
 @StepRelatedNos2=	H0175, G1223, G0939,
 $===============================
 @StrNo=	H0006
+@dStrNo=	H0006
 @AltStrongTags=	
 @STEP_preferredTag=	H0006
 @STEPTranslit=	a.vad

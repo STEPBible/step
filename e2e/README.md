@@ -1,0 +1,66 @@
+# STEP browser tests (Playwright)
+
+End-to-end tests that drive a real browser against a running STEP server. They
+pin down how the passage view behaves today, so refactors (event delegation,
+jQuery upgrades, ES modules, XSLT changes) can be checked against them.
+
+## Running
+
+1. Start STEP locally so it serves on `http://localhost:8989` (build with
+   `mvn install -DskipTests`, then run `step-server`'s `STEPTomcatServer`).
+   The server needs the **KJV** module installed. Tests use only public-domain
+   texts.
+2. In this folder:
+
+```bash
+npm install
+npx playwright install chromium webkit   # first time only
+npm test
+```
+
+Useful variants:
+
+| Command | What it does |
+|---|---|
+| `npm run test:ui` | Interactive runner: time-travel through each step, re-run on save |
+| `npm run test:headed` | Watch the browser while tests run |
+| `npm run report` | Open the HTML report from the last run (traces + screenshots of failures) |
+| `STEP_URL=https://staging.example.org npm test` | Run against another server |
+| `STEP_DEBUG=1 npm test` | Load STEP's unminified JS files (`?debug`) instead of the minified bundle |
+| `npx playwright test --project=mobile-chromium` | Only the touch tests |
+
+## Layout
+
+- `playwright.config.ts`: three projects.
+  - `desktop-chromium` and `desktop-webkit` run `*.spec.ts` with a mouse.
+  - `mobile-chromium` runs `*.touch.spec.ts` on an Android profile. STEP detects
+    touch devices from the user agent in `start.jsp`.
+- `tests/support/fixtures.ts`:
+  - **Shared helpers:** `openPassage`, `wordsWithStrong`, and others.
+  - **An automatic check that fails any test with an uncaught JS error.**
+- `tests/strongs-hover.spec.ts`: Strong's hover highlighting, the quick
+  lexicon and click-to-focus/sidebar.
+- `tests/strongs.touch.spec.ts`: held-touch vs. short-touch behaviour.
+
+## Writing tests
+
+- **Assert on behaviour, not implementation.** Check what the user would see
+  (which words are highlighted, what the popup says), never which function ran.
+  That way the tests still hold when the code underneath is replaced.
+- **Prefer transliterations and Strong's numbers over Greek or Hebrew text in
+  assertions.** STEP's lexicon data uses polytonic accent codepoints (e.g. U+1F77
+  rather than U+03AF), so a Greek string typed on a keyboard often won't match.
+- **The `strong` attribute is a space-separated list**
+  (`"G3588 G3056 lemma.TR:ο lemma.TR:λογος"`). Use `[strong~="G3056"]` to match
+  one number.
+- **Touch needs a real held touch.** STEP ignores touches shorter than 50ms
+  (`TOUCH_DURATION`), so `locator.tap()` does nothing. Use the `touch()` helper
+  in the touch spec, which holds the touch through the DevTools protocol.
+
+## Known gaps / open questions
+
+- On a phone-width screen, a second held touch on the same word closes the
+  quick lexicon but leaves the highlight, and does not open the sidebar. It
+  isn't clear whether that's intended, so it isn't asserted yet.
+- No coverage yet for interlinear/interleaved/compare modes, notes and xref
+  popups, search, or URL routing.

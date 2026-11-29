@@ -1,0 +1,18 @@
+{
+  "name": "step-e2e",
+  "version": "1.0.0",
+  "description": "Browser tests for STEP (Playwright)",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "install-browsers": "playwright install chromium webkit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}

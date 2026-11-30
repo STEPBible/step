@@ -61,6 +61,7 @@ public class JSwordPassageServiceImplTest {
      */
     @Test
     public void testNormalize() throws NoSuchKeyException {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         final Book book = Books.installed().getBook("KJV");
 
         Key key = book.getKey("John 4");
@@ -75,6 +76,7 @@ public class JSwordPassageServiceImplTest {
      */
     @Test
     public void testColorCoding() {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         final List<LookupOption> options = new ArrayList<LookupOption>();
         options.add(LookupOption.COLOUR_CODE);
         final OsisWrapper osisText = this.jsi.getOsisText("KJV", "Gen.1.1", options, null,
@@ -87,6 +89,7 @@ public class JSwordPassageServiceImplTest {
      */
     @Test
     public void testColorCodingInterlinear() {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         final List<LookupOption> options = new ArrayList<LookupOption>();
         options.add(LookupOption.COLOUR_CODE);
         options.add(LookupOption.INTERLINEAR);
@@ -98,6 +101,7 @@ public class JSwordPassageServiceImplTest {
 
     @Test
     public void readRev12FromNrsvEsv() {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
 		// this.jsi.getOsisText("ESV_th", "Rev.12.17-18"); This line no longer works around summer of 2021.  PT
         this.jsi.getOsisText("ESV_th", "Rev.12.17");
     }
@@ -107,6 +111,7 @@ public class JSwordPassageServiceImplTest {
      */
     @Test
     public void testExpandNoGap() {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         final Key expandToFullChapter = this.jsi.expandToFullChapter("Ruth", "1", "22", Books.installed()
                 .getBook("KJV"),
                 new Verse(Versifications.instance().getVersification(Versifications.DEFAULT_V11N),
@@ -119,6 +124,7 @@ public class JSwordPassageServiceImplTest {
      */
     @Test
     public void testSingleReference() {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         final String allRefs = this.jsi.getAllReferences("Gen.1", "ESV_th");
 
         assertTrue(allRefs.contains("Gen.1.1"));
@@ -130,6 +136,7 @@ public class JSwordPassageServiceImplTest {
      */
     @Test
     public void testGetBibleBooks() {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         final JSwordMetadataServiceImpl jsi = new JSwordMetadataServiceImpl(
                 TestUtils.mockVersificationService(), null);
 
@@ -156,6 +163,7 @@ public class JSwordPassageServiceImplTest {
      */
     @Test
     public void testGetSiblingChapter() {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         org.crosswire.jsword.versification.BookName.setFullBookName(false);
 
         // previous chapter tests
@@ -189,6 +197,7 @@ public class JSwordPassageServiceImplTest {
      */
     @Test
     public void testGetPreviousRef() throws NoSuchKeyException {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         final Book book = Books.installed().getBook("KJV");
         final Key key = book.getKey("Genesis 3:17");
 
@@ -206,6 +215,7 @@ public class JSwordPassageServiceImplTest {
      */
     @Test
     public void testGetNextRef() throws NoSuchKeyException {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         final Book book = Books.installed().getBook("KJV");
         final Key key = book.getKey("Genesis 3:24");
 
@@ -223,6 +233,7 @@ public class JSwordPassageServiceImplTest {
      */
     @Test
     public void testLongHeaders() throws BookException, NoSuchKeyException, JDOMException, IOException {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         final String version = "ESV_th";
         final String ref = "Luk 4:27";
 
@@ -253,6 +264,7 @@ public class JSwordPassageServiceImplTest {
     @Test
     public void testConcurrencyIssueOnBookData() throws NoSuchKeyException, BookException,
             InterruptedException {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         final String[] names = {"KJV", "ESV_th"};
         final String ref = "Rom.1.1";
 
@@ -309,6 +321,7 @@ public class JSwordPassageServiceImplTest {
      */
     @Test
     public void testPassageShrinking() {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         assertEquals("Gen.1", this.jsi.getBookData("ESV_th", "Gen 1").getKey().getOsisRef());
         assertEquals("Gen.1", this.jsi.getBookData("ESV_th", "Gen").getKey().getOsisRef());
         assertEquals("Gen.1", this.jsi.getBookData("ESV_th", "Gen 1-50").getKey().getOsisRef());
@@ -341,6 +354,7 @@ public class JSwordPassageServiceImplTest {
      */
     @Test
     public void testReduceKeySize() throws NoSuchKeyException {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         final Versification v = Versifications.instance().getVersification("KJV");
         final Book b = Books.installed().getBook("ESV_th");
 

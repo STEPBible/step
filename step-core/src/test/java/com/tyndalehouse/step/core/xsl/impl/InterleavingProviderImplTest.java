@@ -1,5 +1,6 @@
 package com.tyndalehouse.step.core.xsl.impl;
 
+import com.tyndalehouse.step.core.utils.TestUtils;
 import com.tyndalehouse.step.core.service.jsword.JSwordVersificationService;
 import org.crosswire.jsword.book.Book;
 import org.crosswire.jsword.book.Books;
@@ -21,6 +22,7 @@ public class InterleavingProviderImplTest {
      */
     @Test
     public void testInterleavingCompareWithSameVersion() {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         final JSwordVersificationService versification = mock(JSwordVersificationService.class);
 
         when(versification.getBookFromVersion(anyString())).thenAnswer(new Answer<Book>() {

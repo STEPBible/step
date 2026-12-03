@@ -38,8 +38,10 @@ For JS or CSS-only changes you don't need a rebuild: run
 STEP_PORT=<port> scripts/run-local.sh
 ```
 
-Run it with `run_in_background` (or the `step` entry in `.claude/launch.json`
-if you have a preview tool). The script prints
+Run it as a background process so it keeps running while you work (Claude
+Code: `run_in_background`, or the `step` entry in `.claude/launch.json` with
+the preview tool; elsewhere, for example
+`nohup scripts/run-local.sh > /tmp/step-<port>.log 2>&1 &`). The script prints
 `Starting STEP on http://localhost:<port>` and Tomcat logs follow. Startup takes
 about 5–15 s.
 
@@ -58,9 +60,11 @@ You should see `{"time":…,"searchType":"PASSAGE"…`. If you see
 
 ## 5. Look at it
 
-Open `http://localhost:<port>/?debug` in the browser tool (source JS), then
-`http://localhost:<port>/` (minified, what users get). Check the console for
-errors. For UI work, also check a mobile-width viewport (about 375px).
+If you have a browser tool, open `http://localhost:<port>/?debug` (source JS),
+then `http://localhost:<port>/` (minified, what users get). Check the console
+for errors. For UI work, also check a mobile-width viewport (about 375px).
+Without a browser, rely on the REST checks above and tell the user which
+pages to look at.
 
 ## 6. Clean up
 

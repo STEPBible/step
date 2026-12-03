@@ -125,13 +125,22 @@ Notes:
 
 ## Agent tooling
 
-- `.claude/skills/run-step`: build, launch and smoke-test the app (port
-  selection for worktrees included).
-- `.claude/skills/frontend-change`: checklist for any UI, JS, CSS, JSP or
-  string change.
-- `.claude/launch.json`: preview-server configs (`step` on 8989,
-  `step-alt-port` on 8990) that wrap `scripts/run-local.sh`.
+This file is the single source of guidance for every agent (Codex, Claude
+Code, Cursor, Copilot, and so on). Tool-specific files only point here.
+
+- Skills live in `.agents/skills/` (read by Codex and other tools that follow
+  the Agent Skills convention). `.claude/skills` is a symlink to it for Claude
+  Code. If your tool doesn't load skills, read the `SKILL.md` files directly:
+  - `run-step`: build, launch and smoke-test the app (port selection for
+    worktrees included).
+  - `frontend-change`: checklist for any UI, JS, CSS, JSP or string change.
 - `CLAUDE.md` just imports this file. Put shared guidance here, not there.
+- `.claude/launch.json`: Claude Code preview-server configs (`step` on 8989,
+  `step-alt-port` on 8990) that wrap `scripts/run-local.sh`.
+- Sandboxed agents (for example Codex with network off) can't download Maven
+  dependencies, and may not be able to start a server on a port. The first
+  build needs network access; after that, `mvn -o install -DskipTests` builds
+  offline.
 
 ## Where things are
 

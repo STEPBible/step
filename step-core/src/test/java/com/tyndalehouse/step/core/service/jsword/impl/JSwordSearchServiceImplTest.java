@@ -35,6 +35,7 @@ public class JSwordSearchServiceImplTest {
      */
     @Before
     public void setUp() {
+        TestUtils.assumeBiblesInstalled("ESV_th", "KJV");
         final JSwordVersificationService mockVersificationService = TestUtils.mockVersificationService();
         final PassageOptionsValidationService mockOptionsService = mock(PassageOptionsValidationService.class);
         when(mockOptionsService.getAvailableFeaturesForVersion(any(String.class), any(List.class), any(String.class), any(InterlinearMode.class)))

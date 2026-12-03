@@ -5,6 +5,8 @@ import com.tyndalehouse.step.core.data.entities.impl.TestEntityManager;
 import com.tyndalehouse.step.core.service.helpers.VersionResolver;
 import com.tyndalehouse.step.core.service.jsword.JSwordVersificationService;
 import com.tyndalehouse.step.core.service.jsword.impl.JSwordVersificationServiceImpl;
+import org.crosswire.jsword.book.Books;
+import org.junit.Assume;
 import org.mockito.invocation.InvocationOnMock;
 import org.mockito.stubbing.Answer;
 
@@ -21,6 +23,21 @@ public final class TestUtils {
      */
     private TestUtils() {
         // no op
+    }
+
+    /**
+     * Skips the calling test (rather than failing it) unless every given Bible
+     * module is installed. Some tests read real module text through JSword;
+     * they run on machines that have the modules (e.g. ESV_th, which is
+     * licensed) and are skipped in CI, which has none.
+     *
+     * @param initials the module initials, e.g. "ESV_th", "KJV"
+     */
+    public static void assumeBiblesInstalled(final String... initials) {
+        for (final String initial : initials) {
+            Assume.assumeTrue("Bible module " + initial + " is not installed",
+                    Books.installed().getBook(initial) != null);
+        }
     }
 
     /**

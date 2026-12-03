@@ -50,6 +50,7 @@ public class SearchServiceImplTest {
      */
     @Test
     public void testSubjectSearch() {
+        TestUtils.assumeBiblesInstalled("ESV_th");
 
         final SearchResult searchSubject = this.searchServiceUnderTest.search(
                 new SearchQuery("sh=elijah", new String[]{"ESV_th"}, "false", 0, 1, 1, null));
@@ -65,6 +66,7 @@ public class SearchServiceImplTest {
 
     @Test
     public void testLuceneScope() {
+        TestUtils.assumeBiblesInstalled("ESV_th", "OSHB");
         System.out.println(this.subjects.getLuceneScopeFragment(new String[]{"OSHB"}));
         System.out.println(this.subjects.getLuceneScopeFragment(new String[]{"OSHB", "ESV_th"}));
         final String luceneScopeFragment = this.subjects.getLuceneScopeFragment(new String[]{"OSHB"});
@@ -78,6 +80,7 @@ public class SearchServiceImplTest {
 
     @Test
     public void testExpandingToLucene() {
+        TestUtils.assumeBiblesInstalled("ESV_th");
         assertEquals("+(expandedReferences:Matt.*)", this.subjects.getLuceneInputReferenceRestriction("ESV_th", "Mat").getValue());
         assertEquals("+(expandedReferences:Matt.1.*)", this.subjects.getLuceneInputReferenceRestriction("ESV_th", "Mat 1").getValue());
         assertEquals("+(expandedReferences:Matt.1.1)", this.subjects.getLuceneInputReferenceRestriction("ESV_th", "Mat 1:1").getValue());

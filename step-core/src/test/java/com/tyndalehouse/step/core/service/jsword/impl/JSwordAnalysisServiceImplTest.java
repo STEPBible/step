@@ -27,6 +27,7 @@ public class JSwordAnalysisServiceImplTest {
 
     @Test
     public void testExpand() throws NoSuchKeyException {
+        TestUtils.assumeBiblesInstalled("ESV_th");
         JSwordAnalysisServiceImpl impl = new JSwordAnalysisServiceImpl(TestUtils.mockVersificationService(), null, null);
 
         //normal use cases

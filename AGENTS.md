@@ -1,0 +1,156 @@
+# AGENTS.md
+
+Guidance for AI coding agents (and humans) working in this repository. Read this
+first, then the docs it links to as needed.
+
+## What this is
+
+STEP (Scripture Tools for Every Person, stepbible.org) is a free Bible study tool.
+One codebase ships as:
+
+- **Website:** a WAR on Tomcat, at www.stepbible.org.
+- **STEP Desktop:** an install4j installer that runs embedded Tomcat on the
+  user's machine and opens their browser at `http://localhost:8989`.
+
+The backend is Java 8 (Guice, Lucene 3, JSword for reading SWORD Bible modules,
+XSLT for rendering). The frontend is server-rendered JSP plus jQuery 1.10,
+Backbone and RequireJS, on Bootstrap 3. Everything builds with Maven.
+
+## Repo map
+
+| Path | What it is |
+|---|---|
+| `step-core/` | Most logic: services, JSword wrapper, Lucene search, XSLT, Guice bindings, **all i18n bundles** (`src/main/resources/*Bundle.properties`) |
+| `step-core-data/` | Static data files (lexicons, tagging, etc.) that get indexed |
+| `step-web/` | WAR: REST controllers (`com.tyndalehouse.step.rest.controllers`), JSPs, and all JS/CSS (`src/main/webapp`) |
+| `step-server/` | `STEPTomcatServer`, the embedded Tomcat launcher used by the desktop app and local dev |
+| `step-build/` | Shared build config |
+| `step-packages`, `step-war-precompiled`, `step-assembly` | Desktop/installer packaging (profile `standalone-install`) |
+| `step-tools`, `step-test`, `step-web-test` | Not in the default build (commented out in root `pom.xml`); legacy |
+| `tools/bespoke_osis2mod/` | Vendored C tooling for building modules. Don't touch it unless asked |
+| `docs/step-core-docs`, `docs/step-tools-docs` | Generated Javadoc. Don't edit by hand |
+| `docs/development/` | Developer docs: [setup](docs/development/setup.md), [architecture](docs/development/architecture.md), [making changes](docs/development/making-changes.md) |
+
+## Build, run, test
+
+Prerequisites: **JDK 8** (not newer), Maven, a locally built **JSword**, and
+installed **Bible modules**. One-time setup is in
+[docs/development/setup.md](docs/development/setup.md).
+
+```bash
+# Build everything (about 15s once dependencies are cached). Makes step-web/target/step-web
+JAVA_HOME=<jdk8> mvn install -DskipTests
+
+# Run on http://localhost:8989 (finds JDK 8 itself; STEP_PORT=8990 for another port)
+scripts/run-local.sh
+
+# Smoke test: should return JSON for John 3
+curl -s 'http://localhost:8989/rest/search/masterSearch/version=ESV|reference=John.3' | head -c 200
+
+# Unit tests
+mvn test -pl step-core
+mvn test -pl step-core -Dtest=SomeClassTest
+```
+
+Notes:
+
+- **Maven 3.9+ and `minify-maven-plugin`:** if the build fails there with a
+  missing plexus class, your branch predates the plexus-utils fix in the root
+  `pom.xml` ([STEPBible/step#432](https://github.com/STEPBible/step/pull/432)).
+  Rebase on `master`, or use Maven 3.8.x. Don't commit a local workaround.
+- **Test failures you didn't cause:** if a test fails, check whether it also
+  fails on a clean `master`. If it does, report it rather than fixing it as part
+  of unrelated work. Older `master` had three failing step-core tests
+  (`LoaderTest`, `ColorCoderProviderImplTest`), and tests that need installed
+  Bible modules failed without them. If `.github/workflows/java-tests.yml`
+  exists, CI runs `mvn verify` on every PR. Treat it as the source of truth.
+- **`mvn test` after `install` can leave `step-web/target/step-web` half-built**
+  (the minified bundles still contain `STEP_SERVER_VERSION_TOKEN`). Re-run
+  `mvn install -DskipTests` before serving it again.
+- **After changing any dependency version, run `mvn clean install`.** The exploded
+  WAR otherwise keeps old jars next to the new ones, and REST calls fail with
+  `NoSuchMethodError`.
+
+## The front-end dev loop
+
+- Open **`http://localhost:8989/?debug`**. Without `?debug` the page loads the
+  minified bundles (`js/step.*.min.js`), which the Maven build makes. With it,
+  `start.jsp` loads each source file separately.
+- After editing JS or CSS in `step-web/src/main/webapp`, run
+  `scripts/sync-webapp.sh` (or `--watch`) and reload. This copies source into the
+  served exploded WAR without a rebuild.
+- JSP, SCSS, `html/` or Java changes need `mvn install -DskipTests` (add
+  `-pl step-web` if only step-web changed) and a server restart.
+- The server serves the checkout it was started from. In a git worktree, start
+  your own server on another port (`STEP_PORT=8990 scripts/run-local.sh`), or
+  your changes won't show.
+
+## Rules that are easy to get wrong
+
+1. **New JS files must be registered twice:** in the `?debug` script list in
+   `step-web/src/main/webapp/start.jsp`, and in a `minify-maven-plugin`
+   execution in `step-web/pom.xml`. Otherwise production (minified) or debug
+   breaks. Lazily loaded modules also go in `js/require_config.js` and
+   `js/require_config_dev.js`. See [making changes](docs/development/making-changes.md#adding-a-javascript-file).
+2. **Minification renames some identifiers by regex.** `step-web/pom.xml`
+   (`replacer` executions `remove-const`, `remove-const2`) rewrites names like
+   `goToPassage(`, `doFonts(` and `C_*` constants inside `*.min.js`. Don't add
+   identifiers that collide with those tokens, and check any rename against
+   that list. Always test without `?debug` before finishing a front-end change.
+3. **i18n:** add user-visible strings to the **English base bundle only**
+   (`step-core/src/main/resources/InteractiveBundle.properties` for JS,
+   `HtmlBundle.properties` for JSPs, `ErrorBundle.properties` for errors).
+   Translations (`*_xx.properties`) come from Crowdin, so never edit them by
+   hand. JS reads keys as `__s.key_name`.
+4. **Java 8 and ES5.** Java code must compile at source level 1.8: no `var`,
+   records, `List.of`, text blocks, and so on. The desktop installer bundles a
+   Java 8 JRE. Browser JS must be ES5: no arrow functions, `let`/`const`,
+   classes or template literals. The build minifies it with YUI Compressor.
+5. **Performance on poor networks matters.** Many users are on slow or metered
+   connections. Don't add CDN dependencies, large libraries or web fonts
+   casually. Assets must ship inside the WAR, because the desktop app is offline.
+6. **Don't bump versions.** `<version>` in the poms is changed by maintainers at
+   release time ("Update version …" commits).
+7. **Don't commit** `.idea/`, `target/`, local `pom.xml` workarounds, or any
+   setup password (`-Dstep.setup.password`).
+8. **Bible text and module licensing.** Some modules (ESV, NIV, …) are licensed.
+   Never commit module files, indexes or copied Bible text beyond short test
+   fixtures.
+
+## Making changes
+
+- Branch from `master`. PRs target `master` on `STEPBible/step` and are
+  squash-merged with short descriptive titles.
+- Keep diffs focused. This is a long-lived codebase with mixed tabs and spaces
+  and older styles, so match the surrounding file and don't reformat code you
+  aren't changing.
+- Verify behaviour in the running app, not just compilation. For UI work, check
+  `?debug` and the minified page, and a narrow (mobile) viewport.
+- Recipes for common changes (new REST endpoint, new JS file, new string, CSS
+  edits) are in [docs/development/making-changes.md](docs/development/making-changes.md).
+
+## Agent tooling
+
+- `.claude/skills/run-step`: build, launch and smoke-test the app (port
+  selection for worktrees included).
+- `.claude/skills/frontend-change`: checklist for any UI, JS, CSS, JSP or
+  string change.
+- `.claude/launch.json`: preview-server configs (`step` on 8989,
+  `step-alt-port` on 8990) that wrap `scripts/run-local.sh`.
+- `CLAUDE.md` just imports this file. Put shared guidance here, not there.
+
+## Where things are
+
+- REST: `GET /rest/<name>/<method>/<arg1>/<arg2>…` calls `<Name>Controller.<method>(arg1, arg2…)`
+  in `step-web/.../rest/controllers`. See [architecture](docs/development/architecture.md#request-flow).
+- Passage rendering: `step-core/.../service/jsword/impl/JSwordPassageServiceImpl.java`
+  plus the XSLTs next to it in `step-core/src/main/resources/com/tyndalehouse/step/core/service/jsword/impl/*.xsl`.
+- Search: `step-core/.../service/impl/SearchServiceImpl.java` and `service/search/`.
+- Main page: `step-web/src/main/webapp/start.jsp`. Client router:
+  `js/backbone/step_router.js`. Views: `js/backbone/views/`.
+- Styles: SCSS in `step-web/src/main/webapp/scss/` (compiled into
+  `step-template.css` by the build) and plain CSS in `css/`.
+- Config: `step-core/src/main/resources/step.core.properties`. Runtime flags
+  (`-Dstep.*`) are listed in [setup](docs/development/setup.md#system-properties).
+- Bible data on disk: `~/Library/Application Support/{Sword,JSword}` (macOS),
+  `~/.sword` and `~/.jsword` (Linux), `%APPDATA%\{Sword,JSword}` (Windows).

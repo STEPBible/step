@@ -18,3 +18,8 @@ bin
 *-SNAPSHOT*.min.js
 .sass-cache/
 .DS_Store
+
+# Claude Code / agent local state (shared config in .claude/ is committed)
+.claude/worktrees/
+.claude/settings.local.json
+.claude/run-step.sh

@@ -30,7 +30,13 @@ The following tools, technologies, frameworks and libraries are used by the proj
 - SLF4J (for logging)
 
 # Documentation
-[**Developer's Guide**](https://stepweb.atlassian.net/wiki/spaces/TYNSTEP/pages)<br><br>
+**Getting started as a developer**
+- [Development setup](./docs/development/setup.md): JDK 8, JSword, Bible data, build and run
+- [Architecture](./docs/development/architecture.md): how the modules, REST layer, JSword/XSLT and front end fit together
+- [Making changes](./docs/development/making-changes.md): recipes for endpoints, JS files, strings, styles
+- [AGENTS.md](./AGENTS.md): condensed guide and project rules (also read by AI coding agents)
+
+The older [Confluence developer guide](https://stepweb.atlassian.net/wiki/spaces/TYNSTEP/pages) has more history but is out of date in places.<br><br>
 **STEP Code Documentation**
 - [step.core code documentation](./docs/step-core-docs/)
 - [step.tools code documentation](./docs/step-tools-docs/)

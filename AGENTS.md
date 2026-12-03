@@ -54,16 +54,10 @@ mvn test -pl step-core -Dtest=SomeClassTest
 
 Notes:
 
-- **Maven 3.9+ and `minify-maven-plugin`:** if the build fails there with a
-  missing plexus class, your branch predates the plexus-utils fix in the root
-  `pom.xml` ([STEPBible/step#432](https://github.com/STEPBible/step/pull/432)).
-  Rebase on `master`, or use Maven 3.8.x. Don't commit a local workaround.
-- **Test failures you didn't cause:** if a test fails, check whether it also
-  fails on a clean `master`. If it does, report it rather than fixing it as part
-  of unrelated work. Older `master` had three failing step-core tests
-  (`LoaderTest`, `ColorCoderProviderImplTest`), and tests that need installed
-  Bible modules failed without them. If `.github/workflows/java-tests.yml`
-  exists, CI runs `mvn verify` on every PR. Treat it as the source of truth.
+- **CI** (`.github/workflows/java-tests.yml`) builds JSword and runs
+  `mvn verify` on every PR, so the unit tests must pass. Tests that need
+  installed Bible modules skip themselves when the modules are missing
+  (`TestUtils.assumeBiblesInstalled`). If you add one, use that too.
 - **`mvn test` after `install` can leave `step-web/target/step-web` half-built**
   (the minified bundles still contain `STEP_SERVER_VERSION_TOKEN`). Re-run
   `mvn install -DskipTests` before serving it again.
@@ -111,7 +105,7 @@ Notes:
    casually. Assets must ship inside the WAR, because the desktop app is offline.
 6. **Don't bump versions.** `<version>` in the poms is changed by maintainers at
    release time ("Update version …" commits).
-7. **Don't commit** `.idea/`, `target/`, local `pom.xml` workarounds, or any
+7. **Don't commit** `.idea/`, `target/`, or any
    setup password (`-Dstep.setup.password`).
 8. **Bible text and module licensing.** Some modules (ESV, NIV, …) are licensed.
    Never commit module files, indexes or copied Bible text beyond short test

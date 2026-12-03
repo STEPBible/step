@@ -18,7 +18,7 @@ scripts/run-local.sh                              # http://localhost:8989/?debug
 | Tool | Version | Notes |
 |---|---|---|
 | JDK | **8** | Newer JDKs don't work. The desktop installer bundles a Java 8 JRE. |
-| Maven | 3.8.x (or 3.9+ with a workaround, see below) | |
+| Maven | 3.x | |
 | Git | any | |
 | STEP Desktop | latest | Only used to install Bible modules and indexes. See step 4. |
 | IntelliJ IDEA | optional | Community Edition is fine. |
@@ -48,13 +48,6 @@ export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64   # Ubuntu
 - macOS: `brew install maven`
 - Linux: `sudo apt install maven`
 - Windows: download from maven.apache.org and add `bin` to `PATH`.
-
-**Maven 3.9+ and minify-maven-plugin.** Maven 3.9 stopped putting
-`plexus-utils` on plugin classpaths, and `minify-maven-plugin` 1.6 needs it.
-The build fails during `step-web`'s `generate-resources` phase.
-[STEPBible/step#432](https://github.com/STEPBible/step/pull/432) fixes this by
-adding `plexus-utils` as a plugin dependency in the root `pom.xml`. If your
-checkout doesn't have that yet, pull the latest `master` or use Maven 3.8.x.
 
 ## 2. Get the code
 
@@ -215,7 +208,6 @@ All are optional. Pass them with `STEP_OPTS="..."` to `scripts/run-local.sh`.
 | Symptom | Cause and fix |
 |---|---|
 | `Could not find artifact org.crosswire:jsword:1.6.8-SNAPSHOT` | JSword isn't built. Run `mvn install` in the jsword checkout (step 3). |
-| Build fails in `minify-maven-plugin` with a `NoClassDefFoundError` for plexus classes | Maven 3.9+. See [Maven](#maven). |
 | `UnsupportedClassVersionError`, or odd compile errors | Not running on JDK 8. Check `mvn -v`. |
 | Server exits at once with no error | Port in use (`lsof -iTCP:8989 -sTCP:LISTEN`). `run-local.sh` checks for this. |
 | REST calls return `errorMessage`, or `NoSuchMethodError` in the log | Stale jars in the exploded WAR. Run `mvn clean install -DskipTests`. |

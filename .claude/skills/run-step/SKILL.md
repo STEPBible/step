@@ -26,10 +26,6 @@ JAVA_HOME=<jdk8> mvn install -DskipTests          # add `clean` if dependency ve
 ```
 
 - JDK 8 on macOS: `$(/usr/libexec/java_home -v 1.8)`, or look under `~/.jdks/`.
-- If the build fails in `minify-maven-plugin` on Maven 3.9+, the branch
-  predates the plexus-utils fix (STEPBible/step#432). Rebase on `master` if it
-  has landed. Otherwise apply that PR's `pom.xml` change locally, build, then
-  `git checkout pom.xml`. Never commit the workaround as part of other work.
 - If `org.crosswire:jsword:1.6.8-SNAPSHOT` can't be found, JSword needs
   building (setup.md step 3). Tell the user rather than guessing.
 

@@ -13,8 +13,7 @@ Recipes for common kinds of change. They assume you've done the
    - Java, JSP or SCSS: `mvn install -DskipTests`, then restart the server.
    - JS or CSS only: `scripts/sync-webapp.sh` and reload `/?debug`.
    - Run the unit tests for the module you touched (`mvn test -pl step-core`).
-     If something fails that you didn't touch, see
-     [AGENTS.md](../../AGENTS.md#build-run-test).
+     CI runs `mvn verify` on every PR.
 4. Check it in the browser:
    - `http://localhost:8989/?debug` (source JS)
    - `http://localhost:8989/` after a full `mvn install` (minified JS, which is
@@ -141,7 +140,6 @@ names, and always test the minified build.
 ## Things not to commit
 
 - `.idea/`, `*.iml` and `target/` (already in `.gitignore`)
-- local workarounds in `pom.xml` (such as the Maven 3.9 fix before it lands)
 - setup passwords or other secrets
 - Bible module files, indexes, or more than short fixture snippets of licensed
   Bible text

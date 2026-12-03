@@ -58,5 +58,4 @@ Background: `docs/development/architecture.md` (front-end section) and
 3. Load `/` (minified) with no console errors, and exercise the change again.
 4. Check a narrow viewport (about 375px) and, if text layout changed, an RTL
    passage (for example `?q=version=OHB|reference=Gen.1`).
-5. Check that the diff contains no `target/` files and no stray `pom.xml`
-   workaround.
+5. Check that the diff contains no `target/` files.

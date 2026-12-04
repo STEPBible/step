@@ -274,7 +274,7 @@ var ExamplesView = Backbone.View.extend({
 				'</div>' +
 			'</div>' +
 			'<div class="text-muted step-copyright">' +
-				'<span>&copy; <a href="https://stepbibleguide.blogspot.com/p/copyrights-licences.html" target="_blank">STEPBible</a> - 2024</span>' +
+				'<span>&copy; <a href="https://stepbibleguide.blogspot.com/p/copyrights-licences.html" target="_blank">STEPBible</a> - ' + new Date().getFullYear() + '</span>' +
 			'</div>' +
 		'</div>'
 	),

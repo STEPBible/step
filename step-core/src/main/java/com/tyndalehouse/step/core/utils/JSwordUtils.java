@@ -130,23 +130,30 @@ public final class JSwordUtils {
             v.setQuestionable(b.isQuestionable());
             v.setCategory(b.getBookCategory().name());
             final Language language = b.getLanguage();
+            String langCode = language.getCode();
             if (language != null) {
-                v.setLanguageCode(language.getCode());
+                v.setLanguageCode(langCode);
 
-                final Locale versionLanguage = new Locale(language.getCode());
+                final Locale versionLanguage = new Locale(langCode);
 
                 if (versionLanguage != null) {
                     final String displayLanguage = versionLanguage.getDisplayLanguage(userLocale);
-                    if(language.getCode() != null && language.getCode().equals(displayLanguage)) {
-                        v.setLanguageName(Languages.AllLanguages.getName(displayLanguage));   
-                    } else {
+                    if(langCode != null && langCode.equals(displayLanguage)) {
+                        String langNameFromJava = Languages.AllLanguages.getName(displayLanguage);
+                        v.setLanguageName(langNameFromJava);
+                        if (langNameFromJava.equals(langCode)) {
+                            String langNameFromJSword = language.getName();
+                            if (!langNameFromJSword.equals(langCode))
+                                v.setLanguageName(langNameFromJSword);
+                            else
+                                System.out.println("Language code is not defined in Java or JSword, define it in JSword Bible: " + v.getName() + " code: " + v.getLanguageCode() + " name " + v.getLanguageName() + " jsword language name: " + language.getName());
+                        }
+                    } else
                         v.setLanguageName(displayLanguage);
-                    }
                 }
                 //also get the original language name
                 v.setOriginalLanguage(versionLanguage.getDisplayLanguage(versionLanguage));
             }
-
 
             if (v.getLanguageCode() == null || v.getLanguageName() == null) {
                 v.setLanguageCode(userLocale.getLanguage());

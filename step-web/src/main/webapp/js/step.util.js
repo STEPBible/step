@@ -4395,7 +4395,7 @@ step.util = {
 			"Gbagyi", // gbr
 			"Geez", // gez
 			"Gwak",
-			"gyz", // Geji
+			"Gyaazi", // gyz (Geji)
 			"Hausa", // ha
 			"Hwana",
 			"Igbo", // ig
@@ -4586,6 +4586,7 @@ step.util = {
 			"Golin", // gvf
 			"Guhu-Samane", // ghs
 			"Gwahatike", // dah
+			"Gyaazi", // gyz (Geji)
 			"Halia", // hla
 			"Hanga_Hundi", // wos
 			"Hiri_Motu", // hmo

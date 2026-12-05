@@ -4434,7 +4434,7 @@ step.util = {
 			"Swahili__individual_language_", // swh
 			"Tswana", // tn
 			"Twi", // tw
-			"tyy",
+			"Tiyaa",
 			"Warji",
 			"Wumbvu",
 			"Yiwom",
@@ -4789,8 +4789,7 @@ step.util = {
 			"Thai", // th
 			"Uma", // ppk
 			"Vietnamese", // vi
-//			"Zou", // zom - might not exist May 20, 2024
-			"zo",
+			"Zou", // zom
 			"English", // en
 			"French", // fr
 			"Spanish", // es

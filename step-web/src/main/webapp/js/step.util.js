@@ -4466,6 +4466,7 @@ step.util = {
 			"Japanese", //ja
 			"Chinese", // zh
 			"Chinese__Literary",
+			"Literary_Chinese",
 			"Korean", // ko
 //			"Mongolian", // mn - might not exist May 20, 2024
 			"English" // en
@@ -4536,7 +4537,8 @@ step.util = {
 			"Ukrainian", // uk
 			"Uzbek__Northern",
 			"Vlaams",
-			"Welsh" // cy
+			"Welsh", // cy
+			"West_Flemish"
 		];
 		var oceania_lang = [
 			"Abau", //  aau

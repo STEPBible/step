@@ -79,6 +79,7 @@ var PickBibleView = Backbone.View.extend({
 		  '<option value="oceania">Oceania</option>' +
 		  '<option value="south_asia">South Asia</option>' +
 		  '<option value="western_asia">Western Asia</option>' +
+          '<option value="central_and_north_asia">Central and North Asia</option>' +
 		'</select>' +
         '<div class="tab-content">' +
         '<div class="tab-pane" id="bibleList">' +

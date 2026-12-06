@@ -4388,6 +4388,7 @@ step.util = {
 			"Boghom",
 			"Cakfem-Mushere",
 			"Cibak",
+			"Coptic", // cop
 			"Efutop",
 			"Ewe",  // ee
 			"Fyam",
@@ -4448,8 +4449,8 @@ step.util = {
 		var americas_lang = [
 			"Achi", // acr
 			"Beaver", // bea
-			"Caló", // rmq
 			"Cherokee", // chr
+			"Chortí", // caa
 			"English", // en
 //			"Haitian", // ht - might not exist May 20, 2024
 			"Haitian_Creole",
@@ -4478,8 +4479,7 @@ step.util = {
 			"Bashkir",
 //			"Breton", // br - might not exist May 20, 2024
 			"Bulgarian", // bg
-			"Buriat__Russia",
-			"Ch", // Seems to be available on www, but not on dev Dec 5, 2026
+			"Caló", // rmq
 			"Chechen",
 			"Chuvash",
 			"Crimean_Turkish",
@@ -4505,9 +4505,6 @@ step.util = {
 			"Irish", // ga
 			"Italian", // it
 			"Kalmyk",
-			"Kara-Kalpak", // Central Asia
-			"Khakas", // Asian Russia
-			"Khanty",
 			"Kumyk",
 			"Latin", // la
 			"Latvian", // lv
@@ -4522,23 +4519,31 @@ step.util = {
 			"Portuguese", // pt
 			"Romanian", // ro
 			"Russian", // ru
-			"Sakha",
 			"Scottish_Gaelic", // gd
 			"Serbian", // sr
 			"Slovak",
 			"Slovenian", // sl
-			"Southern_Altai",
 			"Spanish", // es
 			"Swedish", // sv
 			"Tabassaran",
 			"Tatar",
 			"Turkish",
-			"Tuvinian",
 			"Ukrainian", // uk
-			"Uzbek__Northern",
-			// "Vlaams", Not on www and dev Dec 5, 2026
+			"Vlaams", // Not on www and dev Dec 5, 2026
 			"Welsh", // cy
 			"West_Flemish"
+		];
+		var central_and_north_asia_lang = [
+			"Buriat__Russia",
+			"Kara-Kalpak", // Central Asia
+			"Khakas", // Asian Russia
+			"Khanty",
+			"Ossetic",
+			"Sakha",
+			"Southern_Altai",
+			"Turkmen",
+			"Tuvinian",
+			"Uzbek__Northern"
 		];
 		var oceania_lang = [
 			"Abau", //  aau
@@ -4567,7 +4572,6 @@ step.util = {
 			"Awa__Papua_New_Guinea_", // awb
 			"Awara", // awx
 			"Awiyaana", // auy
-			"Bambam", // ptu
 			"Barai", // bbb
 			"Bargam", // mlp
 			"Bariai", // bch
@@ -4586,8 +4590,8 @@ step.util = {
 			"Bukiyip", // ape
 			"Bunama", // bdd
 			"Bwanabwana", // tte
+			"Ch", // Seems to be available on www, but not on dev Dec 5, 2026
 			"Chamorro", // ch
-			"Chortí", // caa
 			"Chuave", // cjv
 			"Dadibi", // mps
 			"Daga", // dgz
@@ -4610,7 +4614,6 @@ step.util = {
 			"Golin", // gvf
 			"Guhu-Samane", // ghs
 			"Gwahatike", // dah
-			"Gyaazi", // gyz (Geji)
 			"Halia", // hla
 			"Hanga_Hundi", // wos
 			"Hiri_Motu", // hmo
@@ -4781,22 +4784,22 @@ step.util = {
 			"Kannada", // kan
 			// "Kurdish__Central", Not on dev and www, Dec 5, 2026
 			"Kurumba__Mullu", // kpb
-			"Mal",
 			"Marathi", // mar
+			"Marma",
+			"Malayalam", // ml
 			"Nepali", // nep
 			"Nepali__individual_language_",
 			"Oriya", // ori
 			"Panjabi", // pan
-			"Persian", // fa
-			"Persian__Iranian", // pes
 			"Sanskrit",
 			"Tamil", // tam
-			"Tausug",
+
 			"Telugu", // tel
 			"Urdu", // ur
 			"English" // en
 		];
 		var southeast_asia_lang = [
+			"Bambam", // ptu
 			"Burmese", // my
 			"Cebuano", // ceb
 			"Central_Khmer", // khm
@@ -4807,11 +4810,12 @@ step.util = {
 			"Karen__S_gaw",
 			"Karen__Yintale",
 			"Kayah__Eastern",
-			"Marma",
-			"Malayalam", // ml
+			"Mal",
+
 //			"Orya", // ury - might not exist May 20, 2024
 			"Sama__Central", // sml
 			"Tagalog", // tl
+			"Tausug",
 			"Thai", // th
 			"Uma", // ppk
 			"Vietnamese", // vi
@@ -4833,7 +4837,7 @@ step.util = {
 			"Hebrew", // he
 			"Hebrew__Ancient", // hbo
 			"Syriac", // syr
-//			"Turkish", // tr - might not exist May 20, 2024
+			"Turkish",
 			"Turkmen",
 			"English" // en
 		];
@@ -4845,7 +4849,7 @@ step.util = {
             $('.langUL').show();
 			var tmp = confirm("Make sure you run this in the All languages tab.");
             arrayToProcess = africa_lang.concat(americas_lang).concat(east_asia_lang).concat(europe_lang).concat(oceania_lang)
-                .concat(south_asia_lang).concat(southeast_asia_lang).concat(western_asia_lang);
+                .concat(south_asia_lang).concat(southeast_asia_lang).concat(western_asia_lang).concat(central_and_north_asia_lang);
 			var allNotFound = ""
 			for (var i = 0; i < arrayToProcess.length; i++) {
 				if ($('.ul_' + arrayToProcess[i]).length == 0) {
@@ -4873,6 +4877,7 @@ step.util = {
                 else if (geo === "oceania") arrayToProcess = oceania_lang;
                 else if (geo === "south_asia") arrayToProcess = south_asia_lang;
                 else if (geo === "western_asia") arrayToProcess = western_asia_lang;
+				else if (geo === "central_and_north_asia") arrayToProcess = central_and_north_asia_lang;
                 $('.langSpan').hide();
                 $('.langBtn').hide();
                 $('.langUL').hide();

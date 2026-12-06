@@ -4472,9 +4472,16 @@ step.util = {
 		];
 		var europe_lang = [
 			"Albanian", // sq
+			"Avaric",
 			"Basque", // eu
+			"Bashkir",
 //			"Breton", // br - might not exist May 20, 2024
 			"Bulgarian", // bg
+			"Buriat__Russia",
+			"Ch", //Verify to delete
+			"Chechen",
+			"Chuvash",
+			"Crimean_Turkish",
 			"Church_Slavic", // cu
 			"Croatian", // hr
 			"Czech", // cs
@@ -4487,6 +4494,7 @@ step.util = {
 //			"Faroese", // fo - might not exist May 20, 2024
 			"Finnish", // fi
 			"French", // fr
+			"Gagauz",
 			"German", // de
 			"Gothic", // got
 			"Greek", // el
@@ -4495,24 +4503,38 @@ step.util = {
 			"Icelandic", // is
 			"Irish", // ga
 			"Italian", // it
+			"Kalmyk",
+			"Kara-Kalpak", // Central Asia
+			"Khakas", // Asian Russia
+			"Khanty",
+			"Kumyk",
 			"Latin", // la
 			"Latvian", // lv
-			"Lithuanian", // lt
+			"Lezghian",
+			"Lithuanian", // verify to delete
 			"Manx", // gv
+			"Nogai",
 			"Norwegian_Bokmål", // nb
 			"Norwegian_Nynorsk", // nn
+			"Ossetic",
 			"Polish", // pl
 			"Portuguese", // pt
 			"Romanian", // ro
 			"Russian", // ru
+			"Sakha",
 			"Scottish_Gaelic", // gd
 			"Serbian", // sr
 			"Slovak",
 			"Slovenian", // sl
+			"Southern_Altai",
 			"Spanish", // es
 			"Swedish", // sv
+			"Tabassaran",
+			"Tatar",
 			"Turkish",
+			"Tuvinian",
 			"Ukrainian", // uk
+			"Uzbek__Northern",
 			"Vlaams",
 			"Welsh" // cy
 		];
@@ -4750,21 +4772,22 @@ step.util = {
 		];
 		var south_asia_lang = [
 			"Assamese", // asm
-			"Bangla",
 			"Bengali", // ben
 			"Chhattisgarhi", // hne
 			"Gujarati", // guj
 			"Hindi", // hi
 			"Kannada", // kan
-			"Kurdish__Central", // ckb
+			"Kurdish__Central", // verify to delete
 			"Kurumba__Mullu", // kpb
 			"Mal",
 			"Marathi", // mar
 			"Nepali", // nep
+			"Nepali__individual_language_",
 			"Oriya", // ori
 			"Panjabi", // pan
 			"Persian", // fa
 			"Persian__Iranian", // pes
+			"Sanskrit",
 			"Tamil", // tam
 			"Tausug",
 			"Telugu", // tel
@@ -4779,6 +4802,7 @@ step.util = {
 			"Iloko", // ilo
 			"Indonesian", // id
 			"Karen__Manumanaw",
+			"Karen__S_gaw",
 			"Karen__Yintale",
 			"Kayah__Eastern",
 			"Marma",
@@ -4808,6 +4832,7 @@ step.util = {
 			"Hebrew__Ancient", // hbo
 			"Syriac", // syr
 //			"Turkish", // tr - might not exist May 20, 2024
+			"Turkmen",
 			"English" // en
 		];
         var arrayToProcess = [];

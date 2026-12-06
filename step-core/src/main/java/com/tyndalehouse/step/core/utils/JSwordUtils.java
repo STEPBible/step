@@ -146,7 +146,7 @@ public final class JSwordUtils {
                             if (!langNameFromJSword.equals(langCode))
                                 v.setLanguageName(langNameFromJSword);
                             else
-                                System.out.println("Language code is not defined in Java or JSword, define it in JSword Bible: " + v.getName() + " code: " + v.getLanguageCode() + " name " + v.getLanguageName() + " jsword language name: " + language.getName());
+                                LOGGER.error("Language code is not defined in Java or JSword for: " + v.getName() + ", code: " + v.getLanguageCode() + ", name " + v.getLanguageName() + ", jsword language name: " + langNameFromJSword);
                         }
                     } else
                         v.setLanguageName(displayLanguage);

@@ -4479,7 +4479,7 @@ step.util = {
 //			"Breton", // br - might not exist May 20, 2024
 			"Bulgarian", // bg
 			"Buriat__Russia",
-			"Ch", //Verify to delete
+			"Ch", // Seems to be available on www, but not on dev Dec 5, 2026
 			"Chechen",
 			"Chuvash",
 			"Crimean_Turkish",
@@ -4512,7 +4512,7 @@ step.util = {
 			"Latin", // la
 			"Latvian", // lv
 			"Lezghian",
-			"Lithuanian", // verify to delete
+			// "Lithuanian", Not on www and dev on Dec 2026
 			"Manx", // gv
 			"Nogai",
 			"Norwegian_Bokmål", // nb
@@ -4536,7 +4536,7 @@ step.util = {
 			"Tuvinian",
 			"Ukrainian", // uk
 			"Uzbek__Northern",
-			"Vlaams",
+			// "Vlaams", Not on www and dev Dec 5, 2026
 			"Welsh", // cy
 			"West_Flemish"
 		];
@@ -4779,7 +4779,7 @@ step.util = {
 			"Gujarati", // guj
 			"Hindi", // hi
 			"Kannada", // kan
-			"Kurdish__Central", // verify to delete
+			// "Kurdish__Central", Not on dev and www, Dec 5, 2026
 			"Kurumba__Mullu", // kpb
 			"Mal",
 			"Marathi", // mar

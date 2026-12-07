@@ -4423,6 +4423,7 @@ step.util = {
 			"Nyanja", // ny
 			"Olulumo-Ikom",
 			"Oromo",
+			"Pesse", // pze
 			"Polci",
 			"Portuguese", // pt
 			"Sanga__Nigeria_",
@@ -4442,6 +4443,7 @@ step.util = {
 			"Yombe", // yom
 			"Yoruba", // yor
 			"Zimba",
+			"Zul", // zlu
 			"English", // en
 			"French", // fr
 			"Spanish" // es

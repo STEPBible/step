@@ -4466,7 +4466,7 @@ step.util = {
 		var east_asia_lang = [
 			"Japanese", //ja
 			"Chinese", // zh
-			"Chinese__Literary",
+//			"Chinese__Literary", Not on www
 			"Literary_Chinese",
 			"Korean", // ko
 //			"Mongolian", // mn - might not exist May 20, 2024
@@ -4529,7 +4529,7 @@ step.util = {
 			"Tatar",
 			"Turkish",
 			"Ukrainian", // uk
-			"Vlaams", // Not on www and dev Dec 5, 2026
+			// "Vlaams", Not on www and dev Dec 5, 2026
 			"Welsh", // cy
 			"West_Flemish"
 		];
@@ -4590,7 +4590,7 @@ step.util = {
 			"Bukiyip", // ape
 			"Bunama", // bdd
 			"Bwanabwana", // tte
-			"Ch", // Seems to be available on www, but not on dev Dec 5, 2026
+			// "Ch", Not available on www, but not on dev Dec 5, 2026
 			"Chamorro", // ch
 			"Chuave", // cjv
 			"Dadibi", // mps

@@ -38,11 +38,22 @@ Useful variants:
 - `tests/support/fixtures.ts`:
   - **Shared helpers:** `openPassage`, `wordsWithStrong`, and others.
   - **An automatic check that fails any test with an uncaught JS error.**
+- `tests/passage-navigation.spec.ts` (+ `.touch.spec.ts`): `?q=` URLs (chapter,
+  range, verse, two versions, search URLs), the chapter arrows, browser
+  back/forward, and the passage button following the scroll position.
 - `tests/strongs-hover.spec.ts`: Strong's hover highlighting, the quick
   lexicon and click-to-focus/sidebar.
 - `tests/strongs.touch.spec.ts`: held-touch vs. short-touch behaviour.
 
 ## Writing tests
+
+- **Use the helpers in `support/fixtures.ts`:** `queryUrl()`, `firstPanel()`,
+  `verses()`, `nextChapter()`, `referenceButton()`… They honour `STEP_DEBUG`.
+  Toolbar buttons and arrows have a `title`, not a text label, so select them
+  with `getByTitle(...)` (the English tooltip text).
+- **Phone tests:** STEP shows a one-off "swipe" intro (a "Done" button) after
+  the first chapter change on touch devices. Dismiss it if the test needs the
+  arrows afterwards.
 
 - **Assert on behaviour, not implementation.** Check what the user would see
   (which words are highlighted, what the popup says), never which function ran.

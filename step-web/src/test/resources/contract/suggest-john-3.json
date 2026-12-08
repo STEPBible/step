@@ -1,0 +1,57 @@
+[ {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "reference",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "fullName" : "John 3",
+    "osisID" : "John.3",
+    "passage" : false,
+    "sectionType" : "PASSAGE",
+    "shortName" : "John 3",
+    "wholeBook" : false
+  }
+}, {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "subject",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "searchTypes" : [ "SUBJECT_FULL" ],
+    "value" : "3"
+  }
+}, {
+  "count" : 130,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "text",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "text" : "John 3"
+  }
+}, {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "text",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "text" : "#AND: John 3"
+  }
+}, {
+  "count" : 130,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "text",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "text" : "\"John 3\""
+  }
+} ]

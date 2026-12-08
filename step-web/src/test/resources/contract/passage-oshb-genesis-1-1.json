@@ -1,0 +1,32 @@
+{
+  "endRange" : 4,
+  "extraVersions" : null,
+  "fragment" : false,
+  "interlinearMode" : "NONE",
+  "languageCode" : [ "hbo" ],
+  "longName" : "Genesis 1:1",
+  "masterVersion" : "OHB",
+  "multipleRanges" : false,
+  "nextChapter" : {
+    "lastChapter" : false,
+    "name" : "Genesis 2",
+    "osisKeyId" : "Gen.2"
+  },
+  "options" : "ABCDELMNOPSTUVXZ",
+  "osisId" : "Gen.1.1",
+  "previousChapter" : {
+    "lastChapter" : false,
+    "name" : "Genesis 1",
+    "osisKeyId" : "Gen.1"
+  },
+  "reference" : "Genesis 1:1",
+  "removedOptions" : [ ],
+  "searchTokens" : null,
+  "searchType" : "PASSAGE",
+  "selectedOptions" : "DV",
+  "signature" : null,
+  "startRange" : 4,
+  "strongNumbers" : null,
+  "title" : null,
+  "value" : "<div tabindex='-1' style='direction: rtl;' class='passageContentHolder'><h2 class='xgen'>\n                                ‎\n                            Genesis 1:1</h2><span lang='hbo' dir='rtl' class='verse rtlDirection'><a name='Gen.1.1' class='verseLink'><span class='verseNumber'>1</span></a><span morph='oshm:HR/Ncfsa' strong='H7225'>בראשית</span> <span morph='oshm:HVqp3ms' strong='H1254'>ברא</span> <span morph='oshm:HNcmpa' strong='H0430'>אלהים</span> <span morph='oshm:HTo' strong='H0853'>את</span> <span morph='oshm:HTd/Ncmpa' strong='H8064'>השמים</span> <span morph='oshm:HC/To' strong='H0853'>ואת</span> <span morph='oshm:HTd/Ncbsa' strong='H0776'>הארץ</span><span class='segC0'></span> </span> </div>"
+}

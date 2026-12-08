@@ -1,0 +1,32 @@
+{
+  "endRange" : 27182,
+  "extraVersions" : null,
+  "fragment" : false,
+  "interlinearMode" : "NONE",
+  "languageCode" : [ "en" ],
+  "longName" : "John 3:16",
+  "masterVersion" : "KJV",
+  "multipleRanges" : false,
+  "nextChapter" : {
+    "lastChapter" : false,
+    "name" : "John 4",
+    "osisKeyId" : "John.4"
+  },
+  "options" : "ABCEHLMNRSTVXZ",
+  "osisId" : "John.3.16",
+  "previousChapter" : {
+    "lastChapter" : false,
+    "name" : "John 2",
+    "osisKeyId" : "John.2"
+  },
+  "reference" : "John 3:16",
+  "removedOptions" : [ ],
+  "searchTokens" : null,
+  "searchType" : "PASSAGE",
+  "selectedOptions" : "",
+  "signature" : null,
+  "startRange" : 27182,
+  "strongNumbers" : null,
+  "title" : null,
+  "value" : "<div tabindex='-1' style='direction: ltr;' class='passageContentHolder'><h2 class='xgen'>\n                                ‏\n                            John 3:16</h2><span lang='en' dir='ltr' class='verse ltrDirection'><span class='q'><span morph='robinson:T-NSM' strong='G3588 lemma.TR:ο'></span><span morph='robinson:T-ASM' strong='G3588 lemma.TR:τον'></span><span morph='robinson:CONJ' strong='G1063 lemma.TR:γαρ'>For</span> <span morph='robinson:T-NSM robinson:N-NSM' strong='G3588 G2316 lemma.TR:ο lemma.TR:θεος'>God</span> <span morph='robinson:ADV' strong='G3779 lemma.TR:ουτως'>so</span> <span morph='robinson:V-AAI-3S' strong='G0025 lemma.TR:ηγαπησεν'>loved</span> <span morph='robinson:T-ASM robinson:N-ASM' strong='G3588 G2889 lemma.TR:τον lemma.TR:κοσμον'>the world</span>, <span morph='robinson:CONJ' strong='G5620 lemma.TR:ωστε'>that</span> <span morph='robinson:V-AAI-3S' strong='G1325 lemma.TR:εδωκεν'>he gave</span> <span morph='robinson:P-GSM' strong='G0846 lemma.TR:αυτου'>his</span> <span morph='robinson:A-ASM' strong='G3439 lemma.TR:μονογενη'>only begotten</span> <span morph='robinson:T-ASM robinson:N-ASM' strong='G3588 G5207 lemma.TR:τον lemma.TR:υιον'>Son</span>, <span morph='robinson:CONJ' strong='G2443 lemma.TR:ινα'>that</span> <span morph='robinson:A-NSM' strong='G3956 lemma.TR:πας'>whosoever</span> <span morph='robinson:V-PAP-NSM' strong='G4100 lemma.TR:πιστευων'>believeth</span> <span morph='robinson:PREP' strong='G1519 lemma.TR:εις'>in</span> <span morph='robinson:P-ASM' strong='G0846 lemma.TR:αυτον'>him</span> <span morph='robinson:V-2AMS-3S' strong='G0622 lemma.TR:αποληται'>should</span> <span morph='robinson:PRT-N' strong='G3361 lemma.TR:μη'>not</span> <span morph='robinson:V-2AMS-3S' strong='G0622 lemma.TR:αποληται'>perish</span>, <span morph='robinson:CONJ' strong='G0235 lemma.TR:αλλ'>but</span> <span morph='robinson:V-PAS-3S' strong='G2192 lemma.TR:εχη'>have</span> <span morph='robinson:A-ASF' strong='G0166 lemma.TR:αιωνιον'>everlasting</span> <span morph='robinson:N-ASF' strong='G2222 lemma.TR:ζωην'>life</span>.</span></span> </div>"
+}

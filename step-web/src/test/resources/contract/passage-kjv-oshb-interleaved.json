@@ -1,0 +1,35 @@
+{
+  "endRange" : 0,
+  "extraVersions" : "OSHB",
+  "fragment" : false,
+  "interlinearMode" : "INTERLEAVED",
+  "languageCode" : [ "en", "hbo" ],
+  "longName" : "Genesis 1:1",
+  "masterVersion" : "KJV",
+  "multipleRanges" : false,
+  "nextChapter" : {
+    "lastChapter" : false,
+    "name" : "Genesis 2",
+    "osisKeyId" : "Gen.2"
+  },
+  "options" : "CHLNPRUX",
+  "osisId" : "Gen.1.1",
+  "previousChapter" : {
+    "lastChapter" : false,
+    "name" : "Genesis 1",
+    "osisKeyId" : "Gen.1"
+  },
+  "reference" : "Genesis 1:1",
+  "removedOptions" : [ {
+    "explanation" : "This option is not available when viewing a passage with the 'Interleaved' option.",
+    "option" : "V"
+  } ],
+  "searchTokens" : null,
+  "searchType" : "PASSAGE",
+  "selectedOptions" : "VV",
+  "signature" : null,
+  "startRange" : 0,
+  "strongNumbers" : null,
+  "title" : null,
+  "value" : "<div tabindex='-1' style='direction: ltr;' class='passageContentHolder'><div class='verseGrouping'><h4 class='heading'><a name='Gen.1.1' class='verseLink'><span class='verseNumber'>Gen 1: 1</span></a></h4><span class='singleVerse\n                ltr' lang='en'><span data-version='KJV' class='smallResultKey'>\n                        (KJV)\n                    </span><div lang='en' dir='ltr' class='verse l ltrDirection'><a name='Gen.1.1' class='verseLink'></a><span strong='H7225'>In the beginning</span> <span strong='H0430'>God</span> <span morph='strongMorph:TH8804' strong='H0853 H1254'>created</span> <span strong='H8064'>the heaven</span> <span strong='H0853'>and</span> <span strong='H0776'>the earth</span>.</div></span><span class='singleVerse\n                rtl' lang='hbo'><span data-version='OHB' class='smallResultKey'>\n                        (OHB)\n                    </span><div lang='hbo' dir='rtl' class='verse l rtlDirection'><a name='Gen.1.1' class='verseLink'></a><span morph='oshm:HR/Ncfsa' strong='H7225'>בראשית</span> <span morph='oshm:HVqp3ms' strong='H1254'>ברא</span> <span morph='oshm:HNcmpa' strong='H0430'>אלהים</span> <span morph='oshm:HTo' strong='H0853'>את</span> <span morph='oshm:HTd/Ncmpa' strong='H8064'>השמים</span> <span morph='oshm:HC/To' strong='H0853'>ואת</span> <span morph='oshm:HTd/Ncbsa' strong='H0776'>הארץ</span> </div></span></div></div>"
+}

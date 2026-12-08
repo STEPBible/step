@@ -1,0 +1,559 @@
+[ {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "reference",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "fullName" : "Mark",
+    "osisID" : "Mark",
+    "passage" : false,
+    "sectionType" : "BIBLE_BOOK",
+    "shortName" : "Mar",
+    "wholeBook" : true
+  }
+}, {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "reference",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "fullName" : "Mark 1",
+    "osisID" : "Mark.1",
+    "passage" : true,
+    "sectionType" : "PASSAGE",
+    "shortName" : "Mar 1",
+    "wholeBook" : false
+  }
+}, {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "reference",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "fullName" : "Mark 2",
+    "osisID" : "Mark.2",
+    "passage" : true,
+    "sectionType" : "PASSAGE",
+    "shortName" : "Mar 2",
+    "wholeBook" : false
+  }
+}, {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "reference",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "fullName" : "Mark 3",
+    "osisID" : "Mark.3",
+    "passage" : true,
+    "sectionType" : "PASSAGE",
+    "shortName" : "Mar 3",
+    "wholeBook" : false
+  }
+}, {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "reference",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "fullName" : "Mark 4",
+    "osisID" : "Mark.4",
+    "passage" : true,
+    "sectionType" : "PASSAGE",
+    "shortName" : "Mar 4",
+    "wholeBook" : false
+  }
+}, {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "greekMeanings",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "_detailLexicalTag" : "[[\"named\",\"G0697\",\"Areopagus\",4,\"Ἄρειος Πάγος\",\"Areios Pagos\",\"2;3@2;2;2;2;2;2;2;2;2;2;2;;2;;;;;4@2;4@2;4@2;4@2;4@2;4@2;4@2;4@2;2;;;2;;2\"],[\"grouped\",\"G0698\",\"Areopagite\",1,\"Ἀρεοπαγίτης\",\"Areopagitēs\",\"1;1;1;1;1;1;1;1;1;1;1;1;;1;;;;;1;1;1;1;1;1;1;2@1;1;;;1;;1\"]]",
+    "_es_Gloss" : "Areópago",
+    "_km_Gloss" : null,
+    "_searchResultRange" : "Acts.17.19-22@Acts.17.19-34",
+    "_zh_Gloss" : "亚略巴古",
+    "_zh_tw_Gloss" : "亞略巴古",
+    "briefDef" : "A hill in Athens where Paul preached the gospel.",
+    "gloss" : "Areopagus",
+    "matchingForm" : "Ἄρειος Πάγος",
+    "popularity" : "4",
+    "popularityList" : "2;3@2;2;2;2;2;2;2;2;2;2;2;;2;;;;;4@2;4@2;4@2;4@2;4@2;4@2;4@2;4@2;2;;;2;;2",
+    "stepTransliteration" : "areios pagos",
+    "strongNumber" : "G0697",
+    "type" : "place"
+  }
+}, {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "greekMeanings",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : "ascender",
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : "上",
+    "_zh_tw_Gloss" : "上",
+    "briefDef" : null,
+    "gloss" : "to ascend",
+    "matchingForm" : "ἀναβαίνω",
+    "popularity" : "659",
+    "popularityList" : "79@75;88@77;142@76;78;80@76;138@77;87@77;87@76;82@78;82@78;81@76;86@77;;81@77;;;;;81@77;81@77;81@77;80@77;81@78;81@77;80@76;119@76;82@78;556@511;553@516;80@77;568@516;81@77",
+    "stepTransliteration" : "anabainō",
+    "strongNumber" : "G0305",
+    "type" : "verb"
+  }
+}, {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "greekMeanings",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : "comprometerse",
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : "已经许配",
+    "_zh_tw_Gloss" : "已經許配",
+    "briefDef" : null,
+    "gloss" : "to betroth",
+    "matchingForm" : "μνηστεύω",
+    "popularity" : "11",
+    "popularityList" : "3;3;3;3;3;;2;3;3;3;3;3;;3;;;;;3;3;3;3;3;3;3;3;3;5;8@7;3;8@7;3",
+    "stepTransliteration" : "mnēsteuō",
+    "strongNumber" : "G3423",
+    "type" : "verb"
+  }
+}, {
+  "count" : 60,
+  "extraExamples" : [ {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : "destruir",
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : "灭亡",
+    "_zh_tw_Gloss" : "滅亡",
+    "briefDef" : null,
+    "gloss" : "to destroy",
+    "matchingForm" : "ἀπολλύω",
+    "popularity" : "367",
+    "popularityList" : "89@83;103@86;103@83;84;90@84;85@78;102@86;97@82;91@85;91@85;94@85;100@86;;92@86;;;;;90@84;90@84;92@86;90@84;90@84;92@86;91@85;112@84;91@84;271@263;272@265;92@86;273@265;92@86",
+    "stepTransliteration" : "apolluō",
+    "strongNumber" : "G0622",
+    "type" : "verb"
+  }, {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : null,
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : null,
+    "_zh_tw_Gloss" : null,
+    "briefDef" : null,
+    "gloss" : "figuratively",
+    "matchingForm" : "τυπικῶς",
+    "popularity" : "1",
+    "popularityList" : ";;;;;;;;;;;;;;;;;;;1;;;;;;;1;;;;;",
+    "stepTransliteration" : "tupikōs",
+    "strongNumber" : "G9992",
+    "type" : "word"
+  } ],
+  "grouped" : true,
+  "itemType" : "greekMeanings",
+  "maxReached" : true,
+  "strongList" : null,
+  "suggestion" : null
+}, {
+  "count" : 20,
+  "extraExamples" : [ {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : "testimonio",
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : "见证",
+    "_zh_tw_Gloss" : "見證",
+    "briefDef" : null,
+    "gloss" : "testimony",
+    "matchingForm" : "μαρτύριον",
+    "popularity" : "243",
+    "popularityList" : "20;20;20;20;19;;20;20;19;19;20;20;14;20;;;;;20;20;20;20;19;20;20;21@19;19;213@201;245@241;20;257@241;20",
+    "stepTransliteration" : "marturion",
+    "strongNumber" : "G3142",
+    "type" : "word"
+  }, {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : "testificar",
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : "作见证",
+    "_zh_tw_Gloss" : "作見證",
+    "briefDef" : null,
+    "gloss" : "to testify",
+    "matchingForm" : "μαρτυρέω",
+    "popularity" : "94",
+    "popularityList" : "78@74;89@75;90@73;72;76@72;;84@70;85@71;76@72;76@72;95@72;86@75;48@42;79@75;;;;;76@72;76@72;79@75;77@73;76@72;79@75;78@74;93@72;76@72;14@9;13@12;78@73;14@12;78@73",
+    "stepTransliteration" : "martureō",
+    "strongNumber" : "G3140",
+    "type" : "verb"
+  } ],
+  "grouped" : true,
+  "itemType" : "greek",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : null
+}, {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "hebrewMeanings",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "_detailLexicalTag" : "[[\"in Hebrew\",\"H7843\",\"to ruin\",146,\"שָׁחַת\",\"sha.chat\",\"146@135;146@136;168@135;136;140@132;;146@135;146@135;147@136;147@136;164@138;147@136;27@26;145@135;146@135;147@136;37@33;34@30\"],[\"in Aramaic\",\"H7844\",\"to corrupt\",3,\"שְׁחַת\",\"she.chat\",\"3@2;3@2;3@2;2;3@2;;3@2;3@2;3@2;3@2;3@2;3@2;;3@2;3@2;3@2;;\"]]",
+    "_es_Gloss" : "destruir",
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : "毁灭",
+    "_zh_tw_Gloss" : "毀滅",
+    "briefDef" : null,
+    "gloss" : "to ruin",
+    "matchingForm" : "שָׁחַת",
+    "popularity" : "146",
+    "popularityList" : "146@135;146@136;168@135;136;140@132;;146@135;146@135;147@136;147@136;164@138;147@136;27@26;145@135;146@135;147@136;37@33;34@30",
+    "stepTransliteration" : "sha.chat",
+    "strongNumber" : "H7843",
+    "type" : "verb"
+  }
+}, {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "hebrewMeanings",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : "dolor",
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : "疼痛",
+    "_zh_tw_Gloss" : "疼痛",
+    "briefDef" : null,
+    "gloss" : "to pain",
+    "matchingForm" : "כָּאַב",
+    "popularity" : "8",
+    "popularityList" : "8;8;15@8;8;8;;7;7;8;8;10@8;8;;8;8;8;1;1",
+    "stepTransliteration" : "ka.av",
+    "strongNumber" : "H3510",
+    "type" : "verb"
+  }
+}, {
+  "count" : 113,
+  "extraExamples" : [ {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : "desbarataron",
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : "毁壤了",
+    "_zh_tw_Gloss" : "毀壤了",
+    "briefDef" : null,
+    "gloss" : "to break",
+    "matchingForm" : "נָתַס",
+    "popularity" : "1",
+    "popularityList" : "1;1;2@1;1;1;;1;1;1;1;1;1;;1;1;1;;",
+    "stepTransliteration" : "na.tas",
+    "strongNumber" : "H5420",
+    "type" : "verb"
+  }, {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : "mármol",
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : "汉白玉",
+    "_zh_tw_Gloss" : "漢白玉",
+    "briefDef" : null,
+    "gloss" : "alabaster",
+    "matchingForm" : "שַׁ֫יִשׁ",
+    "popularity" : "1",
+    "popularityList" : "1;1;1;1;1;;1;1;1;1;1;1;;1;1;1;;",
+    "stepTransliteration" : "sha.yish",
+    "strongNumber" : "H7893",
+    "type" : "word"
+  } ],
+  "grouped" : true,
+  "itemType" : "hebrewMeanings",
+  "maxReached" : true,
+  "strongList" : null,
+  "suggestion" : null
+}, {
+  "count" : 62,
+  "extraExamples" : [ {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : "roedora",
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : "蚕食性, 刺人",
+    "_zh_tw_Gloss" : "蠶食性, 刺人",
+    "briefDef" : null,
+    "gloss" : "to malign",
+    "matchingForm" : "מָאַר",
+    "popularity" : "4",
+    "popularityList" : "4;4;4;4;4;;4;4;4;4;4;4;;4;4;4;3;3",
+    "stepTransliteration" : "ma.ar",
+    "strongNumber" : "H3992",
+    "type" : "verb"
+  }, {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : "proporción",
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : "赤体, 比例",
+    "_zh_tw_Gloss" : "赤體, 比例",
+    "briefDef" : null,
+    "gloss" : "nakedness",
+    "matchingForm" : "מַעַר",
+    "popularity" : "1",
+    "popularityList" : "1;2;4@3;2;2;;2;2;2;2;4@3;2;;1;1;2;;",
+    "stepTransliteration" : "ma.ar",
+    "strongNumber" : "H4626",
+    "type" : "word"
+  } ],
+  "grouped" : true,
+  "itemType" : "hebrew",
+  "maxReached" : true,
+  "strongList" : null,
+  "suggestion" : null
+}, {
+  "count" : 234,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "meanings",
+  "maxReached" : false,
+  "strongList" : [ "G0622", "G0697", "H3510", "H4893A", "H5420", "H7843" ],
+  "suggestion" : {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : null,
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : null,
+    "_zh_tw_Gloss" : null,
+    "briefDef" : null,
+    "gloss" : "mar",
+    "matchingForm" : null,
+    "popularity" : null,
+    "popularityList" : null,
+    "stepTransliteration" : null,
+    "strongNumber" : null,
+    "type" : null
+  }
+}, {
+  "count" : 1,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "meanings",
+  "maxReached" : false,
+  "strongList" : [ "H4755" ],
+  "suggestion" : {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : null,
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : null,
+    "_zh_tw_Gloss" : null,
+    "briefDef" : null,
+    "gloss" : "mara",
+    "matchingForm" : null,
+    "popularity" : null,
+    "popularityList" : null,
+    "stepTransliteration" : null,
+    "strongNumber" : null,
+    "type" : null
+  }
+}, {
+  "count" : 3,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "meanings",
+  "maxReached" : false,
+  "strongList" : [ "H4785" ],
+  "suggestion" : {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : null,
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : null,
+    "_zh_tw_Gloss" : null,
+    "briefDef" : null,
+    "gloss" : "marah",
+    "matchingForm" : null,
+    "popularity" : null,
+    "popularityList" : null,
+    "stepTransliteration" : null,
+    "strongNumber" : null,
+    "type" : null
+  }
+}, {
+  "count" : 1,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "meanings",
+  "maxReached" : false,
+  "strongList" : [ "H4831" ],
+  "suggestion" : {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : null,
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : null,
+    "_zh_tw_Gloss" : null,
+    "briefDef" : null,
+    "gloss" : "maralah",
+    "matchingForm" : null,
+    "popularity" : null,
+    "popularityList" : null,
+    "stepTransliteration" : null,
+    "strongNumber" : null,
+    "type" : null
+  }
+}, {
+  "count" : 77,
+  "extraExamples" : [ {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : null,
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : null,
+    "_zh_tw_Gloss" : null,
+    "briefDef" : null,
+    "gloss" : "maranatha",
+    "matchingForm" : null,
+    "popularity" : null,
+    "popularityList" : null,
+    "stepTransliteration" : null,
+    "strongNumber" : null,
+    "type" : null
+  }, {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : null,
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : null,
+    "_zh_tw_Gloss" : null,
+    "briefDef" : null,
+    "gloss" : "maraud",
+    "matchingForm" : null,
+    "popularity" : null,
+    "popularityList" : null,
+    "stepTransliteration" : null,
+    "strongNumber" : null,
+    "type" : null
+  }, {
+    "_detailLexicalTag" : null,
+    "_es_Gloss" : null,
+    "_km_Gloss" : null,
+    "_searchResultRange" : null,
+    "_zh_Gloss" : null,
+    "_zh_tw_Gloss" : null,
+    "briefDef" : null,
+    "gloss" : "marauder",
+    "matchingForm" : null,
+    "popularity" : null,
+    "popularityList" : null,
+    "stepTransliteration" : null,
+    "strongNumber" : null,
+    "type" : null
+  } ],
+  "grouped" : true,
+  "itemType" : "meanings",
+  "maxReached" : true,
+  "strongList" : null,
+  "suggestion" : null
+}, {
+  "count" : 695,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "subject",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "searchTypes" : [ "SUBJECT_SIMPLE", "SUBJECT_FULL" ],
+    "value" : "mar"
+  }
+}, {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "subject",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "searchTypes" : [ "SUBJECT_EXTENDED", "SUBJECT_FULL" ],
+    "value" : "marah"
+  }
+}, {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "subject",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "searchTypes" : [ "SUBJECT_EXTENDED", "SUBJECT_FULL" ],
+    "value" : "maralah"
+  }
+}, {
+  "count" : 0,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "subject",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "searchTypes" : [ "SUBJECT_EXTENDED", "SUBJECT_FULL" ],
+    "value" : "maran"
+  }
+}, {
+  "count" : 3,
+  "extraExamples" : [ {
+    "searchTypes" : [ "SUBJECT_EXTENDED", "SUBJECT_FULL" ],
+    "value" : "marble"
+  }, {
+    "searchTypes" : [ "SUBJECT_EXTENDED", "SUBJECT_FULL" ],
+    "value" : "marcaboth"
+  }, {
+    "searchTypes" : [ "SUBJECT_SIMPLE" ],
+    "value" : "marks"
+  } ],
+  "grouped" : true,
+  "itemType" : "subject",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : null
+}, {
+  "count" : 6,
+  "extraExamples" : null,
+  "grouped" : false,
+  "itemType" : "text",
+  "maxReached" : false,
+  "strongList" : null,
+  "suggestion" : {
+    "text" : "Mar"
+  }
+} ]

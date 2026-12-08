@@ -1,0 +1,32 @@
+{
+  "endRange" : 27089,
+  "extraVersions" : null,
+  "fragment" : false,
+  "interlinearMode" : "NONE",
+  "languageCode" : [ "en" ],
+  "longName" : "John 1:1",
+  "masterVersion" : "KJV",
+  "multipleRanges" : false,
+  "nextChapter" : {
+    "lastChapter" : false,
+    "name" : "John 2",
+    "osisKeyId" : "John.2"
+  },
+  "options" : "ABCEHLMRSTVXZ",
+  "osisId" : "John.1.1",
+  "previousChapter" : {
+    "lastChapter" : true,
+    "name" : "Luke 24",
+    "osisKeyId" : "Luke.24"
+  },
+  "reference" : "John 1:1",
+  "removedOptions" : [ ],
+  "searchTokens" : null,
+  "searchType" : "PASSAGE",
+  "selectedOptions" : "ELMV",
+  "signature" : null,
+  "startRange" : 27089,
+  "strongNumbers" : null,
+  "title" : null,
+  "value" : "<div tabindex='-1' class='passageContentHolder'><span class='interlinear ltr'><span class='w verseStart'><a class='verseLink' name='John.1.1'><span class='text'><span class='smallHeaders interVerseNumbers verseNumber'>KJV John 1:1</span></span></a><span class='text'><span class='smallHeaders strongs'>Eng Vocab</span></span><span class='text'><span class='smallHeaders morphs'>Grammar</span></span></span><span var='' morph='robinson:PREP' strong='G1722 lemma.TR:εν' class='w '><span lang='en' class='text'>In  </span><span lang='en' class='strongs'>in/on/among</span><span class='morphs'><span onclick='javascript:showDef(this)' title='' class=''>Prep.</span>&nbsp;</span></span><span var='' morph='robinson:N-DSF' strong='G0746 lemma.TR:αρχη' class='w '><span lang='en' class='text'>the beginning  </span><span lang='en' class='strongs'>beginning</span><span class='morphs'><span onclick='javascript:showDef(this)' title='Feminine Singular (Dative)' class='sing fem'>Noun</span>&nbsp;</span></span><span var='' morph='robinson:V-IAI-3S' strong='G1510 lemma.TR:ην' class='w '><span lang='en' class='text'>was  </span><span lang='en' class='strongs'>to be</span><span class='morphs'><span onclick='javascript:showDef(this)' title='Singular (Imperfect)' class='sing '>Verb</span>&nbsp;</span></span><span var='' morph='robinson:T-NSM robinson:N-NSM' strong='G3588 G3056 lemma.TR:ο lemma.TR:λογος' class='w '><span lang='en' class='text'>the Word,  </span><span lang='en' class='strongs'>[the/this/who | word]</span><span class='morphs'><span onclick='javascript:showDef(this)' title='Masculine Singular (Nominative)' class='sing mas'>Art.</span>&nbsp;<span onclick='javascript:showDef(this)' title='Masculine Singular (Nominative)' class='sing mas'>Noun</span>&nbsp;</span></span><span var='' morph='robinson:CONJ' strong='G2532 lemma.TR:και' class='w '><span lang='en' class='text'>and  </span><span lang='en' class='strongs'>and</span><span class='morphs'><span onclick='javascript:showDef(this)' title='' class=''>Conj.</span>&nbsp;</span></span><span var='' morph='robinson:T-NSM robinson:N-NSM' strong='G3588 G3056 lemma.TR:ο lemma.TR:λογος' class='w '><span lang='en' class='text'>the Word  </span><span lang='en' class='strongs'>[the/this/who | word]</span><span class='morphs'><span onclick='javascript:showDef(this)' title='Masculine Singular (Nominative)' class='sing mas'>Art.</span>&nbsp;<span onclick='javascript:showDef(this)' title='Masculine Singular (Nominative)' class='sing mas'>Noun</span>&nbsp;</span></span><span var='' morph='robinson:V-IAI-3S' strong='G1510 lemma.TR:ην' class='w '><span lang='en' class='text'>was  </span><span lang='en' class='strongs'>to be</span><span class='morphs'><span onclick='javascript:showDef(this)' title='Singular (Imperfect)' class='sing '>Verb</span>&nbsp;</span></span><span var='' morph='robinson:PREP' strong='G4314 lemma.TR:προς' class='w '><span lang='en' class='text'>with  </span><span lang='en' class='strongs'>to/with</span><span class='morphs'><span onclick='javascript:showDef(this)' title='' class=''>Prep.</span>&nbsp;</span></span><span var='' morph='robinson:T-ASM robinson:N-ASM' strong='G3588 G2316 lemma.TR:τον lemma.TR:θεον' class='w '><span lang='en' class='text'>God,  </span><span lang='en' class='strongs'>[the/this/who | God]</span><span class='morphs'><span onclick='javascript:showDef(this)' title='Masculine Singular (Accusative)' class='sing mas'>Art.</span>&nbsp;<span onclick='javascript:showDef(this)' title='Masculine Singular (Accusative)' class='sing mas'>Noun</span>&nbsp;</span></span><span var='' morph='robinson:CONJ' strong='G2532 lemma.TR:και' class='w '><span lang='en' class='text'>and  </span><span lang='en' class='strongs'>and</span><span class='morphs'><span onclick='javascript:showDef(this)' title='' class=''>Conj.</span>&nbsp;</span></span><span var='' morph='robinson:T-NSM robinson:N-NSM' strong='G3588 G3056 lemma.TR:ο lemma.TR:λογος' class='w '><span lang='en' class='text'>the Word  </span><span lang='en' class='strongs'>[the/this/who | word]</span><span class='morphs'><span onclick='javascript:showDef(this)' title='Masculine Singular (Nominative)' class='sing mas'>Art.</span>&nbsp;<span onclick='javascript:showDef(this)' title='Masculine Singular (Nominative)' class='sing mas'>Noun</span>&nbsp;</span></span><span var='' morph='robinson:V-IAI-3S' strong='G1510 lemma.TR:ην' class='w '><span lang='en' class='text'>was  </span><span lang='en' class='strongs'>to be</span><span class='morphs'><span onclick='javascript:showDef(this)' title='Singular (Imperfect)' class='sing '>Verb</span>&nbsp;</span></span><span var='' morph='robinson:N-NSM' strong='G2316 lemma.TR:θεος' class='w '><span lang='en' class='text'>God.  </span><span lang='en' class='strongs'>God</span><span class='morphs'><span onclick='javascript:showDef(this)' title='Masculine Singular (Nominative)' class='sing mas'>Noun</span>&nbsp;</span></span></span> </div>"
+}

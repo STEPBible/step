@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "step",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["scripts/run-local.sh"],
+      "port": 8989
+    },
+    {
+      "name": "step-alt-port",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "STEP_PORT=8990 scripts/run-local.sh"],
+      "port": 8990
+    }
+  ]
+}

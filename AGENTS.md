@@ -122,6 +122,18 @@ Notes:
   `?debug` and the minified page, and a narrow (mobile) viewport.
 - Recipes for common changes (new REST endpoint, new JS file, new string, CSS
   edits) are in [docs/development/making-changes.md](docs/development/making-changes.md).
+- Report checks that failed or couldn't run. Don't claim unrun checks passed.
+- Commit, push or open PRs only when asked.
+
+## Triggered references
+
+| Before | Read |
+|---|---|
+| First-time setup, or a build or startup failure | [docs/development/setup.md](docs/development/setup.md) |
+| Building, running or checking a change in the app | [.agents/skills/run-step/SKILL.md](.agents/skills/run-step/SKILL.md) |
+| Any UI, JS, CSS, JSP or string change | [.agents/skills/frontend-change/SKILL.md](.agents/skills/frontend-change/SKILL.md) |
+| Adding a REST endpoint, service or dependency | [docs/development/making-changes.md](docs/development/making-changes.md) |
+| Changing module boundaries, rendering or search | [docs/development/architecture.md](docs/development/architecture.md) |
 
 ## Agent tooling
 
@@ -130,10 +142,7 @@ Code, Cursor, Copilot, and so on). Tool-specific files only point here.
 
 - Skills live in `.agents/skills/` (read by Codex and other tools that follow
   the Agent Skills convention). `.claude/skills` is a symlink to it for Claude
-  Code. If your tool doesn't load skills, read the `SKILL.md` files directly:
-  - `run-step`: build, launch and smoke-test the app (port selection for
-    worktrees included).
-  - `frontend-change`: checklist for any UI, JS, CSS, JSP or string change.
+  Code. Tools that don't load skills can use the table above.
 - `CLAUDE.md` just imports this file. Put shared guidance here, not there.
 - `.claude/launch.json`: Claude Code preview-server configs (`step` on 8989,
   `step-alt-port` on 8990) that wrap `scripts/run-local.sh`.

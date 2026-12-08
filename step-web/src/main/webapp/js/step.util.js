@@ -4380,9 +4380,9 @@ step.util = {
     },
 	showByGeo: function(testMode) { // The following arrays need to be updated when new Bible with additional language codes are added.
 		var africa_lang = [
-			"Abanyom", // abm  * added on July 28, 2024
-			"Abureni", // mgj  * added on July 28, 2024
-			"Alege", // alf  * added on July 28, 2024
+			"Abanyom", // abm
+			"Abureni", // mgj
+			"Alege", // alf 
 			"Amharic",  // am
 			"Arabic",  // ar
 			"Boghom",
@@ -4430,7 +4430,6 @@ step.util = {
 			"Sangu__Gabon_",
 			"Shona", // sn
 			"Sira",
-//			"Somali", // so - might not exist May 20, 2024
 			"Suri",
 			"Swahili", // sw
 			"Swahili__individual_language_", // swh
@@ -4448,15 +4447,81 @@ step.util = {
 			"French", // fr
 			"Spanish" // es
 		];
+		var africa_code = [
+			"abm", // Abanyom
+			"mgj", // Abureni
+			"alf", // Alege
+			"am", // Amharic
+			"ar", // Arabic
+			"bux", // Boghom
+			"cky", // Cakfem-Mushere
+			"ckl", // Cibak
+			"cop", // Coptic
+			"ofu", // Efutop
+			"ee", // Ewe
+			"pym", // Fyam
+			"lg", // Ganda
+			"gbr", // Gbagyi
+			"gez", // Geez
+			"jgk", // Gwak
+			"gyz", // Gyaazi
+			"ha", // Hausa
+			"hwo", // Hwana
+			"ig", // Igbo
+			"kpo", // Ikposo
+			"jer", // Jere
+			"ki", // Kikuyu
+			"koq", // Kota__Gabon_
+			"lla", // Lala-Roba
+			"las", // Lama__Togo_
+			"ln", // Lingala
+			"lpx", // Lopit
+			"luo", // Luo
+			"mg", // Malagasy
+			"plt", // Malagasy__Plateau
+			"mho", // Mashi__Zambia_
+			"mfn", // Mbembe__Cross_River
+			"mdt", // Mbere
+			"hna", // Mina__Cameroon_
+			"mkf", // Miya
+			"nhr", // Naro
+			"ndd", // Nde-Nsele-Nta
+			"nzb", // Njebi
+			"nd", // North_Ndebele
+			"ny", // Nyanja
+			"iko", // Olulumo-Ikom
+			"om", // Oromo
+			"pze", // Pesse
+			"plj", // Polci
+			"pt", // Portuguese
+			"xsn", // Sanga__Nigeria_
+			"snq", // Sangu__Gabon_
+			"sn", // Shona
+			"swj", // Sira
+			"suq", // Suri
+			"sw", // Swahili
+			"swh", // Swahili__individual_language_
+			"tn", // Tswana
+			"twi", // Twi
+			"tyy", // Tiyaa
+			"wji", // Warji
+			"wum", // Wumbvu
+			"gek", // Yiwom
+			"yom", // Yombe
+			"yo", // Yoruba
+			"zmb", // Zimba
+			"zlu", // Zul
+			"en", // English
+			"fr", // French
+			"es" // Spanish
+		];
 		var americas_lang = [
 			"Achi", // acr
 			"Beaver", // bea
 			"Cherokee", // chr
 			"Chortí", // caa
 			"English", // en
-//			"Haitian", // ht - might not exist May 20, 2024
 			"Haitian_Creole",
-//			"Kekchí", // kek - might not exist May 20, 2024
 			"Portuguese", // pt
 			"Potawatomi", // pot
 			"Serrano", // ser
@@ -4465,21 +4530,40 @@ step.util = {
 			"Toba-Maskoy",
 			"French" // fr
 		];
+		var americas_code = [
+			"acr", // Achi
+			"bea", // Beaver
+			"chr", // Cherokee
+			"caa", // Chortí
+			"en", // English
+			"ht", // Haitian_Creole
+			"pt", // Portuguese
+			"pot", // Potawatomi
+			"ser", // Serrano
+			"es", // Spanish
+			"tpj", // Tapieté
+			"tmf", // Toba-Maskoy
+			"fr" // French
+		];
 		var east_asia_lang = [
 			"Japanese", //ja
 			"Chinese", // zh
-//			"Chinese__Literary", Not on www
 			"Literary_Chinese",
 			"Korean", // ko
-//			"Mongolian", // mn - might not exist May 20, 2024
 			"English" // en
+		];
+		var east_asia_code = [
+			"ja",
+			"zh",
+			"lzh",
+			"ko",
+			"en"
 		];
 		var europe_lang = [
 			"Albanian", // sq
 			"Avaric",
 			"Basque", // eu
 			"Bashkir",
-//			"Breton", // br - might not exist May 20, 2024
 			"Bulgarian", // bg
 			"Caló", // rmq
 			"Chechen",
@@ -4494,7 +4578,6 @@ step.util = {
 			"Middle_English", // enm
 			"Esperanto", // eo
 			"Estonian", // et
-//			"Faroese", // fo - might not exist May 20, 2024
 			"Finnish", // fi
 			"French", // fr
 			"Gagauz",
@@ -4535,6 +4618,63 @@ step.util = {
 			"Welsh", // cy
 			"West_Flemish"
 		];
+		var europe_code = [
+			"sq", // Albanian
+			"av", // Avaric
+			"eu", // Basque
+			"ba", // Bashkir
+			"bg", // Bulgarian
+			"rmq", // Caló
+			"ce", // Chechen
+			"cv", // Chuvash
+			"crh", // Crimean_Turkish
+			"cu", // Church_Slavic
+			"hr", // Croatian
+			"cs", // Czech
+			"da", // Danish
+			"nl", // Dutch
+			"en", // English
+			"enm", // Middle_English
+			"eo", // Esperanto
+			"et", // Estonian
+			"fi", // Finnish
+			"fr", // French
+			"gag", // Gagauz
+			"de", // German
+			"got", // Gothic
+			"el", // Greek
+			"grc", // Ancient_Greek
+			"hu", // Hungarian
+			"is", // Icelandic
+			"ga", // Irish
+			"it", // Italian
+			"xal", // Kalmyk
+			"kum", // Kumyk
+			"la", // Latin
+			"lv", // Latvian
+			"lez", // Lezghian
+			"gv", // Manx
+			"nog", // Nogai
+			"nb", // Norwegian_Bokmål
+			"nn", // Norwegian_Nynorsk
+			"os", // Ossetic
+			"pl", // Polish
+			"pt", // Portuguese
+			"ro", // Romanian
+			"ru", // Russian
+			"gd", // Scottish_Gaelic
+			"sr", // Serbian
+			"sk", // Slovak
+			"sl", // Slovenian
+			"es", // Spanish
+			"sv", // Swedish
+			"tab", // Tabassaran
+			"tt", // Tatar
+			"tr", // Turkish
+			"uk", // Ukrainian
+			"cy", // Welsh
+			"vls" // West Flemish
+		];
 		var central_and_north_asia_lang = [
 			"Buriat__Russia",
 			"Kara-Kalpak", // Central Asia
@@ -4546,6 +4686,18 @@ step.util = {
 			"Turkmen",
 			"Tuvinian",
 			"Uzbek__Northern"
+		];
+		var central_and_north_asia_code = [
+			"bxr", // Buriat__Russia
+			"kaa", // Kara-Kalpak
+			"kjh", // Khakas
+			"kca", // Khanty
+			"os", // Ossetic
+			"sah", // Sakha
+			"alt", // Southern_Altai
+			"tk", // Turkmen
+			"tyv", // Tuvinian
+			"uzn" // Uzbek__Northern
 		];
 		var oceania_lang = [
 			"Abau", //  aau
@@ -4777,6 +4929,235 @@ step.util = {
 			"English", // en
 			"French" // fr
 		];
+		var oceania_code = [
+			"aau", // Abau
+			"adz", // Adzera
+			"agd", // Agarabi
+			"amp", // Alamblak
+			"gah", // Alekano
+			"amm", // Ama__Papua_New_Guinea_
+			"amn", // Amanab
+			"tvk", // Ambrym__Southeast
+			"abt", // Ambulas
+			"aey", // Amele
+			"aby", // Aneme_Wake
+			"agm", // Angaataha
+			"akh", // Angal_Heneng
+			"agg", // Angor
+			"boj", // Anjam
+			"aak", // Ankave
+			"aui", // Anuki
+			"aon", // Arapesh__Bumbita
+			"mwc", // Are
+			"aai", // Arifama-Miniafia
+			"msy", // Aruamu
+			"avt", // Au
+			"kud", // _Auhelawa
+			"awb", // Awa__Papua_New_Guinea_
+			"awx", // Awara
+			"auy", // Awiyaana
+			"bbb", // Barai
+			"mlp", // Bargam
+			"bch", // Bariai
+			"byr", // Baruya
+			"bef", // Benabena
+			"big", // Biangai
+			"bhl", // Bimin
+			"bon", // Bine
+			"bjr", // Binumarien
+			"bnp", // Bola
+			"ksr", // Borong
+			"mux", // Bo-Ung
+			"mmo", // Buang__Mangga
+			"bzh", // Buang__Mapos
+			"buk", // Bugawac
+			"ape", // Bukiyip
+			"bdd", // Bunama
+			"tte", // Bwanabwana
+			"ch", // Chamorro
+			"cjv", // Chuave
+			"mps", // Dadibi
+			"dgz", // Daga
+			"aso", // Dano
+			"dww", // Dawawa
+			"ded", // Dedua
+			"dob", // Dobu
+			"kqc", // Doromu-Koki
+			"etr", // Edolo
+			"enq", // Enga
+			"mcq", // Ese
+			"nou", // Ewage-Notu
+			"fai", // Faiwol
+			"faa", // Fasu
+			"ppo", // Folopa
+			"for", // Fore
+			"pwg", // Gapapaiwa
+			"bmk", // Ghayavi
+			"bbr", // Girawa
+			"gvf", // Golin
+			"ghs", // Guhu-Samane
+			"dah", // Gwahatike
+			"hla", // Halia
+			"wos", // Hanga_Hundi
+			"hmo", // Hiri_Motu
+			"hot", // Hote
+			"hui", // Huli
+			"yml", // Iamalele
+			"ian", // Iatmul
+			"viv", // Iduna
+			"imo", // Imbongu
+			"ino", // Inoke-Yate
+			"ipi", // Ipili
+			"kbm", // Iwal
+			"iws", // Iwam__Sepik
+			"nca", // Iyo
+			"kqf", // Kakabai
+			"kmh", // Kalam
+			"bco", // Kaluli
+			"kms", // Kamasau
+			"xla", // Kamula
+			"soq", // Kanasi
+			"kqw", // Kandas
+			"gam", // Kandawo
+			"kmu", // Kanite
+			"kpg", // Kapingamarangi
+			"leu", // Kara__Papua_New_Guinea_
+			"yuj", // Karkar-Yuri
+			"kmg", // Kâte
+			"khz", // Keapara
+			"bmh", // Kein
+			"xte", // Ketengban
+			"kjs", // Kewa__East
+			"kew", // Kewa__West
+			"kyg", // Keyagana
+			"kpw", // Kobon
+			"kpx", // Koiali__Mountain
+			"kpf", // Komba
+			"xbi", // Kombio
+			"kpr", // Korafe-Yegha
+			"kze", // Kosena
+			"ksd", // Kuanua
+			"kgf", // Kube
+			"kue", // Kuman
+			"kup", // Kunimaipa
+			"kto", // Kuot
+			"tnk", // Kwamera
+			"kwj", // Kwanga
+			"kmo", // Kwoma
+			"kyc", // Kyaka
+			"lbb", // Label
+			"uvl", // Lote
+			"mmx", // Madak
+			"mzz", // Maiadomu
+			"mti", // Maiwa__Papua_New_Guinea_
+			"mva", // Manam
+			"mbh", // Mangseng
+			"mi", // Maori
+			"mlh", // Mape
+			"dad", // Marik
+			"klv", // Maskelynes
+			"mhl", // Mauwake
+			"mna", // Mbula
+			"mek", // Mekeo
+			"med", // Melpa
+			"sim", // Mende__Papua_New_Guinea_
+			"mee", // Mengen
+			"mpt", // Mian
+			"mpp", // Migabac
+			"mpx", // Misima-Panaeati
+			"mox", // Molima
+			"meu", // Motu
+			"aoj", // Mufian
+			"emi", // Mussau-Emira
+			"tuc", // Mutu
+			"myw", // Muyuw
+			"nas", // Naasioi
+			"naf", // Nabak
+			"nak", // Nakanai
+			"nss", // Nali
+			"nvm", // Namiae
+			"nsn", // Nehan
+			"nif", // Nek
+			"nbq", // Nggem
+			"nii", // Nii
+			"gaw", // Nobonob
+			"nop", // Numanggang
+			"lid", // Nyindrou
+			"kkc", // Odoodee
+			"opm", // Oksapmin
+			"ong", // Olo
+			"aom", // Ömie
+			"okv", // Orokaiva
+			"pma", // Paama
+			"ptp", // Patep
+			"gfk", // Patpatar
+			"ata", // Pele-Ata
+			"pon", // Pohnpeian
+			"byx", // Qaqet
+			"rai", // Ramoaaina
+			"rwo", // Rawa
+			"roo", // Rotokas
+			"apz", // Safeyoka
+			"sbe", // Saliba
+			"sll", // Salt-Yui
+			"ssx", // Samberigi
+			"sny", // Saniyo-Hiyewe
+			"sps", // Saposa
+			"ssg", // Seimat
+			"spl", // Selepet
+			"snp", // Siane
+			"snc", // Sinaugoro
+			"xsi", // Sio
+			"ssd", // Siroi
+			"bmu", // Somba-Siawari
+			"swp", // Suau
+			"sue", // Suena
+			"sua", // Sulka
+			"sgz", // Sursurunga
+			"knv", // Tabo
+			"tbg", // Tairora__North
+			"omw", // Tairora__South
+			"tbc", // Takia
+			"tgg", // Tangga
+			"tgp", // Tangoa
+			"tnn", // Tanna__North
+			"nwi", // Tanna__Southwest
+			"tpa", // Taupota
+			"tbo", // Tawala
+			"tlf", // Telefol
+			"tim", // Timbe
+			"tpz", // Tinputz
+			"tpi", // Tok_Pisin
+			"iou", // Tuma-Irumu
+			"lcm", // Tungag
+			"ubr", // Ubir
+			"gdn", // Umanakaina
+			"ubu", // Umbu-Ungu
+			"wnu", // Usan
+			"usa", // Usarufa
+			"waj", // Waffa
+			"rro", // Waima
+			"wnc", // Wantoat
+			"wrs", // Waris
+			"wsk", // Waskia
+			"wed", // Wedau
+			"wer", // Weri
+			"gdr", // Wipi
+			"wiu", // Wiru
+			"wuv", // Wuvulu-Aua
+			"jae", // Yabem
+			"yrb", // Yareba
+			"yuw", // Yau__Morobe_Province_
+			"yby", // Yaweyuha
+			"yle", // Yele
+			"yss", // Yessan-Mayo
+			"yon", // Yongkom
+			"yut", // Yopno
+			"kji", // Zabana
+			"zia", // Zia
+			"en", // English
+			"fr" // French
+		];
 		var south_asia_lang = [
 			"Assamese", // asm
 			"Bengali", // ben
@@ -4795,10 +5176,30 @@ step.util = {
 			"Panjabi", // pan
 			"Sanskrit",
 			"Tamil", // tam
-
 			"Telugu", // tel
 			"Urdu", // ur
 			"English" // en
+		];
+		var south_asia_code = [
+			"asm", // Assamese
+			"ben", // Bengali
+			"hne", // Chhattisgarhi
+			"guj", // Gujarati
+			"hi", // Hindi
+			"kn", // Kannada
+			"kpb", // Kurumba__Mullu
+			"mr", // Marathi
+			"rmz", // Marma
+			"ml", // Malayalam
+			"nep", // Nepali
+			"npi", // Nepali__individual_language_
+			"ori", // Oriya
+			"pan", // Panjabi
+			"sa", // Sanskrit
+			"ta", // Tamil
+			"te", // Telugu
+			"ur", // Urdu
+			"en" // English
 		];
 		var southeast_asia_lang = [
 			"Bambam", // ptu
@@ -4813,8 +5214,6 @@ step.util = {
 			"Karen__Yintale",
 			"Kayah__Eastern",
 			"Mal",
-
-//			"Orya", // ury - might not exist May 20, 2024
 			"Sama__Central", // sml
 			"Tagalog", // tl
 			"Tausug",
@@ -4827,11 +5226,34 @@ step.util = {
 			"Spanish", // es
 			"Chinese" // zh
 		];
+		var southeast_asia_code = [
+			"ptu", // Bambam
+			"my", // Burmese
+			"ceb", // Cebuano
+			"khm", // Central_Khmer
+			"hil", // Hiligaynon
+			"ilo", // Iloko
+			"id", // Indonesian
+			"kxf", // Karen__Manumanaw
+			"ksw", // Karen__S_gaw
+			"kvy", // Karen__Yintale
+			"eky", // Kayah__Eastern
+			"mlf", // Mal
+			"sml", // Sama__Central
+			"tl", // Tagalog
+			"tsg", // Tausug
+			"th", // Thai
+			"ppk", // Uma
+			"vi", // Vietnamese
+			"zo", // Zou
+			"en", // English
+			"fr", // French
+			"es", // Spanish
+			"zh" // Chinese
+		];
 		var western_asia_lang = [
 			"Arabic", // ar
 			"Armenian", // hy
-//			"Azerbaijani", // az - might not exist May 20, 2024
-//			"Azerbaijani__South", // azb - might not exist May 20, 2024
 			"Coptic", // cop
 			"Kurdish",
 			"Persian", // fa
@@ -4843,14 +5265,27 @@ step.util = {
 			"Turkmen",
 			"English" // en
 		];
-        var arrayToProcess = [];
+		var western_asia_code = [
+			"ar", // Arabic
+			"hy", // Armenian
+			"cop", // Coptic
+			"ku", // Kurdish
+			"fa", // Persian
+			"pes", // Persian__Iranian
+			"he", // Hebrew
+			"hbo", // Hebrew__Ancient
+			"syr", // Syriac
+			"tr", // Turkish
+			"tk", // Turkmen
+			"en" // English			
+		];
         if (testMode) { // This has to be called inside the debugger when the modal is showing "All" the languages and they type in, "step.util.showByGeo(true)" in the debugger's console.
 						// If the above language codes covers all the Bibles on the web server, it should hide everything.
             $('.langSpan').show();
             $('.langBtn').show();
             $('.langUL').show();
 			var tmp = confirm("Make sure you run this in the All languages tab.");
-            arrayToProcess = africa_lang.concat(americas_lang).concat(east_asia_lang).concat(europe_lang).concat(oceania_lang)
+            var arrayToProcess = africa_lang.concat(americas_lang).concat(east_asia_lang).concat(europe_lang).concat(oceania_lang)
                 .concat(south_asia_lang).concat(southeast_asia_lang).concat(western_asia_lang).concat(central_and_north_asia_lang);
 			var allNotFound = ""
 			for (var i = 0; i < arrayToProcess.length; i++) {
@@ -4861,8 +5296,20 @@ step.util = {
                 $('.ul_' + arrayToProcess[i]).hide();
             }
 			if (allNotFound !== "")
-				console.log("Languages not found " + allNotFound);
-			tmp = confirm("All buttons for the different languages and Bibles should be hidden");
+				console.log("Language names not found " + allNotFound);
+			allNotFound = "";
+            arrayToProcess = africa_code.concat(americas_code).concat(east_asia_code).concat(europe_code).concat(oceania_code)
+                .concat(south_asia_code).concat(southeast_asia_code).concat(western_asia_code).concat(central_and_north_asia_code);
+			for (var i = 0; i < arrayToProcess.length; i++) {
+				if ($('.ul_lc_' + arrayToProcess[i]).length == 0) {
+					allNotFound += "," + arrayToProcess[i];
+				}
+                $('.btn_lc_' + arrayToProcess[i]).hide();
+                $('.ul_lc_' + arrayToProcess[i]).hide();
+            }
+			if (allNotFound !== "")
+				console.log("Language codes not found " + allNotFound);
+			tmp = confirm("Scroll down to the bottom in the list of languages. All buttons for the different languages and Bibles should be hidden");
         }
         else {
        		var geo = $( ".selectGeo option:selected" ).val();
@@ -4872,21 +5319,52 @@ step.util = {
                 $('.langUL').hide();
             }
             else {
-                if (geo === "africa") arrayToProcess = africa_lang;
-                else if (geo === "americas") arrayToProcess = americas_lang;
-                else if (geo === "east_south_east_asia") arrayToProcess = east_asia_lang.concat(southeast_asia_lang);
-                else if (geo === "europe") arrayToProcess = europe_lang;
-                else if (geo === "oceania") arrayToProcess = oceania_lang;
-                else if (geo === "south_asia") arrayToProcess = south_asia_lang;
-                else if (geo === "western_asia") arrayToProcess = western_asia_lang;
-				else if (geo === "central_and_north_asia") arrayToProcess = central_and_north_asia_lang;
+				var langsToProcess = [];
+				var codesToProcess = [];
+                if (geo === "africa") {
+					langsToProcess = africa_lang;
+					codesToProcess = africa_code;
+				}
+                else if (geo === "americas") {
+					langsToProcess = americas_lang;
+					codesToProcess = americas_code;
+				}
+                else if (geo === "east_south_east_asia") {
+					langsToProcess = east_asia_lang.concat(southeast_asia_lang);
+					codesToProcess = east_asia_code.concat(southeast_asia_code);
+				}
+                else if (geo === "europe") {
+					langsToProcess = europe_lang;
+					codesToProcess = europe_code;
+				}
+                else if (geo === "oceania") {
+					langsToProcess = oceania_lang;
+					codesToProcess = oceania_code;
+				}
+                else if (geo === "south_asia") {
+					langsToProcess = south_asia_lang;
+					codesToProcess = south_asia_code;
+				}
+                else if (geo === "western_asia") {
+					langsToProcess = western_asia_lang;
+					codesToProcess = western_asia_code;
+				}
+				else if (geo === "central_and_north_asia") {
+					langsToProcess = central_and_north_asia_lang;
+					codesToProcess = central_and_north_asia_code;
+				}
                 $('.langSpan').hide();
                 $('.langBtn').hide();
                 $('.langUL').hide();
-                for (var i = 0; i < arrayToProcess.length; i++) {
-                    $('.btn_' + arrayToProcess[i]).show();
-					$('.span_' + arrayToProcess[i]).show();
-                    $('.plusminus_' + arrayToProcess[i]).text('+');
+                for (var i = 0; i < langsToProcess.length; i++) {
+                    $('.btn_' + langsToProcess[i]).show();
+					$('.span_' + langsToProcess[i]).show();
+                    $('.plusminus_' + langsToProcess[i]).text('+');
+                }
+				for (var i = 0; i < codesToProcess.length; i++) {
+                    $('.btn_lc_' + codesToProcess[i]).show();
+					$('.span_lc_' + codesToProcess[i]).show();
+                    $('.plusminus_lc_' + codesToProcess[i]).text('+');
                 }
             }
 			$('.langBtn').removeClass('stepPressedButton');

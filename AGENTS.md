@@ -26,7 +26,7 @@ Backbone and RequireJS, on Bootstrap 3. Everything builds with Maven.
 | `step-server/` | `STEPTomcatServer`, the embedded Tomcat launcher used by the desktop app and local dev |
 | `step-build/` | Shared build config |
 | `step-packages`, `step-war-precompiled`, `step-assembly` | Desktop/installer packaging (profile `standalone-install`) |
-| `step-tools`, `step-test`, `step-web-test` | Not in the default build (commented out in root `pom.xml`); legacy |
+| `step-tools` | Not in the default build (commented out in root `pom.xml`); legacy |
 | `tools/bespoke_osis2mod/` | Vendored C tooling for building modules. Don't touch it unless asked |
 | `docs/step-core-docs`, `docs/step-tools-docs` | Generated Javadoc. Don't edit by hand |
 | `docs/development/` | Developer docs: [setup](docs/development/setup.md), [architecture](docs/development/architecture.md), [making changes](docs/development/making-changes.md) |

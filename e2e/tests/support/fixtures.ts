@@ -1,0 +1,73 @@
+import { test as base, expect, type Locator, type Page } from '@playwright/test';
+
+/**
+ * Shared fixtures for STEP browser tests.
+ *
+ * Every test fails if the page throws an uncaught JavaScript error. During a
+ * refactor that is often the first sign something broke, before any visible
+ * behaviour changes.
+ */
+export const test = base.extend<{ pageErrors: Error[] }>({
+  pageErrors: [
+    async ({ page }, use) => {
+      const errors: Error[] = [];
+      page.on('pageerror', (e) => errors.push(e));
+      await use(errors);
+      expect(errors.map((e) => e.message), 'uncaught page errors').toEqual([]);
+    },
+    { auto: true },
+  ],
+});
+
+export { expect };
+
+export interface PassageQuery {
+  versions: string[];
+  reference: string;
+  /** STEP display option letters, e.g. "HVGUNC". */
+  options?: string;
+  /** e.g. "INTERLINEAR", "INTERLEAVED", "COLUMN" */
+  display?: string;
+}
+
+export function passageUrl({ versions, reference, options = 'HVGUNC', display }: PassageQuery): string {
+  const q = [...versions.map((v) => `version=${v}`), `reference=${reference}`].join('@');
+  let url = `/?q=${q}&options=${options}&skipwelcome`;
+  if (display) url += `&display=${display}`;
+  // STEP_DEBUG=1 makes start.jsp load the individual, unminified JS files
+  // instead of the minified bundle (which also renames object properties).
+  if (process.env.STEP_DEBUG) url += '&debug';
+  return url;
+}
+
+/** Opens a passage and waits until its words (with Strong's tags) are rendered. */
+export async function openPassage(page: Page, query: PassageQuery): Promise<Locator> {
+  await page.goto(passageUrl(query));
+  const passage = page.locator('.passageContainer[passage-id="0"] .passageContentHolder');
+  await expect(passage.locator('[strong]').first()).toBeVisible();
+  return passage;
+}
+
+/**
+ * Words in the passage tagged with a given Strong's number. The `strong`
+ * attribute is a space-separated list, e.g. "G3588 G3056 lemma.TR:ο lemma.TR:λογος",
+ * so `~=` matches a whole token.
+ */
+export function wordsWithStrong(passage: Locator, strong: string): Locator {
+  return passage.locator(`[strong~="${strong}"]`);
+}
+
+/** Elements in the passage that currently carry a CSS class. */
+export function withClass(passage: Locator, cls: string): Locator {
+  return passage.locator(`.${cls}`);
+}
+
+/** Strong's attribute values of every element that has `cls`. */
+export async function strongsWithClass(passage: Locator, cls: string): Promise<string[]> {
+  return withClass(passage, cls).evaluateAll((els) => els.map((e) => e.getAttribute('strong') ?? ''));
+}
+
+export const quickLexicon = (page: Page) => page.locator('#quickLexicon');
+
+/** Mouse-hover delay before the quick lexicon opens (MOUSE_PAUSE in step_constants.js). */
+export const MOUSE_PAUSE_MS = 450;

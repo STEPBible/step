@@ -61,6 +61,9 @@ attachments, so drag the mp4 into the PR description in the browser.
   transliterations, and the results they open. The reference autocomplete of
   the old search box (`#top_input_area`) is hidden in today's UI; see the note
   at the top of the spec.
+- `tests/passage-picker.spec.ts`, `tests/bible-picker.spec.ts` (+ `support/pickers.ts`):
+  the reference button (pick a book and chapter, or type `Rev 21`) and the
+  version button (tick or untick translations). Free modules only.
 - `tests/strongs-hover.spec.ts`: Strong's hover highlighting, the quick
   lexicon and click-to-focus/sidebar.
 - `tests/strongs.touch.spec.ts`: held-touch vs. short-touch behaviour.
@@ -87,6 +90,11 @@ attachments, so drag the mp4 into the PR description in the browser.
 - **Touch needs a real held touch.** STEP ignores touches shorter than 50ms
   (`TOUCH_DURATION`), so `locator.tap()` does nothing. Use the `touch()` helper
   in the touch spec, which holds the touch through the DevTools protocol.
+
+## Test hooks
+
+Where a control has no accessible name (icon-only buttons), the app carries a
+`data-testid`: `passage-picker-back` (the arrow in the passage picker).
 
 ## Known flakes
 

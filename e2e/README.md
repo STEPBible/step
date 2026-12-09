@@ -67,6 +67,9 @@ attachments, so drag the mp4 into the PR description in the browser.
 - `tests/display-options.spec.ts` (+ `support/display.ts`): the gear menu:
   Interleaved, Column view and Interlinear (KJV + OSHB), and the display toggles
   (headings, verse numbers, verses on separate lines, red letters).
+- `tests/notes-and-interlinear-hover.spec.ts`: footnote markers (▼) and their
+  hover note, and hovering words in Interlinear view. Cross-reference popups are
+  not covered (no free module has cross-references).
 - `tests/strongs-hover.spec.ts`: Strong's hover highlighting, the quick
   lexicon and click-to-focus/sidebar.
 - `tests/strongs.touch.spec.ts`: held-touch vs. short-touch behaviour.

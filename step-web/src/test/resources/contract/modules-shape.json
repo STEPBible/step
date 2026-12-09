@@ -1,0 +1,22 @@
+{
+  "languageCode" : "STRING",
+  "languageName" : "STRING",
+  "versions" : [ {
+    "category" : "STRING",
+    "hasAllNTOTorBoth" : "STRING",
+    "hasHeadings" : "BOOLEAN",
+    "hasMorphology" : "BOOLEAN",
+    "hasNotes" : "BOOLEAN",
+    "hasRedLetter" : "BOOLEAN",
+    "hasSeptuagintTagging" : "BOOLEAN",
+    "hasStrongs" : "BOOLEAN",
+    "initials" : "STRING",
+    "languageCode" : "STRING",
+    "languageName" : "STRING",
+    "name" : "STRING",
+    "originalLanguage" : "STRING",
+    "questionable" : "BOOLEAN",
+    "shortInitials" : "STRING",
+    "versification" : "STRING"
+  } ]
+}

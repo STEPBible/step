@@ -1,0 +1,32 @@
+{
+  "endRange" : 4,
+  "extraVersions" : null,
+  "fragment" : false,
+  "interlinearMode" : "NONE",
+  "languageCode" : [ "grc" ],
+  "longName" : "Genesis 1:1",
+  "masterVersion" : "LXX",
+  "multipleRanges" : false,
+  "nextChapter" : {
+    "lastChapter" : false,
+    "name" : "Genesis 2",
+    "osisKeyId" : "Gen.2"
+  },
+  "options" : "ABCEGLMNOSTVXZ",
+  "osisId" : "Gen.1.1",
+  "previousChapter" : {
+    "lastChapter" : false,
+    "name" : "Genesis 1",
+    "osisKeyId" : "Gen.1"
+  },
+  "reference" : "Genesis 1:1",
+  "removedOptions" : [ ],
+  "searchTokens" : null,
+  "searchType" : "PASSAGE",
+  "selectedOptions" : "V",
+  "signature" : null,
+  "startRange" : 4,
+  "strongNumbers" : null,
+  "title" : null,
+  "value" : "<div tabindex='-1' style='direction: ltr;' class='passageContentHolder'><h2 class='xgen'>\n                                ‏\n                            Genesis 1:1</h2><span lang='grc' dir='ltr' class='verse ltrDirection'><a name='Gen.1.1' class='verseLink'><span class='verseNumber'>1</span></a><span morph='robinson:PREP' strong='G1722'>Εν</span> <span morph='robinson:N-DSF' strong='G0746'>αρχη</span> <span morph='robinson:V-AAI-3S' strong='G4160'>εποιησεν</span> <span morph='robinson:T-NSM' strong='G3588'>ὁ</span> <span morph='robinson:N-NSM' strong='G2316'>θεος</span> <span morph='robinson:T-ASM' strong='G3588'>τον</span> <span morph='robinson:N-ASM' strong='G3772'>ουρανον</span> <span morph='robinson:CONJ' strong='G2532'>και</span> <span morph='robinson:T-ASF' strong='G3588'>την</span> <span morph='robinson:N-ASF' strong='G1093'>γην.</span></span> </div>"
+}

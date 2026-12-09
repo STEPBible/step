@@ -1,0 +1,32 @@
+{
+  "endRange" : 6,
+  "extraVersions" : null,
+  "fragment" : false,
+  "interlinearMode" : "NONE",
+  "languageCode" : [ "en" ],
+  "longName" : "Genesis 1:1-3",
+  "masterVersion" : "KJV",
+  "multipleRanges" : false,
+  "nextChapter" : {
+    "lastChapter" : false,
+    "name" : "Genesis 2",
+    "osisKeyId" : "Gen.2"
+  },
+  "options" : "ABCEHLMNRSTVXZ",
+  "osisId" : "Gen.1.1 Gen.1.2 Gen.1.3",
+  "previousChapter" : {
+    "lastChapter" : false,
+    "name" : "Genesis 1",
+    "osisKeyId" : "Gen.1"
+  },
+  "reference" : "Genesis 1:1-3",
+  "removedOptions" : [ ],
+  "searchTokens" : null,
+  "searchType" : "PASSAGE",
+  "selectedOptions" : "CHNV",
+  "signature" : null,
+  "startRange" : 4,
+  "strongNumbers" : null,
+  "title" : null,
+  "value" : "<div tabindex='-1' style='direction: ltr;' class='passageContentHolder'><h2 class='xgen'>\n                                ‏\n                            Genesis 1:1-3</h2><span lang='en' dir='ltr' class='verse ltrDirection'><a name='Gen.1.1' class='verseLink'><span class='verseNumber'>1</span></a><a name='Gen.1.1' class='verseLink'></a><span strong='H7225' class=''>In the beginning</span> <span strong='H0430' class=''>God</span> <span morph='strongMorph:TH8804' strong='H0853 H1254' class=''>created</span> <span strong='H8064' class=''>the heaven</span> <span strong='H0853' class=''>and</span> <span strong='H0776' class=''>the earth</span>.</span> <span lang='en' dir='ltr' class='verse ltrDirection'><a name='Gen.1.2' class='verseLink'><span class='verseNumber'>2</span></a><a name='Gen.1.2' class='verseLink'></a><span strong='H0776' class=''>And the earth</span> <span morph='strongMorph:TH8804' strong='H1961' class=''>was</span> <span strong='H8414' class=''>without form</span> <span strong='H0922' class=''>and void</span>; <span strong='H2822' class=''>and darkness</span> <span><em>was</em></span> <span strong='H6440' class=''>upon the face</span> <span strong='H8415' class=''>of the deep</span>. <span strong='H7307' class=''>And the Spirit</span> <span strong='H0430' class=''>of God</span> <span morph='strongMorph:TH8764' strong='H7363' class=''>moved</span> <span strong='H5921' class=''>upon</span> <span strong='H6440' class=''>the face</span> <span strong='H4325' class=''>of the waters</span>.</span> <span lang='en' dir='ltr' class='verse ltrDirection'><a name='Gen.1.3' class='verseLink'><span class='verseNumber'>3</span></a><a name='Gen.1.3' class='verseLink'></a><span strong='H0430' class=''>And God</span> <span morph='strongMorph:TH8799' strong='H0559' class=''>said</span>, <span morph='strongMorph:TH8799' strong='H1961' class=''>Let there be</span> <span strong='H0216' class=''>light</span>: <span strong='H0216' class=''>and there was light</span>.</span> </div>"
+}

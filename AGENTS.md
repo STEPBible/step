@@ -50,6 +50,10 @@ curl -s 'http://localhost:8989/rest/search/masterSearch/version=ESV|reference=Jo
 # Unit tests
 mvn test -pl step-core
 mvn test -pl step-core -Dtest=SomeClassTest
+
+# Server contract snapshots (passage HTML, search, lexicon JSON that the JS depends on)
+mvn test -pl step-web -am -Dtest=ServerContractTest
+mvn test -pl step-web -am -Dtest=ServerContractTest -Dstep.snapshots.update=true   # accept an intended change, then review the git diff
 ```
 
 Notes:
@@ -58,6 +62,12 @@ Notes:
   `mvn verify` on every PR, so the unit tests must pass. Tests that need
   installed Bible modules skip themselves when the modules are missing
   (`TestUtils.assumeBiblesInstalled`). If you add one, use that too.
+- **Server contract snapshots** (`step-web/src/test/java/.../contract/ServerContractTest.java`,
+  files in `step-web/src/test/resources/contract/`) replay real REST calls through the
+  controllers and diff the JSON. A failure means the server now sends the browser
+  something different: confirm that is intended before updating the snapshots.
+  They use only freely licensed modules (KJV, OSHB, LXX_th), keep them to a few
+  verses, and skip when KJV isn't installed.
 - **`mvn test` after `install` can leave `step-web/target/step-web` half-built**
   (the minified bundles still contain `STEP_SERVER_VERSION_TOKEN`). Re-run
   `mvn install -DskipTests` before serving it again.

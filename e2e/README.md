@@ -37,6 +37,9 @@ Every PR that adds browser tests should include a recording of them running:
 npm run record -- <spec name>      # e.g. passage-navigation; omit to record everything
 ```
 
+To point it (or `npm test`) at another server, set `STEP_URL`: `STEP_URL=http://localhost:8990 npm run record`
+on macOS/Linux, `$env:STEP_URL="http://localhost:8990"; npm run record` in PowerShell.
+
 This runs desktop Chromium slowed down (400 ms per action; `STEP_SLOWMO=ms` to change it) with no overlays, and
 writes `recording/recording.mp4` (needs `ffmpeg`). GitHub has no API for PR
 attachments, so drag the mp4 into the PR description in the browser.

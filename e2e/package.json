@@ -8,7 +8,7 @@
     "test:headed": "playwright test --headed",
     "report": "playwright show-report",
     "install-browsers": "playwright install chromium webkit",
-    "record": "bash scripts/record.sh"
+    "record": "node scripts/record.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

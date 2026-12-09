@@ -2565,7 +2565,7 @@ step.util = {
 			'<div class="modal-dialog">' +
 				'<div class="modal-content stepModalFgBg" style="width:95%;max-width:100%;top:0;right:0;bottom:0;left:0;-webkit-overflow-scrolling:touch">' +
 					'<div class="modal-header">' +
-						'<button id="pssgModalBackButton" type="button" style="border:none;float:left;font-size:16px" onclick=step.passageSelect.goBackToPreviousPage()><i class="glyphicon glyphicon-arrow-left"></i></button>' +
+						'<button id="pssgModalBackButton" data-testid="passage-picker-back" type="button" style="border:none;float:left;font-size:16px" onclick=step.passageSelect.goBackToPreviousPage()><i class="glyphicon glyphicon-arrow-left"></i></button>' +
 						'<span class="pull-right">' +
 							step.util.modalCloseBtn("passageSelectionModal") +
 							'<span class="pull-right">&nbsp;&nbsp;&nbsp;</span>' +

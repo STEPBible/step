@@ -73,6 +73,9 @@ attachments, so drag the mp4 into the PR description in the browser.
 - `tests/sidebar.spec.ts`, `tests/copy.spec.ts`, `tests/panels.spec.ts`: the
   sidebar and top-menu tools (word analysis, Analysis, Grammar, Font), the Copy
   dialog (clipboard checks run on Chromium only) and adding/closing panels.
+- `tests/bookmarks.spec.ts`, `tests/menu-defaults.spec.ts`: Recent/pinned
+  bookmarks (kept in localStorage) and what the options menu shows to a
+  first-time visitor. Each test gets a fresh browser context, so storage is empty.
 - `tests/strongs-hover.spec.ts`: Strong's hover highlighting, the quick
   lexicon and click-to-focus/sidebar.
 - `tests/strongs.touch.spec.ts`: held-touch vs. short-touch behaviour.

@@ -29,6 +29,18 @@ Useful variants:
 | `STEP_DEBUG=1 npm test` | Load STEP's unminified JS files (`?debug`) instead of the minified bundle |
 | `npx playwright test --project=mobile-chromium` | Only the touch tests |
 
+## Recording for pull requests
+
+Every PR that adds browser tests should include a recording of them running:
+
+```bash
+npm run record -- <spec name>      # e.g. passage-navigation; omit to record everything
+```
+
+This runs desktop Chromium at normal speed (no slow-motion, no overlays) and
+writes `recording/recording.mp4` (needs `ffmpeg`). GitHub has no API for PR
+attachments, so drag the mp4 into the PR description in the browser.
+
 ## Layout
 
 - `playwright.config.ts`: three projects.

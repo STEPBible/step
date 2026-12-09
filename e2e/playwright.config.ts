@@ -24,6 +24,8 @@ export default defineConfig({
     baseURL: process.env.STEP_URL ?? 'http://localhost:8989',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    // STEP_VIDEO=1 (see scripts/record.sh) records every test, at normal speed, for PR descriptions.
+    video: process.env.STEP_VIDEO ? { mode: 'on', size: { width: 1400, height: 900 } } : 'off',
   },
   projects: [
     {

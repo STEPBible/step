@@ -37,7 +37,7 @@ Every PR that adds browser tests should include a recording of them running:
 npm run record -- <spec name>      # e.g. passage-navigation; omit to record everything
 ```
 
-This runs desktop Chromium at normal speed (no slow-motion, no overlays) and
+This runs desktop Chromium slowed down (400 ms per action; `STEP_SLOWMO=ms` to change it) with no overlays, and
 writes `recording/recording.mp4` (needs `ffmpeg`). GitHub has no API for PR
 attachments, so drag the mp4 into the PR description in the browser.
 

@@ -3,8 +3,8 @@
 #
 #   npm run record -- passage-navigation      # specs matching a name (default: all)
 #
-# Runs the desktop Chromium project with video on (same speed as a normal run,
-# no overlays), then joins the per-test recordings into recording/recording.mp4.
+# Runs the desktop Chromium project with video on and each action slowed
+# down (STEP_SLOWMO ms, default 400; no overlays), then joins the per-test recordings into recording/recording.mp4.
 # Needs ffmpeg. GitHub has no API for PR attachments: drag the mp4 into the PR
 # description (or a comment) in the browser.
 set -euo pipefail

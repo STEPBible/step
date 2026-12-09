@@ -76,6 +76,12 @@ attachments, so drag the mp4 into the PR description in the browser.
 - `tests/bookmarks.spec.ts`, `tests/menu-defaults.spec.ts`: Recent/pinned
   bookmarks (kept in localStorage) and what the options menu shows to a
   first-time visitor. Each test gets a fresh browser context, so storage is empty.
+- `tests/standalone-pages.spec.ts`: loads every page under `html/` and `J_Apps/`
+  (found by reading the source tree, so new pages are included) and fails on
+  uncaught JS errors or requests to STEP that return 400+. Pages that are broken
+  today are listed in `KNOWN_BROKEN` and marked as expected failures (when one is
+  fixed its test fails, telling you to delete the entry). `tests/resources-menu.spec.ts`
+  checks the Resources menu and Chronology.
 - `tests/strongs-hover.spec.ts`: Strong's hover highlighting, the quick
   lexicon and click-to-focus/sidebar.
 - `tests/strongs.touch.spec.ts`: held-touch vs. short-touch behaviour.

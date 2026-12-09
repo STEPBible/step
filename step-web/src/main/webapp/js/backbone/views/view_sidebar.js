@@ -1238,7 +1238,7 @@ var SidebarView = Backbone.View.extend({
 
         //add close buttonx
         tabContainer.append(
-            $("<li class='closeSidebar'><a class='glyphicon glyphicon-remove' /></li>")
+            $("<li class='closeSidebar'><a class='glyphicon glyphicon-remove' data-testid='sidebar-close' /></li>")
                 .click(this.closeSidebar));
 
         return tabContainer;

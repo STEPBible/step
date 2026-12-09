@@ -70,6 +70,9 @@ attachments, so drag the mp4 into the PR description in the browser.
 - `tests/notes-and-interlinear-hover.spec.ts`: footnote markers (▼) and their
   hover note, and hovering words in Interlinear view. Cross-reference popups are
   not covered (no free module has cross-references).
+- `tests/sidebar.spec.ts`, `tests/copy.spec.ts`, `tests/panels.spec.ts`: the
+  sidebar and top-menu tools (word analysis, Analysis, Grammar, Font), the Copy
+  dialog (clipboard checks run on Chromium only) and adding/closing panels.
 - `tests/strongs-hover.spec.ts`: Strong's hover highlighting, the quick
   lexicon and click-to-focus/sidebar.
 - `tests/strongs.touch.spec.ts`: held-touch vs. short-touch behaviour.
@@ -100,7 +103,7 @@ attachments, so drag the mp4 into the PR description in the browser.
 ## Test hooks
 
 Where a control has no accessible name (icon-only buttons), the app carries a
-`data-testid`: `passage-picker-back` (the arrow in the passage picker).
+`data-testid`: `passage-picker-back` (the arrow in the passage picker) and `sidebar-close` (the × of the sidebar).
 
 ## Known flakes
 

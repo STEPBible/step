@@ -50,9 +50,16 @@ Screenshot comparisons (`toHaveScreenshot`) of STEP's key screens, so a restyle 
 upgrade shows up as a reviewable image diff. They are **not** part of `npm test` and not run in CI yet
 (CI is a later step); you run them locally, in Docker.
 
-Screens (1440x900 `desktop` and 375x812 `mobile`, 14 images in `snapshots/`): home page with a passage,
-interlinear, Bible picker, passage picker, search dialog, sidebar with a lexicon entry (on the phone the
-quick lexicon that opens instead), and one standalone page. Free modules only (KJV, OSHB).
+Screens (1440x900 `desktop` and 375x812 `mobile`, 22 images in `snapshots/`): home page with a passage,
+interlinear, Bible picker, passage picker, search dialog, and the sidebar with a lexicon entry (on the phone,
+the quick lexicon that opens instead). Plus five **Resources pages**, chosen to differ from each other: Harmony of
+the Gospels (long table with search), Biblical locations (table, icons, select), Chronology (timeline),
+Genealogy (SVG family tree) and Maps (tabbed image viewer). Free modules only (KJV, OSHB); the Resources
+pages show references, not Bible text.
+
+On a wide screen the table pages redirect into `split.html`, which embeds the whole STEP app in the default Bible
+(often a licensed one). The tests open them inside a frame of their own, which skips the redirect, and map the
+versioned `html/json/<version>/` path that built pages request to the plain path a dev server serves.
 
 ```bash
 # STEP must be running on the host (default http://localhost:8989)

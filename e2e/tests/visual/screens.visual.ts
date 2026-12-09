@@ -150,13 +150,63 @@ test.describe('key screens', () => {
     await settle(page);
     await expect(page).toHaveScreenshot('sidebar-lexicon.png', shot(page));
   });
+});
 
-  test('standalone page', async ({ page }) => {
-    // The keyboard shortcuts page: static content, no server data.
-    // A 404 page would make a perfectly stable (and useless) baseline, so insist on a real page.
-    const response = await page.goto('/html/keyboard_shortcut.html');
-    expect(response?.status()).toBe(200);
+/**
+ * Pages from the Resources menu. They are plain HTML pages that share STEP's
+ * Bootstrap 3 / jQuery / step-template.css, so a restyle or library upgrade
+ * changes them, and they differ from each other: a long table with search,
+ * a table with a map image and a select, a timeline, an SVG family tree, and
+ * a tabbed map viewer. None shows Bible text (only references).
+ */
+test.describe('resources pages', () => {
+  // On a wide screen the table pages redirect into split.html, which puts the
+  // whole STEP app (default Bible: a licensed one on most machines) in a
+  // left-hand frame. Loaded inside a frame of our own they skip that redirect
+  // and show just the table, as on a phone.
+  async function openTablePage(page: Page, path: string) {
+    // In a build, the pages ask for html/json/<version>/x.json (the version token is replaced at
+    // build time), which only a deployed server answers. Map it to the plain path this server has.
+    await page.route(/\/html\/json\/[\d.]+\//, (r) =>
+      r.continue({ url: r.request().url().replace(/\/json\/[\d.]+\//, '/json/') }),
+    );
+    await page.goto('/html/keyboard_shortcut.html'); // any same-origin page to host the frame
+    await page.evaluate((src) => {
+      document.body.innerHTML = `<iframe id="resource" src="${src}" style="position:fixed;inset:0;width:100%;height:100%;border:0"></iframe>`;
+    }, path);
+    await expect(page.frameLocator('#resource').locator('tbody tr').nth(20)).toBeAttached();
+  }
+
+  test('Harmony of the Gospels (long table with search)', async ({ page }) => {
+    await openTablePage(page, '/html/gospel_harmony.html');
     await settle(page);
-    await expect(page).toHaveScreenshot('standalone-page.png', shot(page));
+    await expect(page).toHaveScreenshot('resource-gospel-harmony.png', shot(page));
+  });
+
+  test('Biblical locations (table, icons, select)', async ({ page }) => {
+    await openTablePage(page, '/html/places.html');
+    await settle(page);
+    await expect(page).toHaveScreenshot('resource-places.png', shot(page));
+  });
+
+  test('Chronology (timeline)', async ({ page }) => {
+    await page.goto('/html/J_AppsHtml/J_Chronology/j_chronology.html');
+    await expect(page.getByText('Herod the Great').first()).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot('resource-chronology.png', shot(page));
+  });
+
+  test('Genealogy (family tree drawing)', async ({ page }) => {
+    await page.goto('/html/J_AppsHtml/J_Genealogy/j_genealogy.html');
+    await expect(page.locator('svg').first()).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot('resource-genealogy.png', shot(page));
+  });
+
+  test('Maps (tabbed image viewer)', async ({ page }) => {
+    await page.goto('/html/multimap.html');
+    await expect(page.getByText('Middle East').first()).toBeVisible();
+    await settle(page);
+    await expect(page).toHaveScreenshot('resource-maps.png', shot(page));
   });
 });

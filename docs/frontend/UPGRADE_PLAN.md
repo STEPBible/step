@@ -18,7 +18,9 @@ the agent setup on `claude/agentic-dev-setup-bf17b4`, and the Playwright harness
 | Tests | Java unit tests in CI. Playwright tests for Strong's hover/touch exist on a branch but aren't merged. No JS unit tests, no visual tests, no frontend CI. |
 | Licences | STEP is BSD-3. **intro.js 3.x is AGPL-3.0 or commercial**: verify, and plan to replace it regardless. |
 
-Hard constraints (unchanged): the server keeps returning HTML; Java 8 server; all
+Hard constraints (unchanged, plus contributor platforms): contributors build and test on
+macOS **and Windows** (see [Contributor platforms](#contributor-platforms-macos-and-windows));
+the server keeps returning HTML; Java 8 server; all
 assets ship inside the WAR; one `mvn` command builds the desktop installer; fast on
 poor networks; no runtime CDNs; `?q=…` URLs and users' stored settings/bookmarks are
 public contracts that must keep working.
@@ -51,6 +53,7 @@ public contracts that must keep working.
 | Language | **TypeScript** for new modules; `// @ts-check` on legacy files as they're touched | De facto standard; compiles to plain JS, so it can be dropped later at low cost. |
 | Bundler | **Vite**, run from Maven with `frontend-maven-plugin` (pinned Node + npm, downloaded by Maven) | Output is plain ES modules with hashed filenames; config stays tiny so swapping to esbuild/Rolldown is cheap. Replaces YUI, the per-file lists and the `replacer` hacks. Desktop build stays one `mvn` command. |
 | Package manager | **npm** with a lockfile | Ships with Node; longest support horizon. One `package.json` for the web frontend (location: see decision D7). |
+| Contributor tool versions | **mise** (`mise.toml`: JDK 8, Maven, Node) | One file pins every tool on macOS, Windows and Linux; replaces per-OS install instructions. Optional: the Maven build still downloads its own Node, so `mvn` alone keeps working. |
 | CSS | **Sass → plain CSS with custom properties** (keep `tokens.scss`), modern CSS, logical properties for RTL | Already in use. Drop Bootstrap's CSS per component as the redesign replaces it. |
 | Interactive components | **Custom Elements**, authored with **Lit** where templating helps (decision D2) | Custom Elements work inside server-rendered HTML, in any future framework and in a Capacitor shell. Lit is ~5 KB and maintained by Google; if it dies the elements still run. |
 | Popovers / tooltips | Native Popover API + `@floating-ui/dom` behind `ui/popover.ts` (CSS anchor positioning when the browser baseline allows) | Replaces qTip2 and Bootstrap popovers. |
@@ -107,7 +110,12 @@ change unless noted.
 3. A "user data survives" test: seed `localStorage` with settings/bookmarks from the
    current release, load the new build, assert they still work. Keep fixtures from
    every release that changes storage.
-4. Visual baselines of key screens at 1440×900 and 375×812, in Docker.
+4. Visual baselines of key screens at 1440×900 and 375×812, generated in a pinned
+   Playwright Docker image. Store them in `e2e/snapshots/` via `snapshotPathTemplate`
+   in `playwright.config.ts` (one tree, not `*-snapshots/` folders next to each
+   spec), and mark them binary in `.gitattributes`. Contributors without Docker
+   (common on Windows) update baselines through a manually triggered CI workflow
+   that regenerates them and commits to the PR branch.
 5. CI workflow: build WAR, start embedded server with the free modules, run
    Playwright, upload traces/screenshots on failure. Required check on PRs.
 6. (PR #443; scenarios in #442) Remove the dead 2012 test suites: `step-test` (Selenium 2 on Sauce Labs),
@@ -129,6 +137,14 @@ change unless noted.
 4. Fix `getSafe` URL encoding (`[`, `#`, `%`).
 5. Land the UX branch's phase-0 commit (gzip in embedded Tomcat, tokens, icon
    sprite, mobile header fix) — it's invisible or a pure fix.
+6. Remove the obsolete `_escaped_fragment_` crawler support: `HashBangFragmentFilter`
+   (registered in `StepServletConfig`) and `step-web/src/main/webapp/snapshots/`.
+   It implements Google's 2009 AJAX-crawling scheme, which Google deprecated in
+   2015. Its passage branch already forwards to a `snapshots/passage.jsp` that
+   doesn't exist, and `definition.jsp` hard-codes ESV. Check production access logs
+   for `_escaped_fragment_` traffic first; if any crawler still sends it, redirect
+   to the normal URL instead. A server change, so its own PR. (Unrelated to the
+   test snapshots, despite the name.)
 
 **A3. Build tooling**
 1. Add `frontend-maven-plugin` + Vite. First step builds the *existing* files in the
@@ -267,6 +283,37 @@ on phones, and whether the classic UI survives (D5).
 - stepmobile keeps running until the Capacitor app reaches parity on what users
   rely on, then is retired or frozen.
 
+## Contributor platforms (macOS and Windows)
+
+Many contributors are on Windows, so every workflow in this plan must work there
+without WSL, and CI proves it.
+
+- **Tool versions with mise:** a committed `mise.toml` pins JDK 8 (Zulu), Maven and
+  Node; `mise install` sets up a new machine on macOS, Windows or Linux. Pick
+  backends that support Windows natively (mise's core `java` and `node`; check
+  Maven's) and confirm each on a Windows machine before relying on it. mise is the
+  recommended path, not a requirement: `docs/development/setup.md` keeps manual
+  instructions, and the Maven build keeps downloading its own pinned Node via
+  `frontend-maven-plugin`. A CI check fails if the Node version in `mise.toml` and
+  in `step-web/pom.xml` drift apart.
+- **No shell-only workflows:** `scripts/run-local.sh` and `scripts/sync-webapp.sh`
+  are bash. Replace them with cross-platform equivalents (Node scripts run via
+  npm, or `mise` tasks) once Node is in the toolchain (A3); until then, add
+  PowerShell versions or document the manual steps. npm scripts must not use
+  bash syntax (`&&` chains of Unix tools, `rm -rf`, `VAR=x cmd`); use Node or
+  small cross-platform packages.
+- **Line endings:** add `.gitattributes` (`* text=auto`, `*.sh text eol=lf`,
+  images and snapshot PNGs `binary`) before Windows contributors start writing
+  tests, so snapshots and scripts don't churn.
+- **Paths:** test and build code uses `path.join`/`URL`, never hard-coded `/`;
+  Java tests use `File`/`Path`. Bible data locations already differ per OS
+  (`%APPDATA%\Sword`), and tests must find them the same way the app does.
+- **CI matrix:** run the Maven build, unit tests and Vitest on `windows-latest` as
+  well as `ubuntu-latest`. Playwright behaviour tests may run on Linux only;
+  visual baselines run only in the pinned Docker image, on any OS.
+- **Agent skills** (`run-step`, `frontend-change`, the planned `frontend-test`)
+  give commands that work on both platforms, or both variants.
+
 ## How agents work through this
 
 - Every item above becomes one PR with: scope, the tests it adds or relies on, and
@@ -306,3 +353,4 @@ on phones, and whether the classic UI survives (D5).
 | D6 | Redesign rollout | **Decided:** all on master, no long-lived branch. Non-breaking improvements (B1) ship to everyone in normal releases; structural changes (B2) live in a separate entry point, tested on dev/staging/feature deploys, then opt-in in production until the default flips. |
 | D7 | Open: where the frontend `package.json` and the Capacitor project live | `step-web/frontend/` in this repo; Capacitor in this repo too, so one change updates both. |
 | D8 | Open: standalone `html/` and `J_Apps/` pages: migrate, or leave on old libraries with smoke tests? | Smoke-test now, migrate last. |
+| D9 | Open: confirm mise works for the whole toolchain on Windows (JDK 8, Maven, Node), or choose another version manager | mise, if a Windows contributor confirms it |

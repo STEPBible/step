@@ -315,6 +315,9 @@ public class STEPTomcatServer {
     private Tomcat start() throws Exception {
         final Tomcat tomcat = new Tomcat();
         tomcat.setPort(this.stepPort);
+        // Tomcat 8.5 created the HTTP connector on start(); Tomcat 9 only does it when asked, and
+        // without one the server starts but never listens on the port.
+        tomcat.getConnector();
 
         try (Socket c = new Socket()) {
             c.connect(socket, MAX_WAIT_TO_TEST_PORT_IN_USE_MS);

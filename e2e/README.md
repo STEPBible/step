@@ -56,6 +56,11 @@ attachments, so drag the mp4 into the PR description in the browser.
 - `tests/passage-navigation.spec.ts` (+ `.touch.spec.ts`): `?q=` URLs (chapter,
   range, verse, two versions, search URLs), the chapter arrows, browser
   back/forward, and the passage button following the scroll position.
+- `tests/search.spec.ts` (+ `support/search.ts`): the "Search the Bible" dialog:
+  suggestions for words, phrases, Strong's numbers and Greek/Hebrew
+  transliterations, and the results they open. The reference autocomplete of
+  the old search box (`#top_input_area`) is hidden in today's UI; see the note
+  at the top of the spec.
 - `tests/strongs-hover.spec.ts`: Strong's hover highlighting, the quick
   lexicon and click-to-focus/sidebar.
 - `tests/strongs.touch.spec.ts`: held-touch vs. short-touch behaviour.
@@ -82,6 +87,12 @@ attachments, so drag the mp4 into the PR description in the browser.
 - **Touch needs a real held touch.** STEP ignores touches shorter than 50ms
   (`TOUCH_DURATION`), so `locator.tap()` does nothing. Use the `touch()` helper
   in the touch spec, which holds the touch through the DevTools protocol.
+
+## Known flakes
+
+- In WebKit, under several parallel workers, "the results URL can be reloaded"
+  fails about 1 run in 200 with `Script error for: quick_lexicon` (a lazily
+  loaded script failing to download). CI retries once.
 
 ## Known gaps / open questions
 

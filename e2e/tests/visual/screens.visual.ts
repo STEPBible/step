@@ -152,8 +152,10 @@ test.describe('key screens', () => {
   });
 
   test('standalone page', async ({ page }) => {
-    // The Greek alphabet chart: static content, no server data.
-    await page.goto('/html/greek_alphabet.html');
+    // The keyboard shortcuts page: static content, no server data.
+    // A 404 page would make a perfectly stable (and useless) baseline, so insist on a real page.
+    const response = await page.goto('/html/keyboard_shortcut.html');
+    expect(response?.status()).toBe(200);
     await settle(page);
     await expect(page).toHaveScreenshot('standalone-page.png', shot(page));
   });

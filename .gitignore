@@ -23,3 +23,6 @@ bin
 .claude/worktrees/
 .claude/settings.local.json
 .claude/run-step.sh
+
+# Embedded Tomcat creates tomcat.<port>/ in the working directory at runtime
+tomcat.[0-9]*/

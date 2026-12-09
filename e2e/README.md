@@ -82,6 +82,11 @@ attachments, so drag the mp4 into the PR description in the browser.
   today are listed in `KNOWN_BROKEN` and marked as expected failures (when one is
   fixed its test fails, telling you to delete the entry). `tests/resources-menu.spec.ts`
   checks the Resources menu and Chronology.
+- `tests/user-data.spec.ts` (+ `support/storage.ts`, `fixtures/user-data/`): a
+  returning visitor's saved localStorage (bookmarks, settings, sidebar, in the
+  format Backbone.localStorage writes) is shown and survives use and reloads.
+  To add a case, put another `<name>.json` (key -> string) in `fixtures/user-data/`
+  and load it with `loadStorageFixture`. Keep fixtures small and free of Bible text.
 - `tests/strongs-hover.spec.ts`: Strong's hover highlighting, the quick
   lexicon and click-to-focus/sidebar.
 - `tests/strongs.touch.spec.ts`: held-touch vs. short-touch behaviour.

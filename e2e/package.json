@@ -8,6 +8,7 @@
     "test:headed": "playwright test --headed",
     "report": "playwright show-report",
     "install-browsers": "playwright install chromium webkit",
+    "install-modules": "node scripts/install-free-modules.mjs",
     "record": "node scripts/record.mjs",
     "test:visual": "node scripts/visual.mjs",
     "test:visual:update": "node scripts/visual.mjs --update"

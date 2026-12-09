@@ -8,8 +8,8 @@ jQuery upgrades, ES modules, XSLT changes) can be checked against them.
 
 1. Start STEP locally so it serves on `http://localhost:8989` (build with
    `mvn install -DskipTests`, then run `step-server`'s `STEPTomcatServer`).
-   The server needs the **KJV** module installed. Tests use only public-domain
-   texts.
+   The server needs the **KJV**, **OSHB** and **LXX** modules (STEP Desktop installs them,
+   or see [CI](#ci)). Tests use only freely licensed texts.
 2. In this folder:
 
 ```bash
@@ -28,6 +28,35 @@ Useful variants:
 | `STEP_URL=https://staging.example.org npm test` | Run against another server |
 | `STEP_DEBUG=1 npm test` | Load STEP's unminified JS files (`?debug`) instead of the minified bundle |
 | `npx playwright test --project=mobile-chromium` | Only the touch tests |
+
+## CI
+
+`.github/workflows/e2e-tests.yml` runs the whole suite on every pull request and on pushes to
+`master` (about 20 minutes). It builds JSword and STEP, installs the free modules, starts the
+embedded server, waits for it to answer, indexes the modules, then runs Playwright
+(Chromium, WebKit and the mobile project; one retry).
+
+- **Modules:** only freely licensed ones, installed by `npm run install-modules`
+  (`scripts/install-free-modules.mjs`): KJV and OSHB from CrossWire, LXX_th and THOT from
+  STEP's public package server. ESV, NIV and STEP's ESV_th are licensed and are never
+  downloaded or committed. The server refuses to work without a module called `ESV_th`, so the
+  script registers a **stand-in** (KJV text under that name) when the real one is missing. Tests
+  must not rely on it; name `KJV`, `OSHB` or `LXX` explicitly. A test that truly needs a licensed
+  module should call `test.skip(condition, 'reason')`.
+- **Server flags:** `-Dstep.loader=true` builds STEP's lexicon and subject indexes at startup;
+  `GET /rest/setup/indexAll` then builds the Bible text indexes (search needs them).
+- **If a run fails**, open the run on GitHub and download the artifacts:
+  `playwright-report` (HTML report, plus traces and screenshots in `test-results/`; unzip
+  and run `npx playwright show-report playwright-report`, or open a trace at
+  <https://trace.playwright.dev>) and `step-server-log`.
+- **Visual snapshot tests** (`toHaveScreenshot`) are not part of this suite yet.
+
+To reproduce CI on your machine (PowerShell and bash alike), after `mvn install -DskipTests`:
+`npm run install-modules`, start the server (`STEP_OPTS="-Dstep.loader=true" scripts/run-local.sh` on macOS/Linux; on Windows
+start `STEPTomcatServer` with `-Dstep.loader=true -Dstep.skipBookInstallation=true`), call
+`http://localhost:8989/rest/setup/indexAll` once, then `npm test`. Back up your
+real `Sword`/`JSword` folders first if you have STEP Desktop installed: `install-modules`
+only adds what is missing, but `step.loader=true` rebuilds STEP's indexes.
 
 ## Recording for pull requests
 

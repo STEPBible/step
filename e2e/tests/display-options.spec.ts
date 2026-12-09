@@ -113,10 +113,10 @@ test.describe('display options', () => {
 
   test('Verses on separate lines starts each verse on its own line', async ({ page }) => {
     await openVersions(page, 'KJV', 'Matt.5');
-    await expect(firstPanel(page)).not.toContainText(/\n\s*2And he opened/);
+    await expect(firstPanel(page)).not.toContainText(/\n2And he opened/, { useInnerText: true });
 
     await toggleOption(page, 'Verses on separate lines');
-    await expect(firstPanel(page)).toContainText(/\n\s*2\s*And he opened/);
+    await expect(firstPanel(page)).toContainText(/\n2And he opened/, { useInnerText: true });
   });
 
   test('Jesus’ words in red adds the option to the URL', async ({ page }) => {

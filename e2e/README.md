@@ -64,6 +64,9 @@ attachments, so drag the mp4 into the PR description in the browser.
 - `tests/passage-picker.spec.ts`, `tests/bible-picker.spec.ts` (+ `support/pickers.ts`):
   the reference button (pick a book and chapter, or type `Rev 21`) and the
   version button (tick or untick translations). Free modules only.
+- `tests/display-options.spec.ts` (+ `support/display.ts`): the gear menu:
+  Interleaved, Column view and Interlinear (KJV + OSHB), and the display toggles
+  (headings, verse numbers, verses on separate lines, red letters).
 - `tests/strongs-hover.spec.ts`: Strong's hover highlighting, the quick
   lexicon and click-to-focus/sidebar.
 - `tests/strongs.touch.spec.ts`: held-touch vs. short-touch behaviour.

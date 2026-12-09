@@ -1,0 +1,8 @@
+# Normalise line endings so Windows checkouts don't churn.
+* text=auto
+
+# Scripts that run on Linux/macOS must keep LF even on a Windows checkout.
+*.sh text eol=lf
+
+# Binary files: never diffed or converted. Includes the visual-test baselines in e2e/snapshots/.
+*.png binary

@@ -29,6 +29,21 @@ Useful variants:
 | `STEP_DEBUG=1 npm test` | Load STEP's unminified JS files (`?debug`) instead of the minified bundle |
 | `npx playwright test --project=mobile-chromium` | Only the touch tests |
 
+## Recording for pull requests
+
+Every PR that adds browser tests should include a recording of them running:
+
+```bash
+npm run record -- <spec name>      # e.g. passage-navigation; omit to record everything
+```
+
+To point it (or `npm test`) at another server, set `STEP_URL`: `STEP_URL=http://localhost:8990 npm run record`
+on macOS/Linux, `$env:STEP_URL="http://localhost:8990"; npm run record` in PowerShell.
+
+This runs desktop Chromium slowed down (400 ms per action; `STEP_SLOWMO=ms` to change it) with no overlays, and
+writes `recording/recording.mp4` (needs `ffmpeg`). GitHub has no API for PR
+attachments, so drag the mp4 into the PR description in the browser.
+
 ## Layout
 
 - `playwright.config.ts`: three projects.
@@ -38,11 +53,22 @@ Useful variants:
 - `tests/support/fixtures.ts`:
   - **Shared helpers:** `openPassage`, `wordsWithStrong`, and others.
   - **An automatic check that fails any test with an uncaught JS error.**
+- `tests/passage-navigation.spec.ts` (+ `.touch.spec.ts`): `?q=` URLs (chapter,
+  range, verse, two versions, search URLs), the chapter arrows, browser
+  back/forward, and the passage button following the scroll position.
 - `tests/strongs-hover.spec.ts`: Strong's hover highlighting, the quick
   lexicon and click-to-focus/sidebar.
 - `tests/strongs.touch.spec.ts`: held-touch vs. short-touch behaviour.
 
 ## Writing tests
+
+- **Use the helpers in `support/fixtures.ts`:** `queryUrl()`, `firstPanel()`,
+  `verses()`, `nextChapter()`, `referenceButton()`… They honour `STEP_DEBUG`.
+  Toolbar buttons and arrows have a `title`, not a text label, so select them
+  with `getByTitle(...)` (the English tooltip text).
+- **Phone tests:** STEP shows a one-off "swipe" intro (a "Done" button) after
+  the first chapter change on touch devices. Dismiss it if the test needs the
+  arrows afterwards.
 
 - **Assert on behaviour, not implementation.** Check what the user would see
   (which words are highlighted, what the popup says), never which function ran.

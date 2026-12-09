@@ -64,6 +64,29 @@ attachments, so drag the mp4 into the PR description in the browser.
 - `tests/passage-picker.spec.ts`, `tests/bible-picker.spec.ts` (+ `support/pickers.ts`):
   the reference button (pick a book and chapter, or type `Rev 21`) and the
   version button (tick or untick translations). Free modules only.
+- `tests/display-options.spec.ts` (+ `support/display.ts`): the gear menu:
+  Interleaved, Column view and Interlinear (KJV + OSHB), and the display toggles
+  (headings, verse numbers, verses on separate lines, red letters).
+- `tests/notes-and-interlinear-hover.spec.ts`: footnote markers (▼) and their
+  hover note, and hovering words in Interlinear view. Cross-reference popups are
+  not covered (no free module has cross-references).
+- `tests/sidebar.spec.ts`, `tests/copy.spec.ts`, `tests/panels.spec.ts`: the
+  sidebar and top-menu tools (word analysis, Analysis, Grammar, Font), the Copy
+  dialog (clipboard checks run on Chromium only) and adding/closing panels.
+- `tests/bookmarks.spec.ts`, `tests/menu-defaults.spec.ts`: Recent/pinned
+  bookmarks (kept in localStorage) and what the options menu shows to a
+  first-time visitor. Each test gets a fresh browser context, so storage is empty.
+- `tests/standalone-pages.spec.ts`: loads every page under `html/` and `J_Apps/`
+  (found by reading the source tree, so new pages are included) and fails on
+  uncaught JS errors or requests to STEP that return 400+. Pages that are broken
+  today are listed in `KNOWN_BROKEN` and marked as expected failures (when one is
+  fixed its test fails, telling you to delete the entry). `tests/resources-menu.spec.ts`
+  checks the Resources menu and Chronology.
+- `tests/user-data.spec.ts` (+ `support/storage.ts`, `fixtures/user-data/`): a
+  returning visitor's saved localStorage (bookmarks, settings, sidebar, in the
+  format Backbone.localStorage writes) is shown and survives use and reloads.
+  To add a case, put another `<name>.json` (key -> string) in `fixtures/user-data/`
+  and load it with `loadStorageFixture`. Keep fixtures small and free of Bible text.
 - `tests/strongs-hover.spec.ts`: Strong's hover highlighting, the quick
   lexicon and click-to-focus/sidebar.
 - `tests/strongs.touch.spec.ts`: held-touch vs. short-touch behaviour.
@@ -94,7 +117,7 @@ attachments, so drag the mp4 into the PR description in the browser.
 ## Test hooks
 
 Where a control has no accessible name (icon-only buttons), the app carries a
-`data-testid`: `passage-picker-back` (the arrow in the passage picker).
+`data-testid`: `passage-picker-back` (the arrow in the passage picker) and `sidebar-close` (the × of the sidebar).
 
 ## Known flakes
 

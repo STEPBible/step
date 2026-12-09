@@ -1,0 +1,120 @@
+[ {
+  "fullName" : "Mark",
+  "osisID" : "Mark",
+  "passage" : false,
+  "sectionType" : "BIBLE_BOOK",
+  "shortName" : "Mar",
+  "wholeBook" : true
+}, {
+  "fullName" : "Mark 1",
+  "osisID" : "Mark.1",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 1",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 2",
+  "osisID" : "Mark.2",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 2",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 3",
+  "osisID" : "Mark.3",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 3",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 4",
+  "osisID" : "Mark.4",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 4",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 5",
+  "osisID" : "Mark.5",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 5",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 6",
+  "osisID" : "Mark.6",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 6",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 7",
+  "osisID" : "Mark.7",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 7",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 8",
+  "osisID" : "Mark.8",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 8",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 9",
+  "osisID" : "Mark.9",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 9",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 10",
+  "osisID" : "Mark.10",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 10",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 11",
+  "osisID" : "Mark.11",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 11",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 12",
+  "osisID" : "Mark.12",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 12",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 13",
+  "osisID" : "Mark.13",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 13",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 14",
+  "osisID" : "Mark.14",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 14",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 15",
+  "osisID" : "Mark.15",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 15",
+  "wholeBook" : false
+}, {
+  "fullName" : "Mark 16",
+  "osisID" : "Mark.16",
+  "passage" : true,
+  "sectionType" : "PASSAGE",
+  "shortName" : "Mar 16",
+  "wholeBook" : false
+} ]

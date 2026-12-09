@@ -1,0 +1,145 @@
+{
+  "allMorphsInVerse" : "G1722@PREP G0746@N-DSF G1510@V-IAI-3S G3056@N-NSM G2532@CONJ G3056@N-NSM G1510@V-IAI-3S G4314@PREP G2316@N-ASM-T G2532@CONJ G3056@N-NSM G1510@V-IAI-3S G2316@N-NSM-T",
+  "counts" : {
+    "G0746" : {
+      "bible" : 56,
+      "book" : 8
+    },
+    "G1510" : {
+      "bible" : 2391,
+      "book" : 435
+    },
+    "G1722" : {
+      "bible" : 2684,
+      "book" : 218
+    },
+    "G2316" : {
+      "bible" : 1310,
+      "book" : 83
+    },
+    "G2532" : {
+      "bible" : 8507,
+      "book" : 766
+    },
+    "G3056" : {
+      "bible" : 330,
+      "book" : 40
+    },
+    "G4314" : {
+      "bible" : 653,
+      "book" : 98
+    }
+  },
+  "multipleVerses" : true,
+  "ot" : false,
+  "strongData" : {
+    "John.1.1" : [ {
+      "_detailLexicalTag" : "",
+      "_es_Gloss" : null,
+      "_km_Gloss" : null,
+      "_searchResultRange" : null,
+      "_zh_Gloss" : null,
+      "_zh_tw_Gloss" : null,
+      "briefDef" : null,
+      "gloss" : "in/on/among",
+      "matchingForm" : "ἐν",
+      "popularity" : null,
+      "popularityList" : null,
+      "stepTransliteration" : "en",
+      "strongNumber" : "G1722",
+      "type" : null
+    }, {
+      "_detailLexicalTag" : "",
+      "_es_Gloss" : null,
+      "_km_Gloss" : null,
+      "_searchResultRange" : null,
+      "_zh_Gloss" : null,
+      "_zh_tw_Gloss" : null,
+      "briefDef" : null,
+      "gloss" : "beginning",
+      "matchingForm" : "ἀρχή",
+      "popularity" : null,
+      "popularityList" : null,
+      "stepTransliteration" : "archē",
+      "strongNumber" : "G0746",
+      "type" : null
+    }, {
+      "_detailLexicalTag" : "G1488 G1498 G1511 G1526 G2070 G2071 G2075 G2076 G2077 G2258 G2277 G2468 G5600 G5607 G2252 G3603 G5123",
+      "_es_Gloss" : null,
+      "_km_Gloss" : null,
+      "_searchResultRange" : null,
+      "_zh_Gloss" : null,
+      "_zh_tw_Gloss" : null,
+      "briefDef" : null,
+      "gloss" : "to be",
+      "matchingForm" : "εἰμί",
+      "popularity" : null,
+      "popularityList" : null,
+      "stepTransliteration" : "eimi",
+      "strongNumber" : "G1510",
+      "type" : null
+    }, {
+      "_detailLexicalTag" : "",
+      "_es_Gloss" : null,
+      "_km_Gloss" : null,
+      "_searchResultRange" : null,
+      "_zh_Gloss" : null,
+      "_zh_tw_Gloss" : null,
+      "briefDef" : null,
+      "gloss" : "word",
+      "matchingForm" : "λόγος",
+      "popularity" : null,
+      "popularityList" : null,
+      "stepTransliteration" : "logos",
+      "strongNumber" : "G3056",
+      "type" : null
+    }, {
+      "_detailLexicalTag" : "",
+      "_es_Gloss" : null,
+      "_km_Gloss" : null,
+      "_searchResultRange" : null,
+      "_zh_Gloss" : null,
+      "_zh_tw_Gloss" : null,
+      "briefDef" : null,
+      "gloss" : "and",
+      "matchingForm" : "καί",
+      "popularity" : null,
+      "popularityList" : null,
+      "stepTransliteration" : "kai",
+      "strongNumber" : "G2532",
+      "type" : null
+    }, {
+      "_detailLexicalTag" : "",
+      "_es_Gloss" : null,
+      "_km_Gloss" : null,
+      "_searchResultRange" : null,
+      "_zh_Gloss" : null,
+      "_zh_tw_Gloss" : null,
+      "briefDef" : null,
+      "gloss" : "to/with",
+      "matchingForm" : "πρός",
+      "popularity" : null,
+      "popularityList" : null,
+      "stepTransliteration" : "pros",
+      "strongNumber" : "G4314",
+      "type" : null
+    }, {
+      "_detailLexicalTag" : "",
+      "_es_Gloss" : null,
+      "_km_Gloss" : null,
+      "_searchResultRange" : null,
+      "_zh_Gloss" : null,
+      "_zh_tw_Gloss" : null,
+      "briefDef" : null,
+      "gloss" : "God",
+      "matchingForm" : "θεός",
+      "popularity" : null,
+      "popularityList" : null,
+      "stepTransliteration" : "theos",
+      "strongNumber" : "G2316",
+      "type" : null
+    } ]
+  },
+  "translationTipsFN" : "",
+  "verse" : "John 1:1"
+}

@@ -40,6 +40,22 @@ export function passageUrl({ versions, reference, options = 'HVGUNC', display }:
   return url;
 }
 
+/**
+ * URL for an arbitrary `?q=` query, e.g. `version=KJV@reference=John.3` or
+ * `version=KJV@text=love`. Honours STEP_DEBUG like passageUrl.
+ */
+export function queryUrl(q: string): string {
+  let url = `/?skipwelcome&q=${q}`;
+  if (process.env.STEP_DEBUG) url += '&debug';
+  return url;
+}
+
+/** The first (left-most) passage panel. */
+export const firstPanel = (page: Page) => page.locator('.passageContainer[passage-id="0"]');
+
+/** Verses rendered in the first panel. */
+export const verses = (page: Page) => firstPanel(page).locator('.verse');
+
 /** Opens a passage and waits until its words (with Strong's tags) are rendered. */
 export async function openPassage(page: Page, query: PassageQuery): Promise<Locator> {
   await page.goto(passageUrl(query));
@@ -66,6 +82,13 @@ export function withClass(passage: Locator, cls: string): Locator {
 export async function strongsWithClass(passage: Locator, cls: string): Promise<string[]> {
   return withClass(passage, cls).evaluateAll((els) => els.map((e) => e.getAttribute('strong') ?? ''));
 }
+
+/** The "previous chapter" / "next chapter" arrows (identified by their tooltips). */
+export const previousChapter = (page: Page) => page.getByTitle('Displays the previous chapter');
+export const nextChapter = (page: Page) => page.getByTitle('Displays the next chapter');
+
+/** The passage-picker button; its label shows the current reference, e.g. "Psa 119:147". */
+export const referenceButton = (page: Page) => page.getByTitle('Select a new passage');
 
 export const quickLexicon = (page: Page) => page.locator('#quickLexicon');
 

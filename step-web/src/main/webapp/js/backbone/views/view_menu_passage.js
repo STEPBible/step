@@ -105,7 +105,7 @@ var PassageMenuView = Backbone.View.extend({
         var self = this;
         var titleSoFar = this.warnings.attr("data-content") || "";
         if (titleSoFar != "") {
-            titleSoFar += "<p />";
+            titleSoFar += "<p></p>";
         }
 
         if (opts.level == 'warning') {

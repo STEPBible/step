@@ -244,7 +244,7 @@ var AdvancedSearchView = Backbone.View.extend({
             if (!target.closest(".form-group").hasClass("open")) {
                 target.trigger("click");
             }
-        }).error(function() {
+        }).fail(function() {
             changeBaseURL();
         });
     },
@@ -272,7 +272,7 @@ var AdvancedSearchView = Backbone.View.extend({
             if (!target.closest(".form-group").hasClass("open")) {
                 target.trigger("click");
             }
-        }).error(function() {
+        }).fail(function() {
             changeBaseURL();
         });
     },

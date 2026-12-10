@@ -52,7 +52,7 @@ var ViewHelpMenuOptions = Backbone.View.extend({
 				
 				'<h4>Acknowledgements</h4>' +
 				
-                'STEPBible is very grateful to many volunteers, publishers, Bible societies and others for their willingness to partner together in making trustworthy Bible study tools available to every person. <p />In particular, STEPBible would like to thank:' +
+                'STEPBible is very grateful to many volunteers, publishers, Bible societies and others for their willingness to partner together in making trustworthy Bible study tools available to every person. <p></p>In particular, STEPBible would like to thank:' +
 				'<ul>' +
 				'<li><a href="http://tyndale.cam.ac.uk/" target="_new">Tyndale House</a>, the founder of STEPBible, for its support from 2009 until 2021.</li>' +
 				'<li><a href="http://www.crosswire.org" target="_new">CrossWire</a>, for making available amazing software as well as hundreds of Bible translations.</li>' +
@@ -60,7 +60,7 @@ var ViewHelpMenuOptions = Backbone.View.extend({
 				'<li><a href="http://www.biblica.org" target="_new">Biblica</a>, for making the NIV, NVI, Chinese Contemporary and many other translations available to all our users.</li>' +
 				'<li>Many other contributors of licensed data and texts, listed <a href="https://stepbibleguide.blogspot.com/p/copyrights-licences.html" target="_new">here</a></li>' +
 				'</ul>' +
-                '<p />' +
+                '<p></p>' +
                 '&copy; STEPBible, Cambridge <%= new Date().getYear() + 1900 %> </p>' +
                 '</div>' +
 				'<p>' + step.state.getCurrentVersion() + '</p>' +

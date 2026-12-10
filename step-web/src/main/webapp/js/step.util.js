@@ -88,7 +88,7 @@
                     }
 					step.readyToShowPassageSelect = true;
                 }
-            }).error(function() {
+            }).fail(function() {
                 changeBaseURL();
             });
 
@@ -628,7 +628,7 @@ step.util = {
         var classesToRemove = "col-sm-12 col-sm-6 col-sm-4 col-sm-3 col-sm-5columns col-sm-2 col-sm-7columns col-sm-8columns col-sm-9columns col-sm-10columns col-sm-11columns col-sm-1";
         columns.removeClass(classesToRemove);
         var columnClass;
-        switch (columns.size()) {
+        switch (columns.length) {
             case 1:
                 columnClass = "col-sm-12";
                 break;
@@ -2369,7 +2369,7 @@ step.util = {
 											});
 
 											qtip.qtip("show");
-										}).error(function() {
+										}).fail(function() {
 												changeBaseURL();
 										});
 									}, delay, 'delay-strong-popup');
@@ -2604,9 +2604,9 @@ step.util = {
 						'<span id="userEnterPassageError" style="color: red"></span>' +
 					'</div>' +
 					'<script>' +
-						'$(document).ready(function () {' +
+						'(function () {' +  // runs at once: jQuery 3 would delay a $(document).ready callback until after the caller continues
 							'step.passageSelect.initPassageSelect();' +
-						'});' +
+						'})();' +
 						'function addSelectVerse() {' +
 							'if (document.getElementById("selectverseonoffswitch").checked) {' +
 								'$("#select_verse_number").addClass("checked");' +
@@ -2715,9 +2715,9 @@ step.util = {
 							'<button type="button" class="btn sendFeedback2 stepButton stepPressedButton"><%= __s.help_submit %></button>' +
 						'</div>' + //end footer
 						'<script>' +
-							'$(document).ready(function () {' +
+							'(function () {' +  // runs at once: jQuery 3 would delay a $(document).ready callback until after the caller continues
 								'step.lexiconFeedback.init("' + strongNum + '","' + refToDisplay + '","' + version + '");' +
-							'});' +
+							'})();' +
 						'</script>' +
 					'</div>' + //end content
 				'</div>' + //end dialog
@@ -2738,9 +2738,9 @@ step.util = {
             '<div class="modal-dialog"' + widthCSS + '>' +
 				'<div class="modal-content stepModalFgBg" style="width:95%;max-width:100%;top:0;right:0;bottom:0;left:0;-webkit-overflow-scrolling:touch">' +
 					'<script>' +
-						'$(document).ready(function () {' +
+						'(function () {' +  // runs at once: jQuery 3 would delay a $(document).ready callback until after the caller continues
 							'step.searchSelect.initSearchSelection(' + currentActivePassageId + ',"' + isRangeUpdate + '");' +
-						'});' +
+						'})();' +
 						'function showPreviousSearch() {' +
 							'var element = document.getElementById("showprevioussearchonoff");' +
 							'if ((element) && (element.checked)) {' +
@@ -5598,7 +5598,7 @@ step.util = {
 								resultJson.morphInfos[indexToUniqueMorphArry] = jsonVar.morphInfos[0];
 								if (numOfMorphResponse == morphArray.length)
 									callProcessQuickInfo(step.util.cleanVocabResult(resultJson), callBack1Param);
-							}).error(function() {
+							}).fail(function() {
 								console.log("getJSon failed strong:"+ strong + " morph: " + currentMorph + " version: " + version);
 								if (numOfMorphResponse < 0) return; // already processed error from $getjson of /html/lexicon ...
 								numOfMorphResponse = -100;
@@ -5609,7 +5609,7 @@ step.util = {
 					else
 						callProcessQuickInfo(step.util.cleanVocabResult(resultJson), callBack1Param);
 				}
-			}).error(function() {
+			}).fail(function() {
 				if (numOfResponse < 0) return; // already processed error from $getjson of /html/lexicon ...
 				numOfResponse = -100; // indicated there is a failure
 				callBackLoadDefFromAPI(callBack2Param);

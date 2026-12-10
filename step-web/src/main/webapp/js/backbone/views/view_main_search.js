@@ -17,8 +17,8 @@ var MainSearchView = Backbone.View.extend({
         this.allContexts = [REFERENCE, VERSION, LIMIT, EXAMPLE_DATA];
 
         var view = this;
-        _.bindAll(this);
-        _.bindAll(view);
+        step.util.bindAll(this);
+        step.util.bindAll(view);
         this.listenTo(step.passages, "sync-update", this.syncWithUrl);
         this.listenTo(Backbone.Events, "search:add", this._appendVersions);
         this.listenTo(Backbone.Events, "search:remove", this._removeVersion);

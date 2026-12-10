@@ -97,7 +97,7 @@ var AdvancedSearchView = Backbone.View.extend({
         return el;
     },
     initialize: function (opts) {
-        _.bindAll(this);
+        step.util.bindAll(this);
         var self = this;
         this.masterVersion = opts.masterVersion;
         if (step.util.isBlank(this.masterVersion)) {

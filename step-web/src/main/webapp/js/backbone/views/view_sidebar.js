@@ -3,7 +3,7 @@ var SidebarView = Backbone.View.extend({
     initialize: function () {
         //hide the help
         step.util.showOrHideTutorial(true);
-        _.bindAll(this);
+        step.util.bindAll(this);
         //create tab container
         // var container = this.$el.find(">div");
         this.sidebarButton = $(".navbar-brand .showSidebar");

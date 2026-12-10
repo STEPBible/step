@@ -2,6 +2,7 @@ package com.tyndalehouse.step.server;
 
 import org.apache.catalina.Context;
 import org.apache.catalina.LifecycleException;
+import org.apache.catalina.connector.Connector;
 import org.apache.catalina.startup.Tomcat;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -317,7 +318,7 @@ public class STEPTomcatServer {
         tomcat.setPort(this.stepPort);
         // Tomcat 8.5 created the HTTP connector on start(); Tomcat 9 only does it when asked, and
         // without one the server starts but never listens on the port.
-        tomcat.getConnector();
+        configureCompression(tomcat.getConnector());
 
         try (Socket c = new Socket()) {
             c.connect(socket, MAX_WAIT_TO_TEST_PORT_IN_USE_MS);
@@ -373,6 +374,20 @@ public class STEPTomcatServer {
 
         }
         return null;
+    }
+
+    /**
+     * Turns on gzip for text responses (JS, CSS, HTML, JSON). The bundled step.min.js is ~700KB and
+     * compresses ~70%. Sendfile is disabled because Tomcat skips compression for responses it sends
+     * via sendfile, which by default covers every static file over 48KB (i.e. exactly the bundles).
+     */
+    static void configureCompression(final Connector connector) {
+        connector.setProperty("compression", "on");
+        connector.setProperty("compressionMinSize", "1024");
+        connector.setProperty("compressibleMimeType",
+                "text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,"
+                        + "application/json,application/xml,image/svg+xml");
+        connector.setProperty("useSendfile", "false");
     }
 
     /**

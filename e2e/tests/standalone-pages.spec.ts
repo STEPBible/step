@@ -75,7 +75,10 @@ test.describe('standalone pages', () => {
       });
 
       await browserPage.goto(`/${page}${QUERY[page] ?? ''}`);
-      await browserPage.waitForLoadState('networkidle');
+      // Give late requests (and any 404s among them) a chance to show up, but don't
+      // insist on a quiet network: pages that embed whole STEP frames (e.g.
+      // j_peopleSplit3) keep requesting in WebKit and never go idle.
+      await browserPage.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => undefined);
 
       // some pages are graphics or frames with little text
       const text = (await browserPage.locator('body').innerText()).trim().length;

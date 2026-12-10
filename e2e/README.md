@@ -172,6 +172,7 @@ The same commands work in PowerShell. Another port: `STEP_URL=http://localhost:8
   and load it with `loadStorageFixture`. Keep fixtures small and free of Bible text.
 - `tests/url-encoding.spec.ts`: text typed into the search dialog (and passed to `$.getSafe`) containing `[`, `#`, `%`, `?` reaches the
   server intact, and already-encoded arguments are not encoded twice.
+- `tests/compression.spec.ts`: the JS bundle and passage JSON are gzipped by the embedded server.
 - `tests/strongs-hover.spec.ts`: Strong's hover highlighting, the quick
   lexicon and click-to-focus/sidebar.
 - `tests/strongs.touch.spec.ts`: held-touch vs. short-touch behaviour.

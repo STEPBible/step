@@ -15,9 +15,9 @@ var ViewLexiconWordle = Backbone.View.extend({
         this.wordType = this.populateMenu(step.defaults.analysis.kind,  step.defaults.analysis.kindTypes, __s.analyse_label, "wordType");
         this.wordScope = this.populateMenu(step.defaults.analysis.scope, step.defaults.analysis.scopeType, __s.bible_text, "wordScope", true);
         this.sortSelection = this.populateMenu(step.defaults.analysis.sort, step.defaults.analysis.sortType, __s.analyse_sort_label, "sortSelection");
-        this.newLineSelected = $('<button class="btn btn-default btn-xs pull-right" id="newLineWordle"><span type="button"/>Selected passage</button>');
+        this.newLineSelected = $('<button class="btn btn-default btn-xs pull-right" id="newLineWordle"><span type="button"></span>Selected passage</button>');
         this.resultWithLineBreak = $('<input type="checkbox" id="resultWithLineBreak" checked="checked" class="pull-right" />');
-        this.nextChapter = $('<button class="btn btn-default btn-xs pull-right" id="nextChapterWordle"><span type="button"/>' + __s.stats_next_chapter + '</button>');
+        this.nextChapter = $('<button class="btn btn-default btn-xs pull-right" id="nextChapterWordle"><span type="button"></span>' + __s.stats_next_chapter + '</button>');
         this.statsContainer = $('<div id="statsContainer"></div>');
         this.addRefreshStats(this.resultWithLineBreak);
 
@@ -180,7 +180,7 @@ var ViewLexiconWordle = Backbone.View.extend({
         $.getSafe(ANALYSIS_STATS, [modelVersion, reference, statType, scope, (this.isNextChapter), currentUserLang, mostOccurrences], function (data) {
             self.transientReference = data.passageStat.reference.name;
             self._createWordleTab(self.statsContainer, scope, data.passageStat, statType, callback, data.lexiconWords, self.isNextChapter, self.transientReference);
-        }).error(function() {
+        }).fail(function() {
             changeBaseURL();
         });
         this.isNextChapter = false;

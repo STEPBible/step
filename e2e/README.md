@@ -200,6 +200,11 @@ The same commands work in PowerShell. Another port: `STEP_URL=http://localhost:8
   (`TOUCH_DURATION`), so `locator.tap()` does nothing. Use the `touch()` helper
   in the touch spec, which holds the touch through the DevTools protocol.
 
+- **jQuery Migrate.** With `STEP_DEBUG=1` the page loads jquery-migrate and
+  the fixtures fail a test on a `JQMIGRATE` warning for an API jQuery 3 removed.
+  Deprecation warnings for things that still work are ignored (see
+  `TOLERATED_MIGRATE` in `support/fixtures.ts`).
+
 ## Test hooks
 
 Where a control has no accessible name (icon-only buttons), the app carries a

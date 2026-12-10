@@ -97,7 +97,7 @@ step.alternatives = {
                         }
                     });
                 });
-            }).error(function() {
+            }).fail(function() {
                 changeBaseURL();
             });
         },

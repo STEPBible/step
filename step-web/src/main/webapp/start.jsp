@@ -682,7 +682,7 @@ userCountry = (userCountry == null) ? "UNKNOWN" : userCountry.toUpperCase();
 
 </script>
 <%-- The following 3 were added to the step.version_num.min.js.  Keep them as comment in case we want to reverse the change --%>
-<%-- <script src="libs/jquery-1.10.2.min.js" type="text/javascript"></script> --%>
+<%-- <script src="libs/jquery-3.7.1.min.js" type="text/javascript"></script> --%>
 <%-- <script src="libs/bootstrap.min.js" type="text/javascript"></script> --%>
 <%-- <script src="libs/introjs.min.js" type="text/javascript"></script> --%>
 <%
@@ -697,7 +697,8 @@ userCountry = (userCountry == null) ? "UNKNOWN" : userCountry.toUpperCase();
 
 <c:choose>
     <c:when test="${ param.debug eq '' }">
-        <script src="libs/jquery-1.10.2.min.js" type="text/javascript"></script>
+        <script src="libs/jquery-3.7.1.min.js" type="text/javascript"></script>
+        <script src="libs/jquery-migrate-3.5.2.js" type="text/javascript"></script>
         <script src="libs/bootstrap.min.js" type="text/javascript"></script>
         <script src="libs/introjs.min.js" type="text/javascript"></script>
         <script src="libs/backbone.js" type="text/javascript"></script>
@@ -706,7 +707,7 @@ userCountry = (userCountry == null) ? "UNKNOWN" : userCountry.toUpperCase();
         <script src="libs/require-2.1.9.js" type="text/javascript"></script>
     </c:when>
     <c:otherwise>
-        <script src="libs/jquery-1.10.2.min.js" type="text/javascript"></script>
+        <script src="libs/jquery-3.7.1.min.js" type="text/javascript"></script>
         <script src="libs/bootstrap.min.js" type="text/javascript"></script>
         <script src="libs/introjs.min.js" type="text/javascript"></script>
         <script src="libs/backbone-min.js" type="text/javascript"></script>

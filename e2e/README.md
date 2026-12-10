@@ -44,6 +44,60 @@ This runs desktop Chromium slowed down (400 ms per action; `STEP_SLOWMO=ms` to c
 writes `recording/recording.mp4` (needs `ffmpeg`). GitHub has no API for PR
 attachments, so drag the mp4 into the PR description in the browser.
 
+## Visual tests
+
+Screenshot comparisons (`toHaveScreenshot`) of STEP's key screens, so a restyle or library
+upgrade shows up as a reviewable image diff. They are **not** part of `npm test` and not run in CI yet
+(CI is a later step); you run them locally, in Docker.
+
+Screens (1440x900 `desktop` and 375x812 `mobile`, 22 images in `snapshots/`): home page with a passage,
+interlinear, Bible picker, passage picker, search dialog, and the sidebar with a lexicon entry (on the phone,
+the quick lexicon that opens instead). Plus five **Resources pages**, chosen to differ from each other: Harmony of
+the Gospels (long table with search), Biblical locations (table, icons, select), Chronology (timeline),
+Genealogy (SVG family tree) and Maps (tabbed image viewer). Free modules only (KJV, OSHB); the Resources
+pages show references, not Bible text.
+
+On a wide screen the table pages redirect into `split.html`, which embeds the whole STEP app in the default Bible
+(often a licensed one). The tests open them inside a frame of their own, which skips the redirect, and map the
+versioned `html/json/<version>/` path that built pages request to the plain path a dev server serves.
+
+```bash
+# STEP must be running on the host (default http://localhost:8989)
+npm run test:visual            # compare against the committed baselines
+npm run test:visual:update     # regenerate every baseline
+npm run test:visual -- -g "search"   # extra arguments go to playwright
+```
+
+The same commands work in PowerShell. Another port: `STEP_URL=http://localhost:8990 npm run test:visual`
+(`$env:STEP_URL=...` in PowerShell).
+
+- **How it runs:** `scripts/visual.mjs` starts the official `mcr.microsoft.com/playwright:v<version>-noble` image,
+  the version taken from `package-lock.json`, so Chromium, fonts and the OS are identical on macOS, Windows and Linux.
+  `node_modules` lives in a Docker volume (Linux binaries). The first run downloads the image (about 2 GB).
+  The container reaches the server on your machine at `host.docker.internal` (Docker Desktop on macOS and Windows;
+  on Linux the script adds `--add-host=host.docker.internal:host-gateway`). A full run takes about 10 seconds.
+- **Reviewing a diff:** a failure prints the number of different pixels. Run `npm run report` and open the failed
+  test: the report shows *expected*, *actual* and *diff* with a slider and side-by-side views. The PNGs are
+  also in `test-results/<test>/` (`*-expected.png`, `*-actual.png`, `*-diff.png`).
+- **When updating baselines is right:** only when the change on screen is intended (a redesign, a deliberate
+  CSS tweak, new text). Run `npm run test:visual:update`, then look at `git diff --stat e2e/snapshots` and open every
+  changed image, and describe the visible change in the PR. An unexpected diff is a bug, not a reason to update.
+  Do not update baselines from a server that has different data or modules than the one the baselines came from.
+- **Tolerance:** `maxDiffPixelRatio: 0.0005` (about 650 pixels of a desktop screenshot) and a per-pixel `threshold` of
+  0.15, set in `playwright.visual.config.ts`. A run of the amd64 image (emulated) matched baselines made on arm64 exactly,
+  so the slack is headroom. A single changed button border fails; a one-pixel change in a corner radius does not.
+- **What is frozen:** animations and transitions are switched off from page start, carets are hidden, the page waits
+  for fonts, network idle and scroll positions to settle, locale/timezone are fixed, and the welcome panel's
+  "© STEPBible - year" line is masked. The Bible picker hides the list of languages and the "Showing N of M"
+  count, which depend on the modules installed on the machine. If you add a screen that lists installed modules or
+  shows a date, freeze it the same way. Never screenshot licensed text (ESV, NIV...): the repository is public.
+- **Adding a screen:** add a test to `tests/visual/screens.visual.ts` that ends with
+  `await settle(page); await expect(page).toHaveScreenshot('name.png', shot(page));`, run the update command and
+  commit the new images (`snapshots/<spec>/<name>-<project>.png`).
+- **For CI later:** the job needs Docker or `container: mcr.microsoft.com/playwright:v<version>-noble`, a running STEP
+  with the free modules (see [CI](#ci), if present), `STEP_URL` pointing at it, and a Linux runner. Baselines were
+  made on arm64 and verified on amd64, so CI should reproduce them.
+
 ## Layout
 
 - `playwright.config.ts`: three projects.

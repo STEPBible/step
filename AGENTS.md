@@ -62,6 +62,9 @@ Notes:
   `mvn verify` on every PR, so the unit tests must pass. Tests that need
   installed Bible modules skip themselves when the modules are missing
   (`TestUtils.assumeBiblesInstalled`). If you add one, use that too.
+- **Visual baselines** (`e2e/snapshots/`, Playwright `toHaveScreenshot`) are run locally in Docker with
+  `npm run test:visual` from `e2e/`, not in CI yet. Update them only for an intended visual change
+  (see [e2e/README.md](e2e/README.md#visual-tests)).
 - **Server contract snapshots** (`step-web/src/test/java/.../contract/ServerContractTest.java`,
   files in `step-web/src/test/resources/contract/`) replay real REST calls through the
   controllers and diff the JSON. A failure means the server now sends the browser

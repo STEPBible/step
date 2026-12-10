@@ -186,7 +186,6 @@
 									<jsSourceFile>libs/introjs.min.js</jsSourceFile>
 									<jsSourceFile>libs/sprintf-0.7-beta1.js</jsSourceFile>
 									<jsSourceFile>libs/underscore-min.js</jsSourceFile>
-									<jsSourceFile>libs/json2.js</jsSourceFile>
 									<jsSourceFile>libs/backbone-min.js</jsSourceFile>
 									<jsSourceFile>libs/backbone.localStorage-min.js</jsSourceFile>
 									<jsSourceFile>libs/select2.js</jsSourceFile>

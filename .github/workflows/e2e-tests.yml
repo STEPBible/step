@@ -61,16 +61,38 @@ jobs:
         working-directory: e2e
         run: node scripts/install-free-modules.mjs
 
+      # scripts/run-local.sh fetches the maven-dependency-plugin on first use to
+      # write the server's classpath. A hiccup downloading it once stopped STEP
+      # from starting (and looked like a test failure), so do it here, with retries.
+      - name: Resolve the server classpath
+        run: |
+          for attempt in 1 2 3; do
+            if mvn --batch-mode --no-transfer-progress -q -pl step-server dependency:build-classpath -Dmdep.outputFile=target/classpath.txt; then
+              exit 0
+            fi
+            echo "Attempt $attempt failed; retrying in 15s"
+            sleep 15
+          done
+          echo "Could not resolve the server classpath (Maven download problem, not a test failure)"
+          exit 1
+
       # step.loader=true builds STEP's lexicon/subject indexes from step-core-data
       # (about a minute). The Bible text indexes are built afterwards via /rest/setup/indexAll.
       - name: Start STEP
         run: |
           STEP_OPTS="-Dstep.loader=true" scripts/run-local.sh > step-server.log 2>&1 &
+          STEP_PID=$!
           echo "Waiting for STEP to answer..."
           for i in $(seq 1 90); do
             if curl -sf -o /dev/null "http://localhost:${STEP_PORT}/rest/search/masterSearch/version=KJV%7Creference=John.3"; then
               echo "STEP is up after about $((i * 5))s"
               exit 0
+            fi
+            # stop waiting as soon as the server process has died
+            if ! kill -0 "$STEP_PID" 2>/dev/null; then
+              echo "STEP exited before it started answering"
+              tail -n 100 step-server.log
+              exit 1
             fi
             sleep 5
           done

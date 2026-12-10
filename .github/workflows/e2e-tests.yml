@@ -17,6 +17,8 @@ env:
   # Keep in step with java-tests.yml and the jsword.version in the root pom.xml.
   JSWORD_REF: jsword-stepbible-2026Q1
   STEP_PORT: '8989'
+  # Retry a download that drops mid-way (Maven Central and the JSword host hiccup now and then).
+  MAVEN_OPTS: -Dmaven.wagon.http.retryHandler.count=3 -Dmaven.wagon.http.retryHandler.requestSentEnabled=true
 
 jobs:
   e2e:
@@ -40,7 +42,26 @@ jobs:
         with:
           distribution: zulu
           java-version: '8'
-          cache: maven
+
+      # Cached by hand instead of with setup-java's `cache: maven`, which only saves
+      # when the whole job passes. Here the Maven repository is saved even if a later
+      # step fails, so what one run downloaded is not downloaded again. Falls back to
+      # the newest cache of any pom set (branches that change dependencies get a new key).
+      - name: Restore Maven repository
+        id: maven-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
+
+      # The free Bible modules come from crosswire.org and modules.stepbible.org.
+      - name: Restore Bible modules
+        id: sword-cache
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/.sword
+          key: sword-modules-${{ hashFiles('e2e/scripts/install-free-modules.mjs') }}
 
       - name: Set up Node
         uses: actions/setup-node@v6
@@ -141,3 +162,19 @@ jobs:
           name: step-server-log
           path: step-server.log
           if-no-files-found: ignore
+
+      # Saved last and even when a step above failed (see "Restore Maven repository").
+      # An exact hit means there is nothing new to save.
+      - name: Save Maven repository
+        if: always() && steps.maven-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+
+      - name: Save Bible modules
+        if: always() && steps.sword-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ~/.sword
+          key: sword-modules-${{ hashFiles('e2e/scripts/install-free-modules.mjs') }}

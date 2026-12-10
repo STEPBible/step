@@ -118,7 +118,8 @@ var PassageMenuView = Backbone.View.extend({
             titleSoFar += '<span class="text-info glyphicon glyphicon-info-sign"></span> ';
         }
         titleSoFar += opts.message;
-        this.warnings.popover({html: true}).on("hide.bs.popover", function () {
+        //sanitize:false keeps the pre-3.4 behaviour: the message is built by STEP (it can contain links and styling)
+        this.warnings.popover({html: true, sanitize: false}).on("hide.bs.popover", function () {
             self.handleInfoHide();
         });
         this.warnings.attr("data-content", titleSoFar);

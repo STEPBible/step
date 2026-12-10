@@ -147,6 +147,13 @@ step.util = {
             return "%" + ("0" + c.charCodeAt(0).toString(16).toUpperCase()).slice(-2);
         });
     },
+    /**
+     * Binds every method of an object to the object, like underscore 1.4's `_.bindAll(obj)` did. Since underscore
+     * 1.13 `_.bindAll` needs the method names.
+     */
+    bindAll: function (obj) {
+        _.bindAll.apply(_, [obj].concat(_.functions(obj)));
+    },
     outstandingRequests: 0,
     timersForSTEPApp: {},
 	versionsBoth: ["ESV", "KJV", "NASB2020", "BSB", "HCSB", "RV_TH", "WEB_TH", "ASV-TH", "CHIUN", "CHIUNS", "NASB1995", "RWEBSTER", "SPABES2018EB", "ARASVD"],

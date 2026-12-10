@@ -13,7 +13,7 @@ var SearchDisplayView = DisplayView.extend({
      * Initialises - should be called with the options set.
      */
     initialize: function () {
-        _.bindAll(this);
+        step.util.bindAll(this);
 
         this.listenTo(this.model, "destroyViews", this.remove);
         this.listenTo(this.model, "destroy-column", this.remove);

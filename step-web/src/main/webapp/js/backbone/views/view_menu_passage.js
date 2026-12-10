@@ -58,7 +58,7 @@ var PassageMenuView = Backbone.View.extend({
 
     initialize: function () {
         var self = this;
-        _.bindAll(this);
+        step.util.bindAll(this);
         //listen for model changes
         this.listenTo(this.model, "sync-update", this._updateVisibleDropdown);
         this.listenTo(this.model, "destroy-column", this.remove);

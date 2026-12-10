@@ -153,8 +153,17 @@ test.describe('scrolling a long chapter', () => {
     await firstPanel(page).locator('.passageContentHolder').hover();
     await page.mouse.wheel(0, 4000);
     await expect(referenceButton(page)).toHaveText(/^Psa 119:\d+$/);
-    const midway = Number((await referenceButton(page).innerText()).split(':')[1]);
-    expect(midway).toBeGreaterThan(50);
+    // Wheel scrolling can be smoothed or throttled (WebKit on Linux in CI only got to
+    // verse 8 at first), so wheel again until the button has moved well into the chapter.
+    await expect
+      .poll(
+        async () => {
+          await page.mouse.wheel(0, 1000);
+          return Number((await referenceButton(page).innerText()).split(':')[1]);
+        },
+        { timeout: 20_000 },
+      )
+      .toBeGreaterThan(50);
 
     await page.mouse.wheel(0, -10000);
     await expect(referenceButton(page)).toHaveText('Psa 119:1');

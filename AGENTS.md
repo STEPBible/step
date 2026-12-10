@@ -65,6 +65,10 @@ Notes:
 - **Visual baselines** (`e2e/snapshots/`, Playwright `toHaveScreenshot`) are run locally in Docker with
   `npm run test:visual` from `e2e/`, not in CI yet. Update them only for an intended visual change
   (see [e2e/README.md](e2e/README.md#visual-tests)).
+- **Browser tests** (`e2e/`, Playwright) run on every PR in `.github/workflows/e2e-tests.yml`
+  against a server with only free modules (KJV, OSHB, LXX_th, THOT and a KJV stand-in for
+  ESV_th, installed by `e2e/scripts/install-free-modules.mjs`). Failures upload a report and
+  the server log as artifacts. Details in [e2e/README.md](e2e/README.md#ci).
 - **Server contract snapshots** (`step-web/src/test/java/.../contract/ServerContractTest.java`,
   files in `step-web/src/test/resources/contract/`) replay real REST calls through the
   controllers and diff the JSON. A failure means the server now sends the browser

@@ -1,0 +1,121 @@
+name: Browser tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Keep in step with java-tests.yml and the jsword.version in the root pom.xml.
+  JSWORD_REF: jsword-stepbible-2026Q1
+  STEP_PORT: '8989'
+
+jobs:
+  e2e:
+    name: Playwright (Chromium, WebKit, mobile)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out STEP
+        uses: actions/checkout@v7
+
+      - name: Check out JSword (${{ env.JSWORD_REF }})
+        uses: actions/checkout@v7
+        with:
+          repository: STEPBible/jsword
+          ref: ${{ env.JSWORD_REF }}
+          path: jsword
+
+      - name: Set up Java 8
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: '8'
+          cache: maven
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+
+      - name: Build JSword
+        run: mvn --batch-mode --no-transfer-progress -f jsword/pom.xml install -DskipTests
+
+      - name: Build STEP
+        run: mvn --batch-mode --no-transfer-progress install -DskipTests
+
+      # Only freely licensed modules (KJV, OSHB, LXX_th, THOT) plus a KJV stand-in
+      # for the licensed ESV_th that the server insists on. See e2e/README.md.
+      - name: Install free Bible modules
+        working-directory: e2e
+        run: node scripts/install-free-modules.mjs
+
+      # step.loader=true builds STEP's lexicon/subject indexes from step-core-data
+      # (about a minute). The Bible text indexes are built afterwards via /rest/setup/indexAll.
+      - name: Start STEP
+        run: |
+          STEP_OPTS="-Dstep.loader=true" scripts/run-local.sh > step-server.log 2>&1 &
+          echo "Waiting for STEP to answer..."
+          for i in $(seq 1 90); do
+            if curl -sf -o /dev/null "http://localhost:${STEP_PORT}/rest/search/masterSearch/version=KJV%7Creference=John.3"; then
+              echo "STEP is up after about $((i * 5))s"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "STEP did not start within 450s"
+          tail -n 100 step-server.log
+          exit 1
+
+      - name: Index the Bible modules
+        run: curl -sf --max-time 600 "http://localhost:${STEP_PORT}/rest/setup/indexAll"
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('e2e/package-lock.json') }}
+
+      - name: Install test dependencies
+        working-directory: e2e
+        run: npm ci
+
+      - name: Install browsers
+        working-directory: e2e
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: Run browser tests
+        working-directory: e2e
+        run: npm test
+        env:
+          STEP_URL: http://localhost:8989
+
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            e2e/playwright-report/
+            e2e/test-results/
+          if-no-files-found: ignore
+
+      - name: Upload server log
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: step-server-log
+          path: step-server.log
+          if-no-files-found: ignore

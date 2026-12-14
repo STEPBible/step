@@ -65,6 +65,7 @@ public class StepServletConfig extends GuiceServletContextListener {
                         filter("/index.jsp", "/").through(SetupRedirectFilter.class);
                         filter("*_escaped_fragment_*", "/").through(HashBangFragmentFilter.class);
                         filter("/external/*").through(ExternalPoweredByFilter.class);
+                        filter(UserGuideEditFilter.LIVE_URL + "*").through(UserGuideEditFilter.class);
                     }
                 };
                 this.injector = Guice.createInjector(new StepCoreModule(), new StepWebModule(),

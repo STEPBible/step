@@ -7,8 +7,9 @@
      end / after the selected block);
    - type straight into headings, text and notes; select a block to change
      its settings (image, alignment, Bible reference ...);
-   - Save writes the page into the git checkout the user picked
-     (see j_userGuideRepo.js); then they commit as usual.
+   - Save changes the live guide, on a server which allows it and after
+     logging in; elsewhere it writes the page into the git checkout the user
+     picked, and then they commit as usual (see j_userGuideRepo.js).
 
    Pages are plain HTML files; j_userGuideBlocks.js converts them to blocks
    and back.  The canvas uses the viewer's own CSS, so what you see is what
@@ -88,7 +89,16 @@ const _STRINGS = {
 	connectTitle: 'Choose where to save', connectText: 'Pages are saved into your copy of the repository. Choose its folder (the repository itself, or its step-web folder). You only need to do this once.',
 	connectButton: 'Choose folder...', deletedToast: 'Page deleted. Commit the change with git.',
 	originalTag: 'Original content - you can edit the text', readError: 'The guide could not be loaded: {0}', imageError: 'That file is not a picture that can be used.',
-	pageOpened: 'Opened "{0}"'
+	pageOpened: 'Opened "{0}"',
+	serverNone: 'You can look around, but to save you need to log in.', serverOk: 'Logged in. Save changes the guide on this server.',
+	publish: 'Publish to stepbible.org...', publishTitle: 'Publish the guide', publishGo: 'Publish',
+	publishText: 'Everybody will see the whole guide as it is now on this server, including changes made by other editors. Have you checked it?',
+	publishUnsaved: 'Save your changes to this page first.', publishedToast: 'Published. The public site will show it in a few minutes.',
+	login: 'Log in', loginTitle: 'Log in to edit the guide', loginPassword: 'Password', loginWrong: 'That is not the password.',
+	loginTooMany: 'Too many wrong passwords. Wait a minute and try again.', loginExpired: 'You need to log in again. Your changes are still here: log in and save.',
+	conflict: 'Somebody else has just saved changes to this. Copy what you need, open the page again to get their version, and redo your change.',
+	savedLive: 'Saved on this server. Publish when it is ready for everybody.', deletedLive: 'Page deleted.', deleteLiveText: 'Delete "{0}" from the guide on this server?',
+	helpLive: '<li><b>Save</b>. The guide on this server shows your changes straight away.</li><li><b>Publish</b> (bottom left) when the guide is ready: that is what puts it on the public site.</li></ol><p>Ctrl+Z undoes, Ctrl+S saves.</p>'
     }
 };
 
@@ -160,6 +170,7 @@ class _ClassJUserGuideEditor
 	const wanted = new URLSearchParams(location.search).get('page');
 	await this._openPage(wanted && this.nav.pages[wanted] ? wanted : this.nav.home);
 	this._selectTab('blocks');
+	if (JUserGuideRepo.server && !JUserGuideRepo.canWrite) await this._login();
     }
 
 
@@ -212,7 +223,7 @@ class _ClassJUserGuideEditor
 	this._$('jUGe-save').addEventListener('click', () => me.save());
 	this._$('jUGe-undo').addEventListener('click', () => me._undo());
 	this._$('jUGe-redo').addEventListener('click', () => me._redo());
-	this._$('jUGe-help').addEventListener('click', () => me._dialog(T('helpTitle'), T('helpHtml'), [{ label: T('close'), primary: true }]));
+	this._$('jUGe-help').addEventListener('click', () => me._dialog(T('helpTitle'), JUserGuideRepo.server ? T('helpHtml').replace(/<li><b>Save<\/b>.*$/, T('helpLive')) : T('helpHtml'), [{ label: T('close'), primary: true }]));
 
 	this._$('jUGe-device').addEventListener('click', (e) => {
 	    document.body.classList.toggle('jUGe-mobile');
@@ -323,7 +334,13 @@ class _ClassJUserGuideEditor
     /**************************************************************************/
     async _openPage (id)
     {
-	const html = await JUserGuideRepo.readPage(id);
+	let html;
+	try { html = await JUserGuideRepo.readPage(id); }
+	catch (e)
+	{
+	    this._toast(T('readError', e.message), true);
+	    return;
+	}
 	this.page = { id: id, title: this.nav.pages[id]?.title || id, parent: this._parentOf(id), isNew: false };
 	this.blocks = htmlToBlocks(html);
 	this._resetHistory();
@@ -1286,6 +1303,14 @@ class _ClassJUserGuideEditor
     {
 	const me = this;
 	const box = this._$('jUGe-folder');
+	if (JUserGuideRepo.server)
+	{
+	    box.innerHTML = `<strong>${escapeHtml(T('folderTitle'))}</strong>` + (JUserGuideRepo.canWrite
+		? `<span class='jUGe-folderOk'>${escapeHtml(T('serverOk'))}</span><button type='button' class='jUGe-btn'>${escapeHtml(T('publish'))}</button>`
+		: `${escapeHtml(T('serverNone'))}<button type='button' class='jUGe-btn jUGe-primary'>${escapeHtml(T('login'))}</button>`);
+	    box.querySelector('button').addEventListener('click', () => JUserGuideRepo.canWrite ? me._publish() : me._login());
+	    return;
+	}
 	if (!JUserGuideRepo.supported)
 	    box.innerHTML = `<strong>${escapeHtml(T('folderTitle'))}</strong>${escapeHtml(T('folderUnsupported'))}`;
 	else if (JUserGuideRepo.canWrite)
@@ -1300,11 +1325,64 @@ class _ClassJUserGuideEditor
 
 
     /**************************************************************************/
+    /* Returns true when logged in. */
+
+    async _login ()
+    {
+	const { value, data } = await this._dialog(T('loginTitle'),
+	    `<label>${escapeHtml(T('loginPassword'))} <input type='password' id='jUGe-password' autocomplete='current-password'></label>`,
+	    [{ label: T('cancel') }, { label: T('login'), value: 'go', primary: true }],
+	    dlg => dlg.querySelector('#jUGe-password').focus(), dlg => dlg.querySelector('#jUGe-password').value);
+	if (value !== 'go') return false;
+
+	try { await JUserGuideRepo.login(data.trim()); }
+	catch (e)
+	{
+	    this._toast(e.message === 'password' ? T('loginWrong') : e.message === 'tooMany' ? T('loginTooMany') : e.message, true);
+	    return false;
+	}
+	this._renderFolder();
+	return true;
+    }
+
+
+    /**************************************************************************/
+    async _publish ()
+    {
+	this._changed();
+	if (this._isDirty() || this.page.isNew)
+	{
+	    this._toast(T('publishUnsaved'), true);
+	    return;
+	}
+	const choice = await this._dialog(T('publishTitle'), `<p>${escapeHtml(T('publishText'))}</p>`,
+					  [{ label: T('cancel') }, { label: T('publishGo'), value: 'go', primary: true }]);
+	if (choice !== 'go') return;
+	try { await JUserGuideRepo.publish(); }
+	catch (e)
+	{
+	    this._saveFailed(e);
+	    return;
+	}
+	this._toast(T('publishedToast'));
+    }
+
+
+    /**************************************************************************/
+    _saveFailed (e)
+    {
+	this._renderFolder(); // The session may have ended.
+	this._toast(e.message === 'login' ? T('loginExpired') : e.message === 'conflict' ? T('conflict') : T('saveError', e.message), true);
+    }
+
+
+    /**************************************************************************/
     /* Must run from a click.  After connecting, the menu is re-read from the
        folder (it is the reference, the web server may be older). */
 
     async _connect (reconnect = false)
     {
+	if (JUserGuideRepo.server) return this._login();
 	try
 	{
 	    const ok = reconnect ? await JUserGuideRepo.reconnect() : await JUserGuideRepo.choose();
@@ -1337,7 +1415,11 @@ class _ClassJUserGuideEditor
 	this._changed();
 	if (!this.page) return false;
 
-	if (!JUserGuideRepo.canWrite)
+	if (JUserGuideRepo.server)
+	{
+	    if (!JUserGuideRepo.canWrite && !await this._login()) return false;
+	}
+	else if (!JUserGuideRepo.canWrite)
 	{
 	    if (!JUserGuideRepo.supported)
 	    {
@@ -1374,7 +1456,7 @@ class _ClassJUserGuideEditor
 	}
 	catch (e)
 	{
-	    this._toast(T('saveError', e.message), true);
+	    this._saveFailed(e);
 	    return false;
 	}
 
@@ -1382,7 +1464,7 @@ class _ClassJUserGuideEditor
 	this._current = this._saved = this._snapshot();
 	this._renderCanvas();
 	this._updateStatus();
-	this._toast(T('savedToast'));
+	this._toast(T(JUserGuideRepo.server ? 'savedLive' : 'savedToast'));
 	return true;
     }
 
@@ -1390,7 +1472,7 @@ class _ClassJUserGuideEditor
     /**************************************************************************/
     async _deletePage ()
     {
-	const choice = await this._dialog(T('deleteTitle'), `<p>${escapeHtml(T('deleteText', this.page.title))}</p>`,
+	const choice = await this._dialog(T('deleteTitle'), `<p>${escapeHtml(T(JUserGuideRepo.server ? 'deleteLiveText' : 'deleteText', this.page.title))}</p>`,
 					  [{ label: T('cancel') }, { label: T('delete'), value: 'delete', danger: true }]);
 	if (choice !== 'delete') return;
 	if (!JUserGuideRepo.canWrite && !await this._connect(!!JUserGuideRepo.pendingHandle)) return;
@@ -1405,12 +1487,12 @@ class _ClassJUserGuideEditor
 	}
 	catch (e)
 	{
-	    this._toast(T('saveError', e.message), true);
+	    this._saveFailed(e);
 	    return;
 	}
 	this._saved = this._snapshot(); // Nothing left to save.
 	await this._openPage(this.nav.home);
-	this._toast(T('deletedToast'));
+	this._toast(T(JUserGuideRepo.server ? 'deletedLive' : 'deletedToast'));
     }
 
 

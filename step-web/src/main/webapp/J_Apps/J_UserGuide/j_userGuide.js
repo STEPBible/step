@@ -4,7 +4,9 @@
    Displays the STEPBible User Guide (imported from stepbibleguide.blogspot.com
    by tools/build_userguide.py) inside STEPBible itself.
 
-   - Content:  /html/json/J_AppsJson/J_UserGuide/j_userGuide_nav.json
+   - Content:  asked for under live/, where UserGuideEditFilter.java answers with
+               the version edited on this server or, failing that, the one in git:
+               /html/json/J_AppsJson/J_UserGuide/j_userGuide_nav.json
                  { nav: [...menu tree...], pages: { id: { title, updated, source } } }
                /html/json/J_AppsJson/J_UserGuide/pages/<id>.html   (one file per page,
                  written by tools/build_userguide.py or by the editor, editor.html)
@@ -23,15 +25,21 @@
 
 /******************************************************************************/
 'use strict';
+import { sanitizeHtml } from './j_userGuideSanitize.js';
 
-const _NAV_URL   = '/html/json/J_AppsJson/J_UserGuide/j_userGuide_nav.json';
-const _PAGES_URL = '/html/json/J_AppsJson/J_UserGuide/pages/';
+const _NAV_URL   = new URL('live/j_userGuide_nav.json', import.meta.url).pathname;
+const _PAGES_URL = new URL('live/pages/', import.meta.url).pathname;
 const _EDITOR_URL = new URL('editor.html', import.meta.url).pathname;
 
-// The editor saves into a local git checkout, so the "Edit this page" link is
-// only offered on a local STEP (the desktop install or a dev server), never to
-// visitors of stepbible.org.
-const _SHOW_EDIT_LINK = ['localhost', '127.0.0.1', '[::1]', '::1'].includes(location.hostname);
+// The "Edit this page" link is only offered on a local STEP (the editor saves
+// into a local git checkout) and to people who have logged in to the editor of
+// this server (see j_userGuideRepo.js), never to visitors of stepbible.org.
+function _isEditor ()
+{
+    try { return !!localStorage.getItem('jUserGuideToken'); }
+    catch (e) { return false; }
+}
+const _SHOW_EDIT_LINK = ['localhost', '127.0.0.1', '[::1]', '::1'].includes(location.hostname) || _isEditor();
 const _APP_NAME = 'STEPBible User Guide';
 
 
@@ -68,7 +76,7 @@ class _ClassJUserGuide
 	if (!this._html.has(id))
 	{
 	    const response = await fetch(_PAGES_URL + encodeURIComponent(id) + '.html', { cache: 'no-cache' });
-	    this._html.set(id, response.ok ? await response.text() : `<p class='jUG-appEmpty'>This page could not be loaded.</p>`);
+	    this._html.set(id, response.ok ? sanitizeHtml(await response.text()) : `<p class='jUG-appEmpty'>This page could not be loaded.</p>`);
 	}
 	return this._html.get(id);
     }

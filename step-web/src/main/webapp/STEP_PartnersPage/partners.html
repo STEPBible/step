@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Standalone copy of partners.html for other sites: no STEP header, menu, footer or links to other pages.
+     Needs only the files in this folder: partners.css, partners.js and partners-data.js. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STEP Bible Partners</title>
+<meta name="description" content="The organizations whose data powers STEP Bible, and the projects that build on STEP's own datasets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="partners.css?v=20261130a">
+</head>
+<body>
+
+
+<main class="wrap partners-page">
+  <section class="partners-intro">
+    <h1>Partners</h1>
+    <p>A project like STEP Bible would not be possible without the support of many organizations who have graciously shared their precious resources with us. It is only fitting that we pay it forward, making public the datasets we ourselves have developed.</p>
+    <p>Below is a list of the many groups that have shared with us, and those we are aware of who&rsquo;ve made use of our work. <strong>Inclusion does not imply endorsement</strong>, but does communicate our desire for Godly cooperation in making His name known to every tribe, tongue, and nation.</p>
+    <div class="search">
+      <label for="partner-search">Find a partner</label>
+      <input id="partner-search" type="search" placeholder="Name, Bible, language or tag" autocomplete="off">
+    </div>
+  </section>
+
+  <div class="partners-error" id="partners-error" hidden><p></p></div>
+  <p class="updated" id="partners-updated" hidden></p>
+  <div class="tag-bar" id="tag-bar" hidden>
+    <div class="tag-bar-head"><span class="label">Filter by tag</span><button type="button" class="link-btn" id="tag-clear" hidden>Show all</button></div>
+    <div class="tag-bar-list"></div>
+  </div>
+  <p class="search-empty" id="search-empty" hidden>No partners match that search.</p>
+
+  <div class="partner-cols">
+    <section class="partner-col" aria-labelledby="givers-h">
+      <header class="col-head">
+        <h2 id="givers-h">Contributors</h2>
+        <span class="count"><span id="givers-count">–</span> organizations</span>
+      </header>
+      <p class="col-note">Texts, lexicons, tagging and tools that STEP is built on.</p>
+      <ul class="partner-list" id="givers-list" aria-busy="true">
+        <li class="partner is-loading"><span class="logo"></span><div class="p-body"><span class="sk"></span><span class="sk sk--short"></span></div></li>
+        <li class="partner is-loading"><span class="logo"></span><div class="p-body"><span class="sk"></span><span class="sk sk--short"></span></div></li>
+      </ul>
+    </section>
+    <section class="partner-col" aria-labelledby="users-h">
+      <header class="col-head">
+        <h2 id="users-h">Users</h2>
+        <span class="count"><span id="users-count">–</span> projects</span>
+      </header>
+      <p class="col-note">Apps, sites and datasets that build on STEP&rsquo;s open data.</p>
+      <ul class="partner-list" id="users-list" aria-busy="true">
+        <li class="partner is-loading"><span class="logo"></span><div class="p-body"><span class="sk"></span><span class="sk sk--short"></span></div></li>
+        <li class="partner is-loading"><span class="logo"></span><div class="p-body"><span class="sk"></span><span class="sk sk--short"></span></div></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+
+<!-- Data is loaded with a fresh timestamp so an updated data file always shows straight away -->
+<script>document.write('<script src="partners-data.js?t=' + Date.now() + '"><\/script>');</script>
+<script src="partners.js?v=20261130a"></script>
+</body>
+</html>

@@ -389,6 +389,7 @@
                 }
             %>
                                         <li><a target="_new" href="J_Apps/J_UserGuide/application.html?page=copyrights-licences" name="COPYRIGHT"><fmt:message key="copyright_info_link" /></a></li>
+                                        <li><a href="/STEP_PartnersPage/partners.html" target="_blank" title="Partners">Partners</a></li>
                                         <li class="aboutModalTrigger"><a href="javascript:void(0)" name="ABOUT"><fmt:message key="help_about" /></a></li>
             <%
                 if (appManager.isLocal()) {

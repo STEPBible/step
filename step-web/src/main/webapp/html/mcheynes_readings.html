@@ -258,6 +258,18 @@ function setupTable(urlPart1) {
         jsonPath += ("STEP_SERVER_VERSION_TOKEN".toLowerCase() !== "step_server_version_token") ? "STEP_SERVER_VERSION_TOKEN/" : "";
     }
 
+    // Not every server has the versioned json folder (e.g. the test site): use the plain path when it is missing.
+    if (jsonPath !== urlPart1 + "/html/json/") {
+        try {
+            var jsonProbe = new XMLHttpRequest();
+            jsonProbe.open("HEAD", jsonPath + jsonFileName + ".json", false);
+            jsonProbe.send();
+            if (jsonProbe.status !== 200) jsonPath = urlPart1 + "/html/json/";
+        } catch (e) {
+            jsonPath = urlPart1 + "/html/json/";
+        }
+    }
+
     $.getJSON(jsonPath + jsonFileName + ".json", function(array) {
 
         var anchor = ' id="today"';

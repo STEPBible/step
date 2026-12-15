@@ -62,6 +62,17 @@ class _ClassJPeopleTableHandler
         var jsonPath =  urlPart1 + '/html/json/';
         if (urlPart1.indexOf('localhost') == -1 && urlPart1.indexOf('127.0.0.1') == -1)
             jsonPath += ('STEP_SERVER_VERSION_TOKEN'.toLowerCase() !== 'step_server_version_token') ? 'STEP_SERVER_VERSION_TOKEN/' : '';
+        // Not every server has the versioned json folder (e.g. the test site): use the plain path when it is missing.
+        if (jsonPath !== urlPart1 + '/html/json/') {
+            try {
+                var jsonProbe = new XMLHttpRequest();
+                jsonProbe.open('HEAD', jsonPath + jsonFileName, false);
+                jsonProbe.send();
+                if (jsonProbe.status !== 200) jsonPath = urlPart1 + '/html/json/';
+            } catch (e) {
+                jsonPath = urlPart1 + '/html/json/';
+            }
+        }
 
 
 

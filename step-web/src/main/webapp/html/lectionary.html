@@ -302,6 +302,18 @@ function setupTable(urlPart1, aDate) {
         jsonPath += ("STEP_SERVER_VERSION_TOKEN".toLowerCase() !== "step_server_version_token") ? "STEP_SERVER_VERSION_TOKEN/" : "";
     }
 
+    // Not every server has the versioned json folder (e.g. the test site): use the plain path when it is missing.
+    if (jsonPath !== urlPart1 + "/html/json/") {
+        try {
+            var jsonProbe = new XMLHttpRequest();
+            jsonProbe.open("HEAD", jsonPath + jsonFileName1 + ".json", false);
+            jsonProbe.send();
+            if (jsonProbe.status !== 200) jsonPath = urlPart1 + "/html/json/";
+        } catch (e) {
+            jsonPath = urlPart1 + "/html/json/";
+        }
+    }
+
     // set 'date' to be the first Advent of the current year (or of the reference year if looking ahead/back)
     $.getJSON(jsonPath + jsonFileName1 + ".json", function(array) {
         var i = 0;

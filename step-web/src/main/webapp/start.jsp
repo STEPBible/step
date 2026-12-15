@@ -18,7 +18,7 @@
     AppManagerService appManager = injector.getInstance(AppManagerService.class);
 %>
 <fmt:setBundle basename="HtmlBundle" scope="request"/>
-<!DOCTYPE html">
+<!DOCTYPE html>
 <html>
 <%
     if (!appManager.isLocal() && appManager.isWWWServer()) {

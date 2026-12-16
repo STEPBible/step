@@ -21,4 +21,44 @@ function loadFile(path) {
     fileref.async = false;
     document.getElementsByTagName("head")[0].appendChild(fileref);
 }
-  
+
+function loadJsCssForHTML(urlPart1) {
+    loadFile(urlPart1 + "/css/bootstrap.css");
+    loadFile(urlPart1 + "/css/bootstrap-theme.min.css");
+    loadFile(urlPart1 + "/css/select2.css");
+    loadFile(urlPart1 + "/css/select2-bootstrap.css");
+    loadFile(urlPart1 + "/scss/step-template.css");
+    loadFile(urlPart1 + "/international/en.js");
+    loadFile(urlPart1 + '/libs/jquery-3.7.1.min.js');
+    loadFile(urlPart1 + "/libs/underscore-min.js");
+    loadFile(urlPart1 + "/libs/bootstrap.min.js");
+    loadFile(urlPart1 + "/libs/backbone.js");
+    loadFile(urlPart1 + "/libs/backbone.localStorage.js");
+    loadFile(urlPart1 + "/js/backbone/models/model_settings.js");
+    loadFile(urlPart1 + "/js/step_constants.js");
+    loadFile(urlPart1 + "/js/passage_selection.js");
+    loadFile(urlPart1 + "/js/search_selection.js");
+    loadFile(urlPart1 + "/js/html_json_common.js");
+}
+
+function checkJQueryAndCallSetupTable (urlPart1) {
+    if (typeof jQuery == 'undefined') {
+        loadJsCssForHTML(urlPart1);
+        // Poll for jQuery to come into existance
+        var checkReady = function(callback) {
+            if (window.jQuery) {
+                callback(jQuery);
+            }
+            else {
+                window.setTimeout(function() { checkReady(callback); }, 200);
+            }
+        };
+        // Start polling...
+        checkReady(function($) {
+            $(function() {
+                setupTable(urlPart1);
+            });
+        });
+    }
+    else setupTable(urlPart1);
+}

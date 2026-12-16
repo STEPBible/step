@@ -4,7 +4,7 @@ var PickBibleView = Backbone.View.extend({
         '<% var keyForClass = key.replace(/[()\\s,\',]/g, "_"); %>' +
         '<span class="langSpan span_<%= keyForClass %>">' +
         '<button class="langBtn btn_<%= keyForClass %> stepButton">' +
-        '<%= key.replace("_", " ") %>&nbsp;<span class="langPlusMinus plusminus_<%= key %>">+</span></button><br></span>' +
+        '<%= key.replace("_", " ") %>&nbsp;<span class="langPlusMinus plusminus_<%= keyForClass %>">+</span></button><br></span>' +
         '<ul class="list-group langUL ul_<%= keyForClass %>" style="display:none">' +
         '<% _.each(languageBibles, function(languageBible) { %>' +
         '<li class="list-group-item stepModalFgBg" data-initials="<%= languageBible.shortInitials %>" style="' + (step.state.isLtR() ? "padding-left" : "padding-right" ) + ':1.5em;text-indent:-1.5em;">' +
@@ -20,13 +20,12 @@ var PickBibleView = Backbone.View.extend({
         '<% }) %>'),
     versionTemplateAll: _.template('' +
         '<% _.each(versions, function(languageBibles, key) { %>' +
-        '<% var keyForClass = key.replace(/[()\\s,\',]/g, "_"); %>' +
         '<% var langCode = languageBibles[0].languageCode; %>' +
         '<% if (typeof langCode !== "string") langCode = ""; %>' +
-        '<span class="langSpan span_<%= keyForClass %> span_lc_<%=langCode %>">' +
-        '<button class="langBtn btn_<%= keyForClass %>  btn_lc_<%=langCode %> stepButton">' +
-        '<%= key.replace("_", " ") %>&nbsp;<span class="langPlusMinus plusminus_<%= keyForClass %> plusminus_lc_<%= langCode %>">+</span></button><br></span>' +
-        '<ul class="list-group langUL ul_<%= keyForClass %>  ul_lc_<%=langCode %>" style="display:none">' +
+        '<span class="langSpan span_<%=langCode %>">' +
+        '<button class="langBtn btn_<%=langCode %> stepButton">' +
+        '<%= key.replace("_", " ") %>&nbsp;<span class="langPlusMinus plusminus_<%= langCode %>">+</span></button><br></span>' +
+        '<ul class="list-group langUL ul_<%=langCode %>" style="display:none">' +
         '<% _.each(languageBibles, function(languageBible) { %>' +
         '<li class="list-group-item stepModalFgBg " data-initials="<%= languageBible.shortInitials %>" style="' + (step.state.isLtR() ? "padding-left" : "padding-right" ) + ':1.5em;text-indent:-1.5em;">' +
         '<input class="list-group-checkbox" type="checkbox" input-initials="<%= languageBible.shortInitials %>" style="margin-left:3px">&nbsp;' +
@@ -70,8 +69,7 @@ var PickBibleView = Backbone.View.extend({
         '</ul>' +
         '<%= view.filtersTemplate({myOtherLanguages: myOtherLanguages}) %>' +
 		'<label class="selectGeo" ' +
-        'style="font-size:16px" ' +
-        'for="selectGeo">Filter languages by geography:</label>' +
+        'style="font-size:16px">Filter languages by geography:</label>' +
 		'<select class="selectGeo" onchange=\'step.util.showByGeo()\'>' +
 		  '<option value="all">All</option>' +
 		  '<option value="africa">Africa</option>' +
@@ -158,7 +156,6 @@ var PickBibleView = Backbone.View.extend({
                 var intlDisplayNames = null;
                 try {
                     intlDisplayNames = new Intl.DisplayNames([step.userLanguageCode.split("_")[0].split("-")[0]], { type: 'language' });
-                    console.log("intlD: " + intlDisplayNames);
                 }
                 catch(err) {
                     console.log("Cannot not get Intl.DisplayName for " + step.userLanguageCode + " " + err.message);
@@ -172,7 +169,6 @@ var PickBibleView = Backbone.View.extend({
                     if (intlDisplayNames) {
                         try {
                             myOtherLanguages[curCode] = intlDisplayNames.of(curCode);
-                            console.log("code: " + curCode  + " myOther: " + myOtherLanguages[curCode]);
                         }
                         catch(err) {
                             console.log("Cannot get name of language code: " + curCode + " " + err.message);

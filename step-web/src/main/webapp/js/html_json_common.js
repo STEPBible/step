@@ -41,7 +41,7 @@ function loadJsCssForHTML(urlPart1) {
     loadFile(urlPart1 + "/js/html_json_common.js");
 }
 
-function checkJQueryAndCallSetupTable (urlPart1) {
+function checkJQueryAndCallSetupTable(urlPart1) {
     if (typeof jQuery == 'undefined') {
         loadJsCssForHTML(urlPart1);
         // Poll for jQuery to come into existance

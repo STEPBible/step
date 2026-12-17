@@ -138,7 +138,7 @@
     <script src="/international/interactive.js" type="text/javascript"></script>
     <script src="/libs/sprintf-0.7-beta1.js" type="text/javascript"></script>
     <script src="/js/step_constants.js" type="text/javascript"></script>
-    <script src="/libs/jquery-1.10.2.min.js" type="text/javascript"></script>
+    <script src="/libs/jquery-3.7.1.min.js" type="text/javascript"></script>
     <script src="/js/step.util.js" type="text/javascript"></script>
 
     <style type="text/css">

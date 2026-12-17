@@ -1,19 +1,45 @@
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 
 /**
+ * Migrate messages that are tolerated. These APIs are deprecated in jQuery 3 but still work in 3.7 (they are removed
+ * in jQuery 4), and STEP uses them in many places (`.click(fn)`, `$.trim`, `.bind` ...). The page is also in quirks
+ * mode today because of a malformed doctype. Anything else, such as an API jQuery 3 removed and Migrate restores,
+ * fails the test. Shrink this list as the code is modernised; do not add to it.
+ */
+const TOLERATED_MIGRATE = /Quirks Mode|is deprecated(?!.*removed)|event shorthand is deprecated|Number-typed values are deprecated/;
+const isMigrateProblem = (text: string) =>
+  text.includes('JQMIGRATE') && !text.includes('Migrate is installed') && !TOLERATED_MIGRATE.test(text);
+
+/**
  * Shared fixtures for STEP browser tests.
  *
  * Every test fails if the page throws an uncaught JavaScript error. During a
  * refactor that is often the first sign something broke, before any visible
  * behaviour changes.
+ *
+ * Every test also fails on a jQuery Migrate warning (`JQMIGRATE: ...` in the console), which means the page
+ * called an API that jQuery 3 removed (deprecations that still work in 3.7 are tolerated, see below). Migrate is
+ * loaded by `start.jsp` only in `?debug` mode, so run the suite with `STEP_DEBUG=1` to check the main app. The
+ * minified page and the standalone pages (which load their own jQuery) do not ship it, so this check is a no-op there.
  */
-export const test = base.extend<{ pageErrors: Error[] }>({
+export const test = base.extend<{ pageErrors: Error[]; migrateWarnings: string[] }>({
   pageErrors: [
     async ({ page }, use) => {
       const errors: Error[] = [];
       page.on('pageerror', (e) => errors.push(e));
       await use(errors);
       expect(errors.map((e) => e.message), 'uncaught page errors').toEqual([]);
+    },
+    { auto: true },
+  ],
+  migrateWarnings: [
+    async ({ page }, use) => {
+      const warnings: string[] = [];
+      page.on('console', (m) => {
+        if (isMigrateProblem(m.text())) warnings.push(m.text());
+      });
+      await use(warnings);
+      expect(warnings, 'jQuery Migrate warnings (a removed or deprecated jQuery API was used)').toEqual([]);
     },
     { auto: true },
   ],

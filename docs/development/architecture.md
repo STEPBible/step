@@ -125,7 +125,7 @@ Everything lives under `step-web/src/main/webapp`:
 | `js/passage/`, `js/search_selection.js`, `js/passage_selection.js` | Passage and search pickers |
 | `js/color_code_*.js` | Colour-coded grammar feature |
 | `js/require_config.js` / `require_config_dev.js` | RequireJS paths for lazily loaded modules (minified and debug versions) |
-| `libs/` | Third-party JS (jQuery 1.10.2, Backbone, Underscore, Select2 3.4.5, qTip, RequireJS 2.1.9, …), vendored |
+| `libs/` | Third-party JS (jQuery 3.7.1, Backbone, Underscore, Select2 3.4.5, qTip, RequireJS 2.1.9, …), vendored |
 | `scss/` | SCSS sources. `step-template.scss` imports the rest and is compiled by the build |
 | `css/` | Plain CSS (Bootstrap 3, qTip, select2, passage.css, …) |
 | `html/` | Static help and content pages (version token substituted at build) |

@@ -972,13 +972,13 @@ step.searchSelect = {
 			'<button id="ot_hdr" type="button" class="stepButton stepPressedButton" style="display:none;width:97%;font-size:' + fontSize + 'px" ' +
 			'title="'  + __s.click_to_select + ' ' + __s.all + ' '  + __s.old_testament + ' ' + __s.bible_book + '" ' +
 			'onclick=step.searchSelect._userClickedTestament(this.id)><i>' + __s.old_testament + ':</i></button>' +
-			'<div id="ot_table"/>' +
+			'<div id="ot_table"></div>' +
 			'<button id="nt_hdr" type="button" class="stepButton stepPressedButton" style="display:none;width:97%;font-size:' + fontSize + 'px" ' +
 			'title="'  + __s.click_to_select + ' ' + __s.all + ' '  + __s.new_testament + ' ' + __s.bible_book + '" ' +
 			'onclick=step.searchSelect._userClickedTestament(this.id)><i>' + __s.new_testament + ':</i></button>' +
-			'<div id="nt_table"/>' +
-			'<h4 id="other_books_hdr"/>' +
-			'<div id="ob_table"/>';
+			'<div id="nt_table"></div>' +
+			'<h4 id="other_books_hdr"></h4>' +
+			'<div id="ob_table"></div>';
 			if ((!onlyDisplaySpecifiedBooks) && (!step.touchDevice) && ($("#enterRange").length == 0))
 				$('.footer').prepend('<textarea id="enterRange" rows="1" class="stepFgBg" style="font-size:13px;width:95%;margin-left:5;resize=none;height:24px"' +
 					' placeholder=' + __s.enter_search_range + '></textarea>' +
@@ -2137,7 +2137,7 @@ step.searchSelect = {
 				vocabInfos.push(jsonVar);
 			}
 			step.searchSelect.createDisplayForAugmentedStrong(vocabInfos, strongNum, augStrongSameMeaning, origSuggestionType, userInput, limitType, allVersions);
-		}).error(function() {
+		}).fail(function() {
 			step.searchSelect.processVocabInfoForShowAugStrong(strongNum, limitType, augStrongSameMeaning, origSuggestionType, userInput, allVersions);
 		});
 	},
@@ -2184,7 +2184,7 @@ step.searchSelect = {
 			step.searchSelect._processAdditionalInfoOnStrong(vocabInfos, strongNum, augStrongSameMeaning, allVersions, element, 
 				callBack, titleText, text2Display, userInput, isAugStrong,
 				needLineBreak, prefixToDisplay, searchType, suffixToDisplay, suffixTitle, suggestionType);
-		}).error(function() {
+		}).fail(function() {
 			step.searchSelect.getVocabInfoFromSuggestAPI(strongNum, limitType, augStrongSameMeaning, allVersions, element, 
 				callBack, titleText, text2Display, userInput, isAugStrong,
 				needLineBreak, prefixToDisplay, searchType, suffixToDisplay, suffixTitle, suggestionType);

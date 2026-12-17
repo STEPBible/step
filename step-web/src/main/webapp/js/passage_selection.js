@@ -347,9 +347,9 @@ step.passageSelect = {
 		html +=
 			'</div>' +
 			'<span id="ot_header" class="stepFgBg" style="font-size:18px"><b>' + __s.old_testament + '</b></span>' +
-			'<div id="ot_table"/>' +
+			'<div id="ot_table"></div>' +
 			'<span id="nt_header" class="stepFgBg" style="font-size:18px"><b>' + __s.new_testament + '</b></span>' +
-			'<div id="nt_table"/>' +
+			'<div id="nt_table"></div>' +
 			'</div>';
 		return html;
 	},

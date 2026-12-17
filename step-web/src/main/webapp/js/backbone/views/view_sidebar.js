@@ -128,7 +128,7 @@ var SidebarView = Backbone.View.extend({
         $.getSafe(MODULE_GET_INFO, [version, ref, strong, morph, step.userLanguageCode], function (data) {
             callBackCreateDef(data, [ ref, allVersions, variant, morphCount ]);
             //return false;
-        }).error(function() {
+        }).fail(function() {
             if (changeBaseURL())
                 $.getSafe(MODULE_GET_INFO, [version, ref, strong, morph, step.userLanguageCode], function (data) {
                     callBackCreateDef(data, [ ref, allVersions, variant, morphCount ]);
@@ -1238,7 +1238,7 @@ var SidebarView = Backbone.View.extend({
 
         //add close buttonx
         tabContainer.append(
-            $("<li class='closeSidebar'><a class='glyphicon glyphicon-remove' data-testid='sidebar-close' /></li>")
+            $("<li class='closeSidebar'><a class='glyphicon glyphicon-remove' data-testid='sidebar-close'></a></li>")
                 .click(this.closeSidebar));
 
         return tabContainer;
@@ -1328,7 +1328,7 @@ var SidebarView = Backbone.View.extend({
                                 api.set('content.title.text', data.longName);
                                 api.set('content.text', data.value.replace(/ strong=['"][GH]\d{1,5}[A-Za-z]?\s?['"]/g, "")); // Strip the strong tag
                                 api.set('content.osisId', data.osisId)
-                            }).error(function() {
+                            }).fail(function() {
                                 changeBaseURL();
                             });
                         },

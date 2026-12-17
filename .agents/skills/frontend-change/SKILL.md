@@ -5,7 +5,7 @@ description: Checklist for changing STEP's web UI (JS, CSS/SCSS, JSP, i18n strin
 
 # Changing STEP's front end
 
-STEP's UI is server-rendered `start.jsp` plus jQuery 1.10, Backbone and
+STEP's UI is server-rendered `start.jsp` plus jQuery 3.7, Backbone and
 RequireJS, on Bootstrap 3. Production pages load **minified bundles built by
 Maven**, and `?debug` loads the source files. Most front-end bugs that ship
 come from a change that works in one mode and not the other.
@@ -42,6 +42,16 @@ Background: `docs/development/architecture.md` (front-end section) and
   classes or template literals). The existing bundled code is ES5. The
   minifier is minify-maven-plugin 1.6's default YUI Compressor, which predates
   ES2015. Match the surrounding file's style.
+- **jQuery 3.7:** `?debug` also loads jquery-migrate, which logs a `JQMIGRATE`
+  console warning for each old API. The Playwright fixtures fail a test on a
+  warning for something jQuery 3 **removed** (`jqXHR.error`, `.size()`, …).
+  Deprecations that still work (`.click(fn)`, `.bind`, `$.trim`, …) are
+  tolerated for now and go away in jQuery 4. Don't add new ones: use `.fail`,
+  `.on`, `.length`. Migrate is not loaded in production.
+  - `$(fn)` / `$(document).ready(fn)` run **asynchronously** even when the DOM
+    is ready, so inline `<script>` in a dialog must not rely on it.
+  - Write `<div></div>`, never `<div/>`, in HTML strings. jQuery 3.5+ no longer
+    expands self-closing tags, so the next markup lands inside the element.
 
 ## Seeing changes
 

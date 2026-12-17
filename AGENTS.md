@@ -13,7 +13,7 @@ One codebase ships as:
   user's machine and opens their browser at `http://localhost:8989`.
 
 The backend is Java 8 (Guice, Lucene 3, JSword for reading SWORD Bible modules,
-XSLT for rendering). The frontend is server-rendered JSP plus jQuery 1.10,
+XSLT for rendering). The frontend is server-rendered JSP plus jQuery 3.7,
 Backbone and RequireJS, on Bootstrap 3. Everything builds with Maven.
 
 ## Repo map

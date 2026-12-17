@@ -75,13 +75,18 @@ function handleKeyboardInput(e) {
 	else {
 		$("#tb_body").find("tr").hide();
 		var re = new RegExp(userInput, "i");
-        var classWithText = "";
-        if ($("tr").find(".tb_col1").length == 0)
-            classWithText = ".tb_col";
-        else
-            classWithText = ".tb_col1";
-		$("tr").filter(function () { return re.test($(this).find(classWithText).text());}).show();
-        if ($("tr").find(".tb_col2").length > 0)
-            $("tr").filter(function () { return re.test($(this).find(".tb_col2").text());}).show();
+        $("tr").filter(function () { 
+            return re.test($(this).find(".tb_col1").text()) ||
+                   re.test($(this).find(".tb_col2").text());
+        }).show();
+        // var classWithText = "";
+        // var allTR = $("tr");
+        // if (allTR.find(".tb_col1").length == 0)
+        //     classWithText = ".tb_col";
+        // else
+        //     classWithText = ".tb_col1";
+        // allTR.filter(function () { return re.test($(this).find(classWithText).text());}).show();
+        // if (allTR.find(".tb_col2").length > 0)
+        //     allTR.filter(function () { return re.test($(this).find(".tb_col2").text());}).show();
 	}
 }

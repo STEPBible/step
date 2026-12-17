@@ -180,7 +180,7 @@ var PickBibleView = Backbone.View.extend({
         return myOtherLanguages;
     },
     initialize: function (opts) {
-        _.bindAll(this);
+        step.util.bindAll(this);
         var self = this;
         this.searchView = opts.searchView;
          this.$el.append(this.modalPopupTemplate({

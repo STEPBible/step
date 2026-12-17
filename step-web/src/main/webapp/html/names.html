@@ -50,7 +50,7 @@
         background: #17758f;
         color: white;
     }
-    .tb_col {
+    .tb_col1 {
         padding: 4px;
         margin: 3px;
         border: 1px solid #ccc;
@@ -233,14 +233,14 @@ function setupTable(urlPart1) {
 
             if (inIFrame) {
     			tblRowHTML = 
-    				'<tr><td class="tb_col">' + array[i][0] + '</td>' +
-    				    '<td class="tb_col">' + notes + '</td>' +
-    					'<td class="tb_col col_center">' + search + '</td></tr>';
+    				'<tr><td class="tb_col1">' + array[i][0] + '</td>' +
+    				    '<td class="tb_col1">' + notes + '</td>' +
+    					'<td class="tb_col1 col_center">' + search + '</td></tr>';
             }
             else {
     			tblRowHTML = 
-    				'<tr><td class="tb_col">' + array[i][0] + search + '</td>' +
-    				    '<td class="tb_col">' + notes + '</td>';
+    				'<tr><td class="tb_col1">' + array[i][0] + search + '</td>' +
+    				    '<td class="tb_col1">' + notes + '</td>';
             }
   	        $("#tb_body").append(tblRowHTML);
 

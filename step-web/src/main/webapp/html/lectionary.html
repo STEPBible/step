@@ -51,7 +51,7 @@
         background: #17758f;
         color: white;
     }
-    .tb_col {
+    .tb_col1 {
         padding: 4px;
         margin: 3px;
         border: 1px solid #ccc;
@@ -442,18 +442,18 @@ function setupTable(urlPart1, aDate) {
     
                 if (inIFrame) {
                     tblRowHTML = 
-                        '<tr' + row_label + '><td class="tb_col">' + display_dt + '</td>' +
-                            '<td class="tb_col">' + reading_title[reading_number] + '</td>' +
-                            '<td class="tb_col">' + first + '</td>' +
-                            '<td class="tb_col">' + psalm + '</td>' +
-                            '<td class="tb_col">' + second + '</td>' +
-                            '<td class="tb_col">' + gospel + '</td></tr>';
+                        '<tr' + row_label + '><td class="tb_col1">' + display_dt + '</td>' +
+                            '<td class="tb_col1">' + reading_title[reading_number] + '</td>' +
+                            '<td class="tb_col1">' + first + '</td>' +
+                            '<td class="tb_col1">' + psalm + '</td>' +
+                            '<td class="tb_col1">' + second + '</td>' +
+                            '<td class="tb_col1">' + gospel + '</td></tr>';
                 }
                 else {
                     tblRowHTML = 
-                        '<tr' + row_label + '><td class="tb_col">' + display_dt + '</td>' +
-                            '<td class="tb_col">' + reading_title[reading_number] + '</td>' +
-                            '<td class="tb_col">' + '<div class="ind10">First: ' + first + '</div>'
+                        '<tr' + row_label + '><td class="tb_col1">' + display_dt + '</td>' +
+                            '<td class="tb_col1">' + reading_title[reading_number] + '</td>' +
+                            '<td class="tb_col1">' + '<div class="ind10">First: ' + first + '</div>'
                                 + '<div class="ind10">Psalm: ' + psalm + '</div>'
                                 + '<div class="ind10">Second: ' + second + '</div>'
                                 + '<div class="ind10">Gospel: ' + gospel + '</div>' + '</td></tr>';

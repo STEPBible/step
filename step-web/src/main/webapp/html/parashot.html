@@ -52,7 +52,7 @@
         background: #17758f;
         color: white;
     }
-    .tb_col {
+    .tb_col1 {
         padding: 4px;
         margin: 3px;
         border: 1px solid #ccc;
@@ -395,16 +395,16 @@ function setupTable(urlPart1) {
     
                 if (inIFrame) {
                     tblRowHTML = 
-                        '<tr' + row_label + '><td class="tb_col">' + display_dt + '</td>' +
-                            '<td class="tb_col">' + reading_title[reading_number] + '</td>' +
-                            '<td class="tb_col">' + torah + '</td>' +
-                            '<td class="tb_col">' + haftorah + '</td></tr>';
+                        '<tr' + row_label + '><td class="tb_col1">' + display_dt + '</td>' +
+                            '<td class="tb_col1">' + reading_title[reading_number] + '</td>' +
+                            '<td class="tb_col1">' + torah + '</td>' +
+                            '<td class="tb_col1">' + haftorah + '</td></tr>';
                 }
                 else {
                     tblRowHTML = 
-                        '<tr' + row_label + '><td class="tb_col">' + display_dt + '</td>' +
-                            '<td class="tb_col">' + reading_title[reading_number] + '</td>' +
-                            '<td class="tb_col">' + torah + '<br>' + haftorah + '</td></tr>';
+                        '<tr' + row_label + '><td class="tb_col1">' + display_dt + '</td>' +
+                            '<td class="tb_col1">' + reading_title[reading_number] + '</td>' +
+                            '<td class="tb_col1">' + torah + '<br>' + haftorah + '</td></tr>';
                 }
                 $("#tb_body").append(tblRowHTML);
             }

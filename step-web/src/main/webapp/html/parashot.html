@@ -458,12 +458,11 @@ function setupTable(urlPart1) {
     $(function(){
         $('textarea#userTextInput').on('input', function(e){
             this.timer && clearTimeout(this.timer);
-            this.timer = setTimeout(handleKeyboardInput, 300, e);
+            this.timer = setTimeout(handleKeyboardInput1, 300, e);
         });
     });
 
 }
-
 
 function displayPassages(item, string) {
     var inIFrame = false;
@@ -522,8 +521,6 @@ function localStorageGetItem(key) {
     return $.cookie(key);
 }
 
-
-
 function localStorageSetItem(key, value) {
     try {
         if (window.localStorage) {
@@ -538,26 +535,6 @@ function localStorageSetItem(key, value) {
     }
     $.cookie(key, value);
 }
-
-
-
-
-function handleKeyboardInput(e) {
-    var userInput =  $('textarea#userTextInput').val();
-    if ((userInput.slice(-1) === "\n") || (e.originalEvent.inputType === "insertLineBreak")) {
-        userInput = userInput.replace(/[\n\r]/g, '').replace(/\t/g, ' ').replace(/\s\s+/g, ' ').replace(/^\s+/g, '');
-        $('textarea#userTextInput').val(userInput);
-    }
-    if ((typeof userInput !== "string") || (userInput.length = 0)) {
-        $("tr").show();
-    }
-    else {
-        $("#tb_body").find("tr").hide();
-        var re = new RegExp(userInput, "i");
-        $("tr").filter(function () { return re.test($(this).find(".tb_col").text());}).show();
-    }
-}
-
 </script>
 </body>
 </html>

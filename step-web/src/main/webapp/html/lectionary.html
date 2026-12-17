@@ -250,7 +250,7 @@ function setupTable(urlPart1, aDate) {
     }
     var earliest_date;
     var latest_date;
-    var jsonPath = step.util.pathForJSONFiles(urlPart1); 
+    var jsonPath = pathForJSONFiles(urlPart1); 
     // set 'date' to be the first Advent of the current year (or of the reference year if looking ahead/back)
     $.getJSON(jsonPath + jsonFileName1 + ".json", function(array) {
         var i = 0;

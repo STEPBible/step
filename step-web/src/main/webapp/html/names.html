@@ -197,7 +197,7 @@ function setupTable(urlPart1) {
         searchPrefix = '<br>';
         searchSuffix = 'x';
     }
-    var jsonPath = step.util.pathForJSONFiles(urlPart1); 
+    var jsonPath = pathForJSONFiles(urlPart1); 
     $.getJSON(jsonPath + jsonFileName + ".json", function(array) {
 		for (var i = 0; i < array.length; i ++ ) {
             var clickText = "";

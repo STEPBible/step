@@ -145,7 +145,7 @@ function setupTable(urlPart1) {
 		if (pos == -1) jsonFileName = tmp;
 		else if (pos > 0) jsonFileName = tmp.substr(0,pos);
 	}
-	var jsonPath = step.util.pathForJSONFiles(urlPart1); 
+	var jsonPath = pathForJSONFiles(urlPart1); 
 	$.ajaxSetup({async: false});
 	var tblRowHTML = ""
     $.getJSON(jsonPath + jsonFileName + ".json", function(array) {

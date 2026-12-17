@@ -693,7 +693,6 @@ userCountry = (userCountry == null) ? "UNKNOWN" : userCountry.toUpperCase();
 
 <script src="libs/sprintf-0.7-beta1.js" type="text/javascript"></script>
 <script src="libs/underscore-min.js" type="text/javascript"></script>
-<script src="libs/json2.js" type="text/javascript"></script>
 
 <c:choose>
     <c:when test="${ param.debug eq '' }">

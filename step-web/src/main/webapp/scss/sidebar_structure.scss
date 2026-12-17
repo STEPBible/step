@@ -30,9 +30,11 @@
 @media screen and (max-width: $sidebarOverlayMax) {
   .row-offcanvas {
     position: relative;
-    -webkit-transition: all 0.25s ease-out;
-    -moz-transition: all 0.25s ease-out;
-    transition: all 0.25s ease-out;
+    // Only animate the sidebar slide. `all` also animated the padding that hideNavBarOnPhones
+    // removes, leaving a double-height gap under the header for the first ~0.5s of every phone load.
+    -webkit-transition: right 0.25s ease-out;
+    -moz-transition: right 0.25s ease-out;
+    transition: right 0.25s ease-out;
 
     .sidebar-offcanvas {
       right: -$smallSidebarSize;

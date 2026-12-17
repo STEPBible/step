@@ -63,7 +63,7 @@ function checkJQueryAndCallSetupTable(urlPart1) {
     else setupTable(urlPart1);
 }
 
-function handleKeyboardInput1(e) {
+function handleKeyboardInput(e) {
 	var userInput = $('textarea#userTextInput').val();
 	if ((userInput.slice(-1) === "\n") || (e.originalEvent.inputType === "insertLineBreak")) {
 		userInput = userInput.replace(/[\n\r]/g, '').replace(/\t/g, ' ').replace(/\s\s+/g, ' ').replace(/^\s+/g, '');
@@ -75,40 +75,13 @@ function handleKeyboardInput1(e) {
 	else {
 		$("#tb_body").find("tr").hide();
 		var re = new RegExp(userInput, "i");
-		$("tr").filter(function () { return re.test($(this).find(".tb_col").text());}).show();
+        var classWithText = "";
+        if ($("tr").find(".tb_col1").length == 0)
+            classWithText = ".tab_col";
+        else
+            classWithText = ".tab_col1";
+		$("tr").filter(function () { return re.test($(this).find(classWithText).text());}).show();
+        if ($("tr").find(".tb_col2").length > 0)
+            $("tr").filter(function () { return re.test($(this).find(".tb_col2").text());}).show();
 	}
-}
-
-function handleKeyboardInput2(e) {
-	var userInput = $('textarea#userTextInput').val();
-	if ((userInput.slice(-1) === "\n") || (e.originalEvent.inputType === "insertLineBreak")) {
-		userInput = userInput.replace(/[\n\r]/g, '').replace(/\t/g, ' ').replace(/\s\s+/g, ' ').replace(/^\s+/g, '');
-		$('textarea#userTextInput').val(userInput);
-	}
-	if ((typeof userInput !== "string") || (userInput.length = 0)) {
-		$("tr").show();
-	}
-	else {
-		$("#tb_body").find("tr").hide();
-		var re = new RegExp(userInput, "i");
-		$("tr").filter(function () { return re.test($(this).find(".tb_col1").text());}).show();
-	}
-}
-
-function handleKeyboardInput3(e) {
-    var userInput =  $('textarea#userTextInput').val();
-    if ((userInput.slice(-1) === "\n") || (e.originalEvent.inputType === "insertLineBreak")) {
-        userInput = userInput.replace(/[\n\r]/g, '').replace(/\t/g, ' ').replace(/\s\s+/g, ' ').replace(/^\s+/g, '');
-        $('textarea#userTextInput').val(userInput);
-    }
-    if ((typeof userInput !== "string") || (userInput.length = 0)) {
-        $("tr").show();
-    }
-    else {
-        $("#searchRangeButton").removeClass("stepPressedButton");
-        $("#tb_body").find("tr").hide();
-        var re = new RegExp(userInput, "i");
-        $("tr").filter(function () { return re.test($(this).find(".tb_col1").text());}).show();
-        $("tr").filter(function () { return re.test($(this).find(".tb_col2").text());}).show();
-    }
 }

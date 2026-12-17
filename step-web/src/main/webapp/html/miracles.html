@@ -183,7 +183,7 @@ function setupTable(urlPart1) {
 	$(function(){
 		$('textarea#userTextInput').on('input', function(e){
 			this.timer && clearTimeout(this.timer);
-			this.timer = setTimeout(handleKeyboardInput3, 300, e);
+			this.timer = setTimeout(handleKeyboardInput, 300, e);
 		});
 	});
 }

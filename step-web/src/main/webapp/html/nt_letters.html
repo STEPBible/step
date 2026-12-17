@@ -66,7 +66,7 @@
         color: #17758f;
         cursor: pointer;
     }
-    .tb_col1 {
+    .tb_col_highlight {
         color: #5d5d5d;
         cursor: default;
     }
@@ -176,7 +176,7 @@ function setupTable(urlPart1) {
     $.getJSON(jsonPath + jsonFileName + ".json", function(array) {
 		for (var i = 0; i < array.length; i ++ ) {
 			tblRowHTML += 
-				'<tr><td class="tb_col tb_col1">' + array[i][0] + '</td>' +
+				'<tr><td class="tb_col tb_col_highlight">' + array[i][0] + '</td>' +
 				    '<td class="tb_col">' + array[i][1] + '</td>' +
 					'<td class="tb_col">' + array[i][2] + '</td>' +
 					'<td class="tb_col">' + array[i][3] + '</td>' +
@@ -213,7 +213,7 @@ function setupTable(urlPart1) {
 	$(function(){
 		$('textarea#userTextInput').on('input', function(e){
 			this.timer && clearTimeout(this.timer);
-			this.timer = setTimeout(handleKeyboardInput1, 300, e);
+			this.timer = setTimeout(handleKeyboardInput, 300, e);
 		});
 	});
 }

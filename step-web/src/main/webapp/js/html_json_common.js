@@ -77,9 +77,9 @@ function handleKeyboardInput(e) {
 		var re = new RegExp(userInput, "i");
         var classWithText = "";
         if ($("tr").find(".tb_col1").length == 0)
-            classWithText = ".tab_col";
+            classWithText = ".tb_col";
         else
-            classWithText = ".tab_col1";
+            classWithText = ".tb_col1";
 		$("tr").filter(function () { return re.test($(this).find(classWithText).text());}).show();
         if ($("tr").find(".tb_col2").length > 0)
             $("tr").filter(function () { return re.test($(this).find(".tb_col2").text());}).show();

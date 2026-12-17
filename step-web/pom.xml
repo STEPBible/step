@@ -409,6 +409,7 @@
                                 <includes>
                                     <include>${basedir}/target/**/step.*.js</include>
 									<include>${basedir}/target/step-web/html/*.html</include>
+									<include>${basedir}/target/step-web/js/html_json_common.js</include>
                                 </includes>
                                 <replacements>
                                     <replacement>

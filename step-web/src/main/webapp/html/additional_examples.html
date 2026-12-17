@@ -17,6 +17,7 @@
     <script src="/libs/backbone.js" type="text/javascript"></script>
     <script src="/libs/backbone.localStorage.js" type="text/javascript"></script>
     <script src="/js/backbone/models/model_settings.js" type="text/javascript"></script>
+    <script src="/js/html_json_common.js" type="text/javascript"></script>
   <style>
     :root {
         --clrHighlight: #17758F;
@@ -106,19 +107,8 @@
     }
     var urlPart1 = window.location.origin;
 	if (typeof jQuery == 'undefined') {
-  		loadFile(urlPart1 + "/css/bootstrap.css");
-		loadFile(urlPart1 + "/css/bootstrap-theme.min.css");
-		loadFile(urlPart1 + "/css/select2.css");
-		loadFile(urlPart1 + "/css/select2-bootstrap.css");
-		loadFile(urlPart1 + "/scss/step-template.css");
-		loadFile(urlPart1 + "/international/en.js");
-		loadFile(urlPart1 + '/libs/jquery-3.7.1.min.js');
-		loadFile(urlPart1 + "/libs/underscore-min.js");
-		loadFile(urlPart1 + "/libs/bootstrap.min.js");
-		loadFile(urlPart1 + "/libs/backbone.js");
-		loadFile(urlPart1 + "/libs/backbone.localStorage.js");
-		loadFile(urlPart1 + "/js/backbone/models/model_settings.js");
-		// Poll for jQuery to come into existance
+        loadJsCssForHTML(urlPart1);
+        // Poll for jQuery to come into existance
 		var checkReady = function(callback) {
 			if (window.jQuery) {
 				callback(jQuery);
@@ -136,22 +126,6 @@
 	}
 	else setupPage(urlPart1, langFile, exampleType, inIFrame);
 })();
-
-function loadFile(path) {
-  if (path.endsWith(".js")) {
-    var fileref = document.createElement("script");
-    fileref.setAttribute("type", "text/javascript");
-    fileref.setAttribute("src", path);
-  } else if (path.endsWith(".css")) {
-    var fileref = document.createElement("link");
-    fileref.setAttribute("rel", "stylesheet");
-    fileref.setAttribute("type", "text/css");
-    fileref.setAttribute("href", path);
-  }
-  else return;
-  fileref.async = false;
-  document.getElementsByTagName("head")[0].appendChild(fileref);
-}
 
 function setupPage(urlPart1, langFile, exampleType, inIFrame) {
     loadFile(urlPart1 + "/intl/" + langFile);

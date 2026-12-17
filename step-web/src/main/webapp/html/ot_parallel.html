@@ -17,9 +17,9 @@
     <script src="/libs/backbone.js" type="text/javascript"></script>
     <script src="/libs/backbone.localStorage.js" type="text/javascript"></script>
     <script src="/js/step_constants.js" type="text/javascript"></script>
+    <script src="/js/html_json_common.js" type="text/javascript"></script>
     <script src="/js/passage_selection.js" type="text/javascript"></script>
     <script src="/js/search_selection.js" type="text/javascript"></script>
-    <script src="/js/html_json_common.js" type="text/javascript"></script>
     <script src="/js/backbone/models/model_settings.js" type="text/javascript"></script>
   <style>
   
@@ -179,7 +179,7 @@ function setupTable(urlPart1) {
 	$(function(){
 		$('textarea#userTextInput').on('input', function(e){
 			this.timer && clearTimeout(this.timer);
-			this.timer = setTimeout(handleKeyboardInput, 300, e);
+			this.timer = setTimeout(localHandleKeyboardInput, 300, e);
 		});
 	});
 }
@@ -214,7 +214,7 @@ function goToNewSection(item, cellNum) {
     }
 }
 
-function handleKeyboardInput(e) {
+function localHandleKeyboardInput(e) {
 		var userInput =  $('textarea#userTextInput').val();
 		if ((userInput.slice(-1) === "\n") || (e.originalEvent.inputType === "insertLineBreak")) {
 			userInput = userInput.replace(/[\n\r]/g, '').replace(/\t/g, ' ').replace(/\s\s+/g, ' ').replace(/^\s+/g, '');
@@ -227,9 +227,11 @@ function handleKeyboardInput(e) {
 			$("#searchRangeButton").removeClass("stepPressedButton");
 			$("#tb_body").find("tr").hide();
 			var re = new RegExp(userInput, "i");
-			$("tr").filter(function () { return re.test($(this).find(".tb_col1").text());}).show();
-			$("tr").filter(function () { return re.test($(this).find(".tb_col2").text());}).show();
-			$("tr").filter(function () { return re.test($(this).find(".tb_col3").text());}).show();
+			$("tr").filter(function () {
+                return  re.test($(this).find(".tb_col1").text()) ||
+                        re.test($(this).find(".tb_col2").text()) ||
+                        re.test($(this).find(".tb_col3").text());
+            }).show();
 		}
 }
 
@@ -241,8 +243,10 @@ function filterByRange(userSelectedBooks) {
 	for (var i = 0; i < booksArray.length; i ++) {
 		if (booksArray[i].length > 1) {
 			var re = new RegExp(booksArray[i], "i");
-			$("tr").filter(function () { return re.test($(this).find(".tb_col2").text());}).show();
-			$("tr").filter(function () { return re.test($(this).find(".tb_col3").text());}).show();
+			$("tr").filter(function () { 
+                return  re.test($(this).find(".tb_col2").text()) ||
+                        re.test($(this).find(".tb_col3").text());
+            }).show();
 			numOfBooks ++;
 		}
 	}

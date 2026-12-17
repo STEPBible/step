@@ -36,9 +36,9 @@ function loadJsCssForHTML(urlPart1) {
     loadFile(urlPart1 + "/libs/backbone.localStorage.js");
     loadFile(urlPart1 + "/js/backbone/models/model_settings.js");
     loadFile(urlPart1 + "/js/step_constants.js");
+    loadFile(urlPart1 + "/js/html_json_common.js");
     loadFile(urlPart1 + "/js/passage_selection.js");
     loadFile(urlPart1 + "/js/search_selection.js");
-    loadFile(urlPart1 + "/js/html_json_common.js");
 }
 
 function checkJQueryAndCallSetupTable(urlPart1) {
@@ -79,14 +79,5 @@ function handleKeyboardInput(e) {
             return re.test($(this).find(".tb_col1").text()) ||
                    re.test($(this).find(".tb_col2").text());
         }).show();
-        // var classWithText = "";
-        // var allTR = $("tr");
-        // if (allTR.find(".tb_col1").length == 0)
-        //     classWithText = ".tb_col";
-        // else
-        //     classWithText = ".tb_col1";
-        // allTR.filter(function () { return re.test($(this).find(classWithText).text());}).show();
-        // if (allTR.find(".tb_col2").length > 0)
-        //     allTR.filter(function () { return re.test($(this).find(".tb_col2").text());}).show();
 	}
 }

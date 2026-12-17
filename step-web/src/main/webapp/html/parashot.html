@@ -52,7 +52,7 @@
         background: #17758f;
         color: white;
     }
-    .tb_col {
+    .tb_col1 {
         padding: 4px;
         margin: 3px;
         border: 1px solid #ccc;
@@ -395,16 +395,16 @@ function setupTable(urlPart1) {
     
                 if (inIFrame) {
                     tblRowHTML = 
-                        '<tr' + row_label + '><td class="tb_col">' + display_dt + '</td>' +
-                            '<td class="tb_col">' + reading_title[reading_number] + '</td>' +
-                            '<td class="tb_col">' + torah + '</td>' +
-                            '<td class="tb_col">' + haftorah + '</td></tr>';
+                        '<tr' + row_label + '><td class="tb_col1">' + display_dt + '</td>' +
+                            '<td class="tb_col1">' + reading_title[reading_number] + '</td>' +
+                            '<td class="tb_col1">' + torah + '</td>' +
+                            '<td class="tb_col1">' + haftorah + '</td></tr>';
                 }
                 else {
                     tblRowHTML = 
-                        '<tr' + row_label + '><td class="tb_col">' + display_dt + '</td>' +
-                            '<td class="tb_col">' + reading_title[reading_number] + '</td>' +
-                            '<td class="tb_col">' + torah + '<br>' + haftorah + '</td></tr>';
+                        '<tr' + row_label + '><td class="tb_col1">' + display_dt + '</td>' +
+                            '<td class="tb_col1">' + reading_title[reading_number] + '</td>' +
+                            '<td class="tb_col1">' + torah + '<br>' + haftorah + '</td></tr>';
                 }
                 $("#tb_body").append(tblRowHTML);
             }
@@ -464,7 +464,6 @@ function setupTable(urlPart1) {
 
 }
 
-
 function displayPassages(item, string) {
     var inIFrame = false;
     try {
@@ -522,8 +521,6 @@ function localStorageGetItem(key) {
     return $.cookie(key);
 }
 
-
-
 function localStorageSetItem(key, value) {
     try {
         if (window.localStorage) {
@@ -538,26 +535,6 @@ function localStorageSetItem(key, value) {
     }
     $.cookie(key, value);
 }
-
-
-
-
-function handleKeyboardInput(e) {
-    var userInput =  $('textarea#userTextInput').val();
-    if ((userInput.slice(-1) === "\n") || (e.originalEvent.inputType === "insertLineBreak")) {
-        userInput = userInput.replace(/[\n\r]/g, '').replace(/\t/g, ' ').replace(/\s\s+/g, ' ').replace(/^\s+/g, '');
-        $('textarea#userTextInput').val(userInput);
-    }
-    if ((typeof userInput !== "string") || (userInput.length = 0)) {
-        $("tr").show();
-    }
-    else {
-        $("#tb_body").find("tr").hide();
-        var re = new RegExp(userInput, "i");
-        $("tr").filter(function () { return re.test($(this).find(".tb_col").text());}).show();
-    }
-}
-
 </script>
 </body>
 </html>

@@ -62,3 +62,31 @@ function checkJQueryAndCallSetupTable(urlPart1) {
     }
     else setupTable(urlPart1);
 }
+
+function handleKeyboardInput(e) {
+	var userInput = $('textarea#userTextInput').val();
+	if ((userInput.slice(-1) === "\n") || (e.originalEvent.inputType === "insertLineBreak")) {
+		userInput = userInput.replace(/[\n\r]/g, '').replace(/\t/g, ' ').replace(/\s\s+/g, ' ').replace(/^\s+/g, '');
+		$('textarea#userTextInput').val(userInput);
+	}
+	if ((typeof userInput !== "string") || (userInput.length = 0)) {
+		$("tr").show();
+	}
+	else {
+		$("#tb_body").find("tr").hide();
+		var re = new RegExp(userInput, "i");
+        $("tr").filter(function () { 
+            return re.test($(this).find(".tb_col1").text()) ||
+                   re.test($(this).find(".tb_col2").text());
+        }).show();
+        // var classWithText = "";
+        // var allTR = $("tr");
+        // if (allTR.find(".tb_col1").length == 0)
+        //     classWithText = ".tb_col";
+        // else
+        //     classWithText = ".tb_col1";
+        // allTR.filter(function () { return re.test($(this).find(classWithText).text());}).show();
+        // if (allTR.find(".tb_col2").length > 0)
+        //     allTR.filter(function () { return re.test($(this).find(".tb_col2").text());}).show();
+	}
+}

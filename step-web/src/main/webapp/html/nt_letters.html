@@ -59,14 +59,14 @@
         background: #17758f;
         color: white;
     }
-    .tb_col {
+    .tb_col1 {
         padding: 4px;
         margin: 3px;
         border: 1px solid #ccc;
         color: #17758f;
         cursor: pointer;
     }
-    .tb_col1 {
+    .tb_col_highlight {
         color: #5d5d5d;
         cursor: default;
     }
@@ -176,15 +176,15 @@ function setupTable(urlPart1) {
     $.getJSON(jsonPath + jsonFileName + ".json", function(array) {
 		for (var i = 0; i < array.length; i ++ ) {
 			tblRowHTML += 
-				'<tr><td class="tb_col tb_col1">' + array[i][0] + '</td>' +
-				    '<td class="tb_col">' + array[i][1] + '</td>' +
-					'<td class="tb_col">' + array[i][2] + '</td>' +
-					'<td class="tb_col">' + array[i][3] + '</td>' +
-					'<td class="tb_col">' + array[i][4] + '</td>' +
-					'<td class="tb_col">' + array[i][5] + '</td>' +
-					'<td class="tb_col">' + array[i][6] + '</td>' +
-					'<td class="tb_col">' + array[i][7] + '</td>' +
-					'<td class="tb_col">' + array[i][8] + '</td></tr>';
+				'<tr><td class="tb_col1 tb_col_highlight">' + array[i][0] + '</td>' +
+				    '<td class="tb_col1">' + array[i][1] + '</td>' +
+					'<td class="tb_col1">' + array[i][2] + '</td>' +
+					'<td class="tb_col1">' + array[i][3] + '</td>' +
+					'<td class="tb_col1">' + array[i][4] + '</td>' +
+					'<td class="tb_col1">' + array[i][5] + '</td>' +
+					'<td class="tb_col1">' + array[i][6] + '</td>' +
+					'<td class="tb_col1">' + array[i][7] + '</td>' +
+					'<td class="tb_col1">' + array[i][8] + '</td></tr>';
 		}
 		$("#tb_body").append(tblRowHTML);
     });
@@ -232,7 +232,7 @@ function goToColumnSections(item) {
     var colNum = item.cellIndex;
     var passages = "";
 
-    $(".tb_col").css("background-color", "white");
+    $(".tb_col1").css("background-color", "white");
 
     var rows = $("#tb_body").find("tr");
     for (var i = 0; i < rows.length; i ++) {
@@ -272,7 +272,7 @@ function goToNewSection(item) {
     var passages = "";
     if (item.innerText.length > 0) {
         passages += row.cells[0].innerText + item.innerText.replace(/[bc]/g, "");
-        $(".tb_col").css("background-color", "white");
+        $(".tb_col1").css("background-color", "white");
         $(item).css("background-color","cyan")
 
         passages = passages.replace(/ /g, ";");
@@ -288,24 +288,6 @@ function goToNewSection(item) {
     }
 
 }
-
-
-function handleKeyboardInput(e) {
-	var userInput =  $('textarea#userTextInput').val();
-	if ((userInput.slice(-1) === "\n") || (e.originalEvent.inputType === "insertLineBreak")) {
-		userInput = userInput.replace(/[\n\r]/g, '').replace(/\t/g, ' ').replace(/\s\s+/g, ' ').replace(/^\s+/g, '');
-		$('textarea#userTextInput').val(userInput);
-	}
-	if ((typeof userInput !== "string") || (userInput.length = 0)) {
-		$("tr").show();
-	}
-	else {
-		$("#tb_body").find("tr").hide();
-		var re = new RegExp(userInput, "i");
-		$("tr").filter(function () { return re.test($(this).find(".tb_col").text());}).show();
-	}
-}
-
 </script>
 </body>
 </html>

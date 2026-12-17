@@ -225,7 +225,7 @@ var AdvancedSearchView = Backbone.View.extend({
         }
 
         var language = this.$el.find("#exactFormLanguage").val();
-        $.getSafe(SEARCH_SUGGESTIONS, [input, this.$el.find("#exactFormLanguage").val()], function (data) {
+        $.getSafe(SEARCH_SUGGESTIONS, [step.util.encodeUrlText(input), this.$el.find("#exactFormLanguage").val()], function (data) {
             dropdown.empty();
             var returnedData = data || [];
             for (var i = 0; i < returnedData.length; i++) {
@@ -250,7 +250,7 @@ var AdvancedSearchView = Backbone.View.extend({
     },
     refreshRefDropdown: function (ref, dropdown, target) {
         var self = this;
-        $.getSafe(BIBLE_GET_BIBLE_BOOK_NAMES, [ref, self.masterVersion], function (data) {
+        $.getSafe(BIBLE_GET_BIBLE_BOOK_NAMES, [step.util.encodeUrlText(ref), self.masterVersion], function (data) {
             dropdown.empty();
             var returnedData = data || [];
             for (var i = 0; i < returnedData.length; i++) {

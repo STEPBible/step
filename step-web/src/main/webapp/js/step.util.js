@@ -24,7 +24,8 @@
                 } else {
                     for (var i = 0; i < args.length; i++) {
                         if (args[i] != undefined) {
-                            url += args[i];
+                            //callers may already have encoded their argument, so existing escapes are kept
+                            url += step.util.encodeUrlText(args[i], true);
                         }
 
                         if (i < args.length - 1) {
@@ -129,6 +130,23 @@
 })(jQuery);
 window.step = window.step || {};
 step.util = {
+    /**
+     * Makes text typed by a user safe to put in a URL path segment, for the characters that break a request when
+     * left raw: '#' and '?' cut the URL short, '%' is read as an escape, and Tomcat refuses '[', ']', '{', '}',
+     * '|', '\\' and '^' outright. Everything else (including spaces, quotes and '/') is left as it is, so requests
+     * for ordinary input do not change.
+     *
+     * @param text the raw text
+     * @param keepEscapes for text that a caller may already have encoded: leaves alone a '%' that already starts an
+     *        escape such as %20, so nothing is encoded twice, and also leaves '?', '|' and backslash as they are (callers
+     *        of getSafe build arguments with those, and getSafe turns '|' into '@')
+     */
+    encodeUrlText: function (text, keepEscapes) {
+        var pattern = keepEscapes ? /%(?![0-9a-fA-F]{2})|[#\[\]{}^]/g : /[%#?\[\]{}|\\^]/g;
+        return String(text).replace(pattern, function (c) {
+            return "%" + ("0" + c.charCodeAt(0).toString(16).toUpperCase()).slice(-2);
+        });
+    },
     outstandingRequests: 0,
     timersForSTEPApp: {},
 	versionsBoth: ["ESV", "KJV", "NASB2020", "BSB", "HCSB", "RV_TH", "WEB_TH", "ASV-TH", "CHIUN", "CHIUNS", "NASB1995", "RWEBSTER", "SPABES2018EB", "ARASVD"],

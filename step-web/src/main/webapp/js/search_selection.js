@@ -481,7 +481,7 @@ step.searchSelect = {
 			}
 			$('textarea#enterRange').val(userInput);
 			if (userInput.length > 3) {
-				var url = SEARCH_AUTO_SUGGESTIONS + userInput + "/limit%3D" + REFERENCE + URL_SEPARATOR + VERSION + "%3D" + step.searchSelect.version + URL_SEPARATOR +"?lang=" + step.searchSelect.userLang;
+				var url = SEARCH_AUTO_SUGGESTIONS + step.util.encodeUrlText(userInput) + "/limit%3D" + REFERENCE + URL_SEPARATOR + VERSION + "%3D" + step.searchSelect.version + URL_SEPARATOR +"?lang=" + step.searchSelect.userLang;
 				$.getJSON(url, function (data) {
 					if (data.length == 0) {
 						$("#updateRangeButton").hide();
@@ -1488,7 +1488,7 @@ step.searchSelect = {
 					(userInput.indexOf("‘") == -1) && (userInput.indexOf("“") == -1)) {
 					userInput = userInput.split(" ").join("* ") + "*";
 				}
-				url = SEARCH_AUTO_SUGGESTIONS + userInput + "/" + versionsQueryString + URL_SEPARATOR;
+				url = SEARCH_AUTO_SUGGESTIONS + step.util.encodeUrlText(userInput) + "/" + versionsQueryString + URL_SEPARATOR;
 			}
 			else {
 				if (limitType === "") limitType = step.searchSelect.searchOnSpecificType;
@@ -1498,7 +1498,7 @@ step.searchSelect = {
 					$("#langButtonForm").hide();
 				}
 				$('#srchModalBackButton').show();
-				url = SEARCH_AUTO_SUGGESTIONS + userInput + "/" + versionsQueryString + URL_SEPARATOR + LIMIT + "%3D" + limitType + URL_SEPARATOR;
+				url = SEARCH_AUTO_SUGGESTIONS + step.util.encodeUrlText(userInput) + "/" + versionsQueryString + URL_SEPARATOR + LIMIT + "%3D" + limitType + URL_SEPARATOR;
 			}
 			var meaningsEntries = []
 			var meaningsEntriesMore = ""

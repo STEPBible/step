@@ -697,7 +697,6 @@ userCountry = (userCountry == null) ? "UNKNOWN" : userCountry.toUpperCase();
 <c:choose>
     <c:when test="${ param.debug eq '' }">
         <script src="libs/jquery-3.7.1.min.js" type="text/javascript"></script>
-        <script src="libs/jquery-migrate-3.5.2.js" type="text/javascript"></script>
         <script src="libs/bootstrap.min.js" type="text/javascript"></script>
         <script src="libs/introjs.min.js" type="text/javascript"></script>
         <script src="libs/backbone.js" type="text/javascript"></script>

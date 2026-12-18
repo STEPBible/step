@@ -1,4 +1,5 @@
-import { test, expect, openPassage, firstPanel } from './support/fixtures';
+import { test, expect, openPassage } from './support/fixtures';
+import { openSearchDialog, submitSearch } from './support/search';
 
 /**
  * Tooltips drawn by qTip (`js/jquery-extensions/jquery-qtip.js`, loaded lazily as the `qtip` module).
@@ -43,5 +44,22 @@ test.describe('qTip tooltips', () => {
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.y).toBeGreaterThanOrEqual(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width);
+  });
+
+  test('hovering a heading in the search dialog explains that kind of search', async ({ page }) => {
+    // search_selection.js attaches these with `viewport: $(window)`, the option that broke on jQuery 3.
+    await openSearchDialog(page);
+    await submitSearch(page, 'love');
+
+    const popup = page.locator('.qtip.xrefPopup').filter({ visible: true });
+    await expect(popup).toHaveCount(0);
+
+    await page.locator('[class*="search_type_title_"]').filter({ visible: true }).first().hover();
+
+    await expect(popup).toHaveCount(1);
+    await expect(popup).toContainText('Search the exact word(s) in the selected Bible translation');
+
+    await page.mouse.move(2, 500);
+    await expect(popup).toHaveCount(0);
   });
 });

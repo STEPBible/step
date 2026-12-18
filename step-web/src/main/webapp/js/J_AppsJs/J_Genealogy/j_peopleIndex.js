@@ -60,10 +60,11 @@ class _ClassJPeopleTableHandler
         var jsonFileName = 'J_AppsJson/J_Genealogy/j_genealogy.json';
         const urlPart1 = _Utils.getUrlPart1();
         var jsonPath =  urlPart1 + '/html/json/';
-        if (urlPart1.indexOf('localhost') == -1 && urlPart1.indexOf('127.0.0.1') == -1 && urlPart1.indexOf('test.stepbible.org') == -1 && urlPart1.indexOf('staging.stepbible.org') == -1)
-            jsonPath += ('STEP_SERVER_VERSION_TOKEN'.toLowerCase() !== 'step_server_version_token') ? 'STEP_SERVER_VERSION_TOKEN/' : '';
-
-
+    // STEP_SERVER_VERSION_TOKEN is replace with the version number (e.g.: 26.12.4) with
+    // com.google.code.maven-replacer-plugin at step-web/pom.xml
+        if ((urlPart1.indexOf("www.stepbible.org") > -1 || urlPart1.indexOf("//stepbible.org") > -1) &&
+            ("STEP_SERVER_VERSION_TOKEN".toLowerCase() !== "step_server_version_token"))
+            jsonPath += "STEP_SERVER_VERSION_TOKEN/";
 
         /**********************************************************************/
         /* Fill in name and description table. */

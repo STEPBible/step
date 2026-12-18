@@ -408,8 +408,8 @@
          					<configuration>
                                 <includes>
                                     <include>${basedir}/target/**/step.*.js</include>
-									<include>${basedir}/target/step-web/html/*.html</include>
 									<include>${basedir}/target/step-web/js/html_json_common.js</include>
+									<include>${basedir}/target/step-web/js/J_AppsJs/J_Genealogy/j_peopleIndex.js</include>
                                 </includes>
                                 <replacements>
                                     <replacement>

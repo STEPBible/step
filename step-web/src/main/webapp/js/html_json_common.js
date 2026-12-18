@@ -1,5 +1,7 @@
 function pathForJSONFiles (urlPart1) {
 	var jsonPath =  urlPart1 + "/html/json/";
+    // STEP_SERVER_VERSION_TOKEN is replace with the version number (e.g.: 26.12.4) with
+    // com.google.code.maven-replacer-plugin at step-web/pom.xml
 	if ((urlPart1.indexOf("www.stepbible.org") > -1 || urlPart1.indexOf("//stepbible.org") > -1) &&
         ("STEP_SERVER_VERSION_TOKEN".toLowerCase() !== "step_server_version_token"))
             jsonPath += "STEP_SERVER_VERSION_TOKEN/";

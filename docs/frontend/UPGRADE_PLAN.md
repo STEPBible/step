@@ -9,8 +9,9 @@ Status: **updated 2026-12-19**. D1, D2, D5 and D6 decided 2026-12-08, D9 (mise) 
 | A0 | Done (#441, #434) |
 | A1 Safety net | Done: contract snapshots (#444), browser tests (#446–#457, #476–#478, #480), CI (#458, #467), visual baselines (#459, local only), legacy suites removed (#443). Left: make the CI checks required; close the gaps in #442 (reference autocomplete, timeline); notes and cross-ref contract snapshots; visual tests in CI; Windows CI leg |
 | A2 Security | Done except A2.6: TinyMCE and IE8 shims (#460), `getSafe` (#461), underscore (#462), Bootstrap JS (#463), jQuery 3.7 (#466, follow-ups #475, #480; migrate removal #479 open), phone header gap (#468), standalone pages share one JSON loader (#472–#474). Gzip (#464) closed, see A2.5. A2.6 is draft #465, waiting on a log check |
-| A3 Build tooling | Next. Prerequisites below |
-| A4, A5, B, C, D | Not started |
+| A3 Build tooling | Implemented as six stacked local branches (P1 `mise.toml`, A3.1–A3.5), not yet pushed: clean build, 333 e2e tests pass minified and `?debug`. Before PRs: move the CSS colour target from A3.5 into A3.1, update the `run-step` skill, run the visual baselines. Not checked: Windows, installer build |
+| B Redesign | Design can start now. Code is gated by A3 merged and D4 decided (see [B: when each part can start](#when-each-part-of-b-can-start)) |
+| A4, A5, C, D | Not started |
 Builds on `docs/ux/ROADMAP.md` (branch `claude/ux-improvement-exploration-ff13d3`),
 the agent setup on `claude/agentic-dev-setup-bf17b4`, and the Playwright harness on
 `claude/e2e-playwright-harness`.
@@ -257,9 +258,9 @@ Shared rules:
   on structure (three verbs: Read / Study / Organise), token values, component
   inventory, mobile layout. Prototypes may live on a design branch; production code
   doesn't.
-- **Implementation starts when A1 (tests), A3 (Vite) and A4.2 (delegated events)
-  have landed.** Before that, every new component would be written twice: once in
-  ES5/jQuery for the old build, then again.
+- **B does not wait for all of A or R.** Each part of B has its own gate (below).
+  The common gate is A3 and D4: before them, every new component would be written
+  twice, once in ES5/jQuery for the old build and then again.
 - **Order:** tokens and base typography → component library (button, icon button,
   menu, popover, dialog, sheet, combobox, chip, toast, segmented control) in a
   living style guide page → B1 restyle and library swaps in the classic UI → B2 app
@@ -268,31 +269,47 @@ Shared rules:
 - Components are written once and used by both lanes. Bootstrap CSS shrinks module
   by module until it can be deleted.
 
+#### When each part of B can start
+
+| B work | Earliest start | Waits for |
+|---|---|---|
+| Design: Figma or prototype, token values, component list, mobile navigation model | Now | Nothing |
+| Tokens and the component library on a standalone style-guide page | A3 merged and D4 decided | A3 (TypeScript, Lit, the new build). **D4 is the real blocker:** Lit needs custom elements and ES2015, and the build stays ES5 until D4 is decided |
+| B1 restyles released to users (buttons, typography, contrast, icons) | Right after that | R1 with visual snapshots enforced in CI (A1's open "visual tests in CI" item), because B1 changes pixels on purpose. R3 smoke tests and R4 error reporting before the first B1 release |
+| B1 swaps on passage text (qTip popovers, word hover and click) | After A4.2 | Delegated events. Restyling a dialog or menu doesn't need it |
+| B2 (`start-next.jsp`, opt-in) | Once the components exist | R5 (a server-side switch to stop serving the new page) and a feature deploy for testers |
+
+Most of A4 (the HTML contract, splitting `step.util.js`, retiring RequireJS), all of
+A5, C and D run alongside B and don't gate it. Shortest path to B code: merge the A3
+stack, decide D4, then make the checks required and turn on visual tests in CI
+before the first restyle reaches users.
+
 ### Protecting normal users
 
 What stands between a change and a regular user:
 
-1. **Required PR checks:** browser tests, visual snapshots of the classic UI
+1. (R1) **Required PR checks:** browser tests, visual snapshots of the classic UI
    (any pixel change must be approved in the PR), server contract snapshots, the
    "user data survives" test, accessibility, size budgets, unit tests. A B1 PR that
    changes visuals updates baselines on purpose and shows before/after images.
-2. **Deploy ladder:** dev → staging (the release candidate, with the full licensed
+2. (R2) **Deploy ladder:** dev → staging (the release candidate, with the full licensed
    module set and real-world URLs) → production. Feature deploys host B2 for
    testers before production opt-in.
-3. **Production smoke tests:** a small Playwright suite run against staging before
+3. (R3) **Production smoke tests:** a small Playwright suite run against staging before
    release and against production right after (read a passage, search, open a
    word, switch Bible, bookmark), plus a check that the console has no errors.
-4. **Client error reporting** (a small `window.onerror` / `unhandledrejection` beacon
+4. (R4) **Client error reporting** (a small `window.onerror` / `unhandledrejection` beacon
    to a server endpoint, no third-party service) so a breakage that tests missed
    shows up within hours, with the release version attached.
-5. **Rollback:** releases stay small enough to revert in one deploy. B2 has a
+5. (R5) **Rollback:** releases stay small enough to revert in one deploy. B2 has a
    server-side switch to stop serving `start-next.jsp`. The service worker (C2) has
    a kill switch.
-6. **Stored data:** never rewrite users' `localStorage` keys in place; read old
+6. (R6) **Stored data:** never rewrite users' `localStorage` keys in place; read old
    formats, write new ones alongside, until a release proves the migration.
 
-Where the visual redesign sits: design **now**, build **after the foundation's
-first three milestones**, and treat the redesign and the library replacement as
+Where the visual redesign sits: design **now**, build components as soon as A3 has
+merged and D4 is decided (gates per part are in [When each part of B can
+start](#when-each-part-of-b-can-start)), and treat the redesign and the library replacement as
 the same work. Upgrading Bootstrap 3 → 5 or adding select2 4 first would be thrown
 away.
 
@@ -382,8 +399,8 @@ without WSL, and CI proves it.
 |---|---|---|
 | M0 | A0, A1.1–A1.3 | master |
 | M1 | A1.4–A1.5, A2 (security fixed) | master |
-| M2 | A3 (Vite, TS, lint, budgets), C1 | master |
-| M3 | A4, A5; components; B1 restyle and library swaps; B2 app shell; C2–C3 | master (B1 released to all; B2 opt-in) |
+| M2 | A3 (Vite, TS, lint, budgets), D4 decided, R1 with visual tests in CI; tokens and component library on a style-guide page; C1 | master (style guide not linked from the app) |
+| M3 | B1 restyles (after R3, R4) and passage-text swaps (after A4.2); B2 app shell (after R5); A4, A5 alongside; C2–C3 | master (B1 released to all; B2 opt-in) |
 | M4 | B2 screens complete, default flipped; Capacitor app (online-first) | master; app stores |
 
 ## Decisions
@@ -393,7 +410,7 @@ without WSL, and CI proves it.
 | D1 | How offline the native app is | **Decided:** online-first with cached reading. A separate offline backend may come later and is out of scope here; the HTML contract (A4.1) and snapshot tests are what would let it plug in. |
 | D2 | Component approach | **Decided:** Custom Elements + Lit. Supersedes the UX roadmap's "plain CSS + jQuery" for components. |
 | D3 | Open: maintainer buy-in for Node/npm in the Maven build and CI | Required before A3. The build would download Node via frontend-maven-plugin 1.15.4 (the last release that runs on Java 8), so maintainers need no Node install. |
-| D4 | Open: browser baseline (desktop opens the system browser; old Windows machines?) | "Baseline widely available" (~last 2.5 years of evergreen browsers), based on analytics. |
+| D4 | Open, **blocks B's component work** (Lit needs ES2015): browser baseline (desktop opens the system browser; old Windows machines?) | "Baseline widely available" (~last 2.5 years of evergreen browsers), based on analytics. |
 | D5 | Classic UI | **Decided:** freeze now (no new work); remove when the new UI is the default. |
 | D6 | Redesign rollout | **Decided:** all on master, no long-lived branch. Non-breaking improvements (B1) ship to everyone in normal releases; structural changes (B2) live in a separate entry point, tested on dev/staging/feature deploys, then opt-in in production until the default flips. |
 | D7 | Open: where the frontend `package.json` and the Capacitor project live | `step-web/frontend/` in this repo; Capacitor in this repo too, so one change updates both. |

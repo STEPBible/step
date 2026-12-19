@@ -34,7 +34,7 @@ var FeedbackView = Backbone.View.extend({
         '</div>' +
         '<div class="form-group">' +
         '<label for="feedbackDescription"><%= __s.feedback_description %><span class="mandatory">*</span></label> ' +
-        '<textarea class="form-control" placeholder="<%= __s.feedback_description %>" id="feedbackDescription" />' +
+        '<textarea class="form-control" placeholder="<%= __s.feedback_description %>" id="feedbackDescription"></textarea>' +
         '</div>' + 
         '<p class="help-block"><%= __s.include_screenshot %></p>' +
         '</form>' +

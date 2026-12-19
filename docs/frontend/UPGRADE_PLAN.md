@@ -1,6 +1,16 @@
 # STEP frontend upgrade plan
 
-Status: **draft, 2026-12-08**. D1, D2, D5 and D6 decided 2026-12-08; the rest are open (see [Decisions](#decisions)).
+Status: **updated 2026-12-19**. D1, D2, D5 and D6 decided 2026-12-08, D9 (mise) on 2026-12-19; the rest are open (see [Decisions](#decisions)).
+
+## Progress
+
+| Item | State |
+|---|---|
+| A0 | Done (#441, #434) |
+| A1 Safety net | Done: contract snapshots (#444), browser tests (#446–#457, #476–#478, #480), CI (#458, #467), visual baselines (#459, local only), legacy suites removed (#443). Left: make the CI checks required; close the gaps in #442 (reference autocomplete, timeline); notes and cross-ref contract snapshots; visual tests in CI; Windows CI leg |
+| A2 Security | Done except A2.6: TinyMCE and IE8 shims (#460), `getSafe` (#461), underscore (#462), Bootstrap JS (#463), jQuery 3.7 (#466, follow-ups #475, #480; migrate removal #479 open), phone header gap (#468), standalone pages share one JSON loader (#472–#474). Gzip (#464) closed, see A2.5. A2.6 is draft #465, waiting on a log check |
+| A3 Build tooling | Next. Prerequisites below |
+| A4, A5, B, C, D | Not started |
 Builds on `docs/ux/ROADMAP.md` (branch `claude/ux-improvement-exploration-ff13d3`),
 the agent setup on `claude/agentic-dev-setup-bf17b4`, and the Playwright harness on
 `claude/e2e-playwright-harness`.
@@ -99,7 +109,7 @@ change unless noted.
 - Check this plan in as `docs/frontend/UPGRADE_PLAN.md` with a status table that
   agents update as items land.
 
-**A1. Safety net**
+**A1. Safety net** (done 2026-12-18, apart from the follow-ups in [Progress](#progress))
 1. Server contract snapshots: record the HTML/JSON of a fixed set of requests
    (passages with interlinear, notes, cross-refs, RTL, search results, lexicon) using
    freely licensed modules only (KJV, OSHB, SBLGNT…), so CI doesn't need ESV.
@@ -127,16 +137,23 @@ change unless noted.
    prev/next navigation, display options, bookmarks, timeline opens, top menu with
    cookies disabled.
 
-**A2. Security quick wins** (behind A1's tests)
+**A2. Security quick wins** (behind A1's tests; done 2026-12-17 apart from A2.6)
 1. Delete TinyMCE and the dead `view_display_notes.js`; delete json2, html5shiv,
    respond.
 2. underscore 1.4 → 1.13; Bootstrap 3.1.1 → 3.4.1 (XSS fixes, drop-in). Security
    patch only: Bootstrap is being removed, not upgraded further.
 3. jQuery 1.10 → 3.7 with `jquery-migrate` logging in debug/test, fixing what it
    reports; tests fail on migrate warnings. Remove migrate when clean.
+   Done in #466; migrate ran in `?debug` only and is removed in #479. Migrate
+   missed the hard throws fixed in #475 and #480, so behaviour tests, not migrate,
+   are what catch library-upgrade breakage.
 4. Fix `getSafe` URL encoding (`[`, `#`, `%`).
 5. Land the UX branch's phase-0 commit (gzip in embedded Tomcat, tokens, icon
-   sprite, mobile header fix) — it's invisible or a pure fix.
+   sprite, mobile header fix) — it's invisible or a pure fix. The header fix landed
+   (#468). Gzip in embedded Tomcat was declined (#464): the desktop app serves only
+   localhost, where compression costs CPU and saves nothing. Compression for the
+   website is configured on the production server, outside this repo; check it as
+   part of A5. Tokens and the sprite move to B1.
 6. Remove the obsolete `_escaped_fragment_` crawler support: `HashBangFragmentFilter`
    (registered in `StepServletConfig`) and `step-web/src/main/webapp/snapshots/`.
    It implements Google's 2009 AJAX-crawling scheme, which Google deprecated in
@@ -147,6 +164,34 @@ change unless noted.
    test snapshots, despite the name.)
 
 **A3. Build tooling**
+
+Before starting:
+- **D3 agreed:** a maintainer has accepted Node and npm in the Maven build and CI.
+  The release build then also downloads Node and npm packages on its first run.
+- **#479 merged or closed:** it edits the `?debug` script list in `start.jsp` and
+  the `frontend-change` skill, which A3 rewrites.
+- **Required checks:** make "Java tests" and "Browser tests" required on `master`
+  (it has no branch protection today). A3 changes every file that ships.
+- **`mise.toml` first (P1):** one small PR pinning JDK 8 (Zulu, which has Apple
+  Silicon builds), Maven and Node, so the Node version is defined before the build
+  depends on it.
+
+Constraints found while checking:
+- **frontend-maven-plugin 1.15.4 is the last version that runs on Java 8.** 2.x is
+  compiled for Java 17, and the build runs on JDK 8. Pin 1.15.4.
+- **Keep the version-token replacement.** The build replaces
+  `STEP_SERVER_VERSION_TOKEN` in `step.*.js`, `html/*.html` and
+  `js/html_json_common.js` (#474), and the standalone pages build their JSON paths
+  from it. The new build must keep doing this, and the standalone-page smoke tests
+  check it.
+- **Output stays ES5 until D4 is decided.** The sources are ES5, but a minifier
+  set to a modern target can emit newer syntax. Use a target or minifier setting
+  that keeps ES5 output (for example Terser with `ecma: 5`), and check the built
+  bundles for ES2015+ syntax.
+- **Lazy RequireJS bundles** (`require_config.js`) must keep their names until A4.5.
+- **The desktop installer** (`standalone-install` profile) must still build with one
+  `mvn` command, on macOS and Windows.
+
 1. Add `frontend-maven-plugin` + Vite. First step builds the *existing* files in the
    same order into the same output names, so nothing else changes. Source maps on.
 2. Remove the `replacer` identifier rewrites (Vite's minifier doesn't need them;
@@ -288,11 +333,11 @@ on phones, and whether the classic UI survives (D5).
 Many contributors are on Windows, so every workflow in this plan must work there
 without WSL, and CI proves it.
 
-- **Tool versions with mise:** a committed `mise.toml` pins JDK 8 (Zulu), Maven and
-  Node; `mise install` sets up a new machine on macOS, Windows or Linux. Pick
-  backends that support Windows natively (mise's core `java` and `node`; check
-  Maven's) and confirm each on a Windows machine before relying on it. mise is the
-  recommended path, not a requirement: `docs/development/setup.md` keeps manual
+- **Tool versions with mise (decided, D9):** a committed `mise.toml` pins JDK 8
+  (Zulu), Maven and Node; `mise install` sets up a new machine on macOS, Windows or
+  Linux. It lands before A3 (P1). Pick backends that support Windows natively
+  (mise's core `java` and `node`; check Maven's) and confirm each on a Windows
+  machine before relying on it. mise is the recommended path, not a requirement: `docs/development/setup.md` keeps manual
   instructions, and the Maven build keeps downloading its own pinned Node via
   `frontend-maven-plugin`. A CI check fails if the Node version in `mise.toml` and
   in `step-web/pom.xml` drift apart.
@@ -347,10 +392,10 @@ without WSL, and CI proves it.
 |---|---|---|
 | D1 | How offline the native app is | **Decided:** online-first with cached reading. A separate offline backend may come later and is out of scope here; the HTML contract (A4.1) and snapshot tests are what would let it plug in. |
 | D2 | Component approach | **Decided:** Custom Elements + Lit. Supersedes the UX roadmap's "plain CSS + jQuery" for components. |
-| D3 | Open: maintainer buy-in for Node/npm in the Maven build and CI | Required before A3. |
+| D3 | Open: maintainer buy-in for Node/npm in the Maven build and CI | Required before A3. The build would download Node via frontend-maven-plugin 1.15.4 (the last release that runs on Java 8), so maintainers need no Node install. |
 | D4 | Open: browser baseline (desktop opens the system browser; old Windows machines?) | "Baseline widely available" (~last 2.5 years of evergreen browsers), based on analytics. |
 | D5 | Classic UI | **Decided:** freeze now (no new work); remove when the new UI is the default. |
 | D6 | Redesign rollout | **Decided:** all on master, no long-lived branch. Non-breaking improvements (B1) ship to everyone in normal releases; structural changes (B2) live in a separate entry point, tested on dev/staging/feature deploys, then opt-in in production until the default flips. |
 | D7 | Open: where the frontend `package.json` and the Capacitor project live | `step-web/frontend/` in this repo; Capacitor in this repo too, so one change updates both. |
 | D8 | Open: standalone `html/` and `J_Apps/` pages: migrate, or leave on old libraries with smoke tests? | Smoke-test now, migrate last. |
-| D9 | Open: confirm mise works for the whole toolchain on Windows (JDK 8, Maven, Node), or choose another version manager | mise, if a Windows contributor confirms it |
+| D9 | Tool version manager | **Decided 2026-12-19:** mise for JDK 8, Maven and Node. A Windows contributor still confirms each backend works before docs rely on it. |

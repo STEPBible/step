@@ -15,6 +15,31 @@ scripts/run-local.sh                              # http://localhost:8989/?debug
 
 ## 1. Prerequisites
 
+### Recommended: mise
+
+[mise](https://mise.jdx.dev) installs the exact JDK 8 (Azul Zulu), Maven and Node
+versions pinned in [`mise.toml`](../../mise.toml), the same way on macOS, Windows
+and Linux. It only changes the shell it is activated in, so it doesn't touch
+your other projects.
+
+```bash
+# macOS: brew install mise      Windows: winget install jdx.mise      Linux: see mise.jdx.dev
+mise install            # run in the repo root; reads mise.toml
+mise exec -- mvn -v     # or activate mise in your shell (https://mise.jdx.dev/getting-started.html)
+```
+
+With mise active, `JAVA_HOME`, `mvn` and `node` are the pinned ones, and you can
+skip the JDK and Maven sections below. You still need Git, JSword and the Bible
+modules (steps 2 and 4). Node is only needed for running front-end tools by
+hand: the Maven build downloads its own copy.
+
+Status of the backends: `java = "zulu-8"` and `node` are mise core and have Windows
+builds; `maven` resolves to mise's `aqua` registry entry, which also has a Windows
+build. These were written without access to a Windows machine, so a Windows
+contributor should confirm `mise install` works and report back.
+
+### Manual install
+
 | Tool | Version | Notes |
 |---|---|---|
 | JDK | **8** | Newer JDKs don't work. The desktop installer bundles a Java 8 JRE. |

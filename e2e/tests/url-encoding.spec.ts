@@ -24,6 +24,15 @@ test.describe('typed text in server requests', () => {
     });
   }
 
+  // The cross-reference links the server writes (`?q=version=ESV|reference=Job.38.4`) carry a raw '|'. Tomcat 9
+  // answers 400 for it unless the connector allows it (STEPTomcatServer), as it did when the link was first used.
+  test('a link with a raw | in its query opens the passage', async ({ page }) => {
+    const response = await page.goto('/?q=version=KJV|reference=John.3.16');
+    expect(response?.status()).toBe(200);
+    await expect(verses(page).first()).toBeVisible();
+    expect(await page.locator('.passageContentHolder').first().innerText()).toContain('For God so loved the world');
+  });
+
   test('getSafe encodes unsafe characters in its arguments', async ({ page }) => {
     await page.goto(queryUrl('version=KJV@reference=John.3'));
     await expect(verses(page).first()).toBeVisible();

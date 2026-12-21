@@ -1,6 +1,6 @@
 # STEP frontend upgrade plan
 
-Status: **updated 2026-12-19**. D1, D2, D5 and D6 decided 2026-12-08, D9 (mise) on 2026-12-19; the rest are open (see [Decisions](#decisions)).
+Status: **updated 2026-12-21**. D1, D2, D5 and D6 decided 2026-12-08, D9 (mise) on 2026-12-19, D4 (2020 browser floor) on 2026-12-21; the rest are open (see [Decisions](#decisions)).
 
 ## Progress
 
@@ -10,7 +10,7 @@ Status: **updated 2026-12-19**. D1, D2, D5 and D6 decided 2026-12-08, D9 (mise) 
 | A1 Safety net | Done: contract snapshots (#444), browser tests (#446–#457, #476–#478, #480), CI (#458, #467), visual baselines (#459, local only), legacy suites removed (#443). Left: make the CI checks required; close the gaps in #442 (reference autocomplete, timeline); notes and cross-ref contract snapshots; visual tests in CI; Windows CI leg |
 | A2 Security | Done except A2.6: TinyMCE and IE8 shims (#460), `getSafe` (#461), underscore (#462), Bootstrap JS (#463), jQuery 3.7 (#466, follow-ups #475, #480; migrate removal #479 open), phone header gap (#468), standalone pages share one JSON loader (#472–#474). Gzip (#464) closed, see A2.5. A2.6 is draft #465, waiting on a log check |
 | A3 Build tooling | Implemented as six stacked local branches (P1 `mise.toml`, A3.1–A3.5), not yet pushed: clean build, 333 e2e tests pass minified and `?debug`. Before PRs: move the CSS colour target from A3.5 into A3.1, update the `run-step` skill, run the visual baselines. Not checked: Windows, installer build |
-| B Redesign | Design can start now. Code is gated by A3 merged and D4 decided (see [B: when each part can start](#when-each-part-of-b-can-start)) |
+| B Redesign | Design can start now. D4 is decided (2020 floor), so code waits only for A3 to merge (see [B: when each part can start](#when-each-part-of-b-can-start)) |
 | A4, A5, C, D | Not started |
 Builds on `docs/ux/ROADMAP.md` (branch `claude/ux-improvement-exploration-ff13d3`),
 the agent setup on `claude/agentic-dev-setup-bf17b4`, and the Playwright harness on
@@ -185,7 +185,7 @@ Constraints found while checking:
   `js/html_json_common.js` (#474), and the standalone pages build their JSON paths
   from it. The new build must keep doing this, and the standalone-page smoke tests
   check it.
-- **Output stays ES5 until D4 is decided.** The sources are ES5, but a minifier
+- **Output stays ES5 until D4 is decided.** (D4 is now decided: the 2020 floor, so output targets ES2020; see the Decisions table.) The sources are ES5, but a minifier
   set to a modern target can emit newer syntax. Use a target or minifier setting
   that keeps ES5 output (for example Terser with `ecma: 5`), and check the built
   bundles for ES2015+ syntax.
@@ -259,7 +259,7 @@ Shared rules:
   inventory, mobile layout. Prototypes may live on a design branch; production code
   doesn't.
 - **B does not wait for all of A or R.** Each part of B has its own gate (below).
-  The common gate is A3 and D4: before them, every new component would be written
+  The common gate is A3 and D4 (decided: 2020 floor): before them, every new component would be written
   twice, once in ES5/jQuery for the old build and then again.
 - **Order:** tokens and base typography → component library (button, icon button,
   menu, popover, dialog, sheet, combobox, chip, toast, segmented control) in a
@@ -274,14 +274,14 @@ Shared rules:
 | B work | Earliest start | Waits for |
 |---|---|---|
 | Design: Figma or prototype, token values, component list, mobile navigation model | Now | Nothing |
-| Tokens and the component library on a standalone style-guide page | A3 merged and D4 decided | A3 (TypeScript, Lit, the new build). **D4 is the real blocker:** Lit needs custom elements and ES2015, and the build stays ES5 until D4 is decided |
+| Tokens and the component library on a standalone style-guide page | A3 merged | A3 (TypeScript, Lit, the new build). D4 is decided (2020 floor), so Lit runs without polyfills; the build lowers its ES2021 operators to ES2020 |
 | B1 restyles released to users (buttons, typography, contrast, icons) | Right after that | R1 with visual snapshots enforced in CI (A1's open "visual tests in CI" item), because B1 changes pixels on purpose. R3 smoke tests and R4 error reporting before the first B1 release |
 | B1 swaps on passage text (qTip popovers, word hover and click) | After A4.2 | Delegated events. Restyling a dialog or menu doesn't need it |
 | B2 (`start-next.jsp`, opt-in) | Once the components exist | R5 (a server-side switch to stop serving the new page) and a feature deploy for testers |
 
 Most of A4 (the HTML contract, splitting `step.util.js`, retiring RequireJS), all of
 A5, C and D run alongside B and don't gate it. Shortest path to B code: merge the A3
-stack, decide D4, then make the checks required and turn on visual tests in CI
+stack (with the 2020 floor), then make the checks required and turn on visual tests in CI
 before the first restyle reaches users.
 
 ### Protecting normal users
@@ -308,7 +308,7 @@ What stands between a change and a regular user:
    formats, write new ones alongside, until a release proves the migration.
 
 Where the visual redesign sits: design **now**, build components as soon as A3 has
-merged and D4 is decided (gates per part are in [When each part of B can
+merged (gates per part are in [When each part of B can
 start](#when-each-part-of-b-can-start)), and treat the redesign and the library replacement as
 the same work. Upgrading Bootstrap 3 → 5 or adding select2 4 first would be thrown
 away.
@@ -399,7 +399,7 @@ without WSL, and CI proves it.
 |---|---|---|
 | M0 | A0, A1.1–A1.3 | master |
 | M1 | A1.4–A1.5, A2 (security fixed) | master |
-| M2 | A3 (Vite, TS, lint, budgets), D4 decided, R1 with visual tests in CI; tokens and component library on a style-guide page; C1 | master (style guide not linked from the app) |
+| M2 | A3 (Vite, TS, lint, budgets) with the 2020 floor, R1 with visual tests in CI; tokens and component library on a style-guide page; C1 | master (style guide not linked from the app) |
 | M3 | B1 restyles (after R3, R4) and passage-text swaps (after A4.2); B2 app shell (after R5); A4, A5 alongside; C2–C3 | master (B1 released to all; B2 opt-in) |
 | M4 | B2 screens complete, default flipped; Capacitor app (online-first) | master; app stores |
 
@@ -410,7 +410,7 @@ without WSL, and CI proves it.
 | D1 | How offline the native app is | **Decided:** online-first with cached reading. A separate offline backend may come later and is out of scope here; the HTML contract (A4.1) and snapshot tests are what would let it plug in. |
 | D2 | Component approach | **Decided:** Custom Elements + Lit. Supersedes the UX roadmap's "plain CSS + jQuery" for components. |
 | D3 | Open: maintainer buy-in for Node/npm in the Maven build and CI | Required before A3. The build would download Node via frontend-maven-plugin 1.15.4 (the last release that runs on Java 8), so maintainers need no Node install. |
-| D4 | Open, **blocks B's component work** (Lit needs ES2015): browser baseline (desktop opens the system browser; old Windows machines?) | "Baseline widely available" (~last 2.5 years of evergreen browsers), based on analytics. |
+| D4 | **Decided 2026-12-21: 2020 floor.** Chrome 80, Edge 80, Firefox 74, Safari 13.1, iOS 13.4, Samsung Internet 13, KaiOS 3, set once in `browserslist`. New code may use ES2020; the build lowers anything newer (Lit 3 ships ES2021) and adds no polyfills. Reading, search and word lookup must work at the floor, checked by an old-browser smoke test in CI. | Based on caniuse (about 1% of users below it globally, mostly UC Browser 15.5) and STEP's Google Analytics (about 0.4% once two probable bot rows are excluded). Write-up: "Which browsers should STEP support?" |
 | D5 | Classic UI | **Decided:** freeze now (no new work); remove when the new UI is the default. |
 | D6 | Redesign rollout | **Decided:** all on master, no long-lived branch. Non-breaking improvements (B1) ship to everyone in normal releases; structural changes (B2) live in a separate entry point, tested on dev/staging/feature deploys, then opt-in in production until the default flips. |
 | D7 | Open: where the frontend `package.json` and the Capacitor project live | `step-web/frontend/` in this repo; Capacitor in this repo too, so one change updates both. |

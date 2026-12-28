@@ -185,8 +185,10 @@ public class STEPTomcatServer {
 
         Image icon;
         try {
-            // white mark on transparent, drawn at 2x so retina menu bars stay sharp
-            icon = ImageIO.read(getClass().getResource("/step.png"));
+            // Java 8 has no macOS template images, so the colour is fixed: white suits the macOS
+            // menu bar, teal also shows on the light taskbars of Windows and Linux
+            final boolean isMac = System.getProperty("os.name").startsWith("Mac");
+            icon = ImageIO.read(getClass().getResource(isMac ? "/step.png" : "/step-teal.png"));
 
         } catch (final IOException e1) {
             LOGGER.error("Failed to load image", e1);

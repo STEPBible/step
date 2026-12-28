@@ -78,6 +78,8 @@
         <file path="./step-icon-32.png" />
         <file path="./step-icon-48.png" />
         <file path="./step-icon-128.png" />
+        <file path="./step-icon-256.png" />
+        <file path="./step-icon-512.png" />
       </iconImageFiles>
     </launcher>
   </launchers>

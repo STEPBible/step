@@ -185,8 +185,8 @@ public class STEPTomcatServer {
 
         Image icon;
         try {
-            icon = ImageIO.read(getClass().getResource("/step.png")).getScaledInstance(16, 16,
-                    Image.SCALE_DEFAULT);
+            // white mark on transparent, drawn at 2x so retina menu bars stay sharp
+            icon = ImageIO.read(getClass().getResource("/step.png"));
 
         } catch (final IOException e1) {
             LOGGER.error("Failed to load image", e1);
@@ -194,6 +194,7 @@ public class STEPTomcatServer {
         }
 
         final TrayIcon trayIcon = new TrayIcon(icon);
+        trayIcon.setImageAutoSize(true);
         final MenuItem aboutItem = new MenuItem(htmlMessages.getString("help_about"));
         final MenuItem launchStepBrowser = new MenuItem(htmlMessages.getString("launch_browser"));
         final MenuItem exitItem = new MenuItem(htmlMessages.getString("tools_exit"));

@@ -265,10 +265,10 @@
                 <div class="navbar-brand col-xs-12">
                     <span class="hidden-xs title" title="Reset to default configuration">
                         <a href="/?noredirect" class="logo">
-                            <img class="hidden-narrow" src="/step.png" alt="STEP" width="90px" height="22px">
+                            <img class="hidden-narrow" src="/images/step-logo.svg" alt="STEP" width="90" height="22">
                         </a>
                         <a href="/?noredirect" class="logo">
-                            <img class="hidden-not-narrow" src="/images/narrow_step_logo.png" alt="STEP">
+                            <img class="hidden-not-narrow" src="/images/step-logo-narrow.svg" alt="STEP" width="28" height="28">
                         </a>
                     </span>
                     <span class="help">

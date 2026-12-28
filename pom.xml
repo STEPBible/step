@@ -3,7 +3,7 @@
 
     <groupId>com.tyndalehouse.step</groupId>
     <artifactId>step-mvn</artifactId>
-    <version>26.12.3</version>
+    <version>26.12.4</version>
     <packaging>pom</packaging>
     <name>STEP :: Scripture Tools for Every pastor</name>
 
@@ -136,8 +136,6 @@
         <module>step-server</module>
         <!-- <module>step-tools</module> -->
         <!-- <<module>step-mobile-generator</module> -->
-        <!-- <<module>step-test</module> -->
-        <!-- <module>step-web-test</module> -->
     </modules>
 
     <profiles>
@@ -154,7 +152,6 @@
                 <module>step-packages</module>
                 <module>step-war-precompiled</module>
                 <module>step-assembly</module>
-                <!-- <module>step-test</module>  -->
             </modules>
         </profile>
     </profiles>

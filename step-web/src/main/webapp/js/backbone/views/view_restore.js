@@ -33,7 +33,7 @@ var RestorePassageView = Backbone.View.extend({
         },
 
         initialize: function (opts) {
-            _.bindAll(this);
+            step.util.bindAll(this);
             this.closeCallback = opts.callback;
             this.render();
         },

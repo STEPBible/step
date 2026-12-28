@@ -170,6 +170,8 @@ The same commands work in PowerShell. Another port: `STEP_URL=http://localhost:8
   format Backbone.localStorage writes) is shown and survives use and reloads.
   To add a case, put another `<name>.json` (key -> string) in `fixtures/user-data/`
   and load it with `loadStorageFixture`. Keep fixtures small and free of Bible text.
+- `tests/url-encoding.spec.ts`: text typed into the search dialog (and passed to `$.getSafe`) containing `[`, `#`, `%`, `?` reaches the
+  server intact, and already-encoded arguments are not encoded twice.
 - `tests/strongs-hover.spec.ts`: Strong's hover highlighting, the quick
   lexicon and click-to-focus/sidebar.
 - `tests/strongs.touch.spec.ts`: held-touch vs. short-touch behaviour.

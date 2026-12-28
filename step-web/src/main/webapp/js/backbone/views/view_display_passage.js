@@ -804,7 +804,7 @@ var PassageDisplayView = DisplayView.extend({
                                     } else {
                                         adjustSideNoteQtipOffscreen(api);
                                     }
-                                }).error(function() {
+                                }).fail(function() {
                                     changeBaseURL();
                                 });
                             },
@@ -941,9 +941,9 @@ var PassageDisplayView = DisplayView.extend({
             //if we have only rtl, we right-align, so
             //A- if any ltr, then return immediately
             if (passageContent.attr("dir") == 'ltr' ||
-                $(".ltr:first", passageContent).size() > 0 ||
-                $("[dir='ltr']:first", passageContent).size() > 0 ||
-                $(".ltrDirection:first", passageContent).size() > 0) {
+                $(".ltr:first", passageContent).length > 0 ||
+                $("[dir='ltr']:first", passageContent).length > 0 ||
+                $(".ltrDirection:first", passageContent).length > 0) {
                 return;
             }
 

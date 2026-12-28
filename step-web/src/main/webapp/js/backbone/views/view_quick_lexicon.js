@@ -262,7 +262,7 @@ var QuickLexicon = Backbone.View.extend({
         var morphCount = paramArray[9];
         $.getSafe(MODULE_GET_QUICK_INFO, [version, reference, strongsToUse, morph, userLanguageCode], function (data) {
             callBackProcessQuickInfo(data, [ callerSelf, strongsNotToDisplay, multipleStrongText, morphCount ]);
-        }).error(function() {
+        }).fail(function() {
             if (changeBaseURL())
                 $.getSafe(MODULE_GET_QUICK_INFO, [version, reference, strongsToUse, morph, userLanguageCode], function (data) {
                     callBackProcessQuickInfo(data, [ callerSelf, strongsNotToDisplay, multipleStrongText, morphCount ]);

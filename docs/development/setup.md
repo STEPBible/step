@@ -200,6 +200,7 @@ All are optional. Pass them with `STEP_OPTS="..."` to `scripts/run-local.sh`.
 | `step.skipBookInstallation=true` | Don't install Bible modules during loading (the script sets this) |
 | `step.home` | Directory holding `offlineModules/` for the offline installer |
 | `step.setup.password` | Protects setup endpoints on public servers. Never commit a real value |
+| `step.userguide.dir` | Folder for live edits of the User Guide, kept outside the web app. Editing is on only where `{dir}/{web app folder}/password.txt` exists (16+ characters, never commit it). Tomcat must be able to write there. On the public servers it has no password file, and `scripts/pull-user-guide.sh` fills it with what was published |
 | `java.awt.headless=false` | Keep it false. In headless mode a failed start dies on a Swing dialog before the real error is logged |
 | `ignoreBrowserError=true` | Don't show an error dialog if the system browser can't be opened |
 

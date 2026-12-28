@@ -115,7 +115,7 @@ var PassageCopyMenuView = Backbone.View.extend({
     },
 
     initialize: function () {
-        _.bindAll(this);
+        step.util.bindAll(this);
 
         this.panelId = this.model.get("passageId");
         step.copyDropdown.views[this.panelId] = this;

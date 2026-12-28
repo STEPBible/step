@@ -13,7 +13,7 @@
 'use strict';
 
 const _TAGS = new Set([
-    'a', 'b', 'blockquote', 'br', 'caption', 'div', 'em', 'figcaption', 'figure', 'h2', 'h3', 'h4', 'hr',
+    'a', 'b', 'blockquote', 'br', 'caption', 'div', 'em', 'figcaption', 'figure', 'h1', 'h2', 'h3', 'h4', 'hr',
     'i', 'iframe', 'img', 'li', 'ol', 'p', 'span', 'strong', 'sub', 'sup', 'table', 'tbody', 'td', 'th',
     'thead', 'tr', 'u', 'ul', 'mark', 's'
 ]);
@@ -23,7 +23,7 @@ const _DROP_WITH_CONTENT = new Set(['script', 'style', 'noscript', 'template', '
 
 const _ATTRS = {
     '*': ['class', 'id', 'title'],
-    'a': ['href', 'target', 'rel'],
+    'a': ['href', 'target', 'rel', 'name'],
     'img': ['src', 'alt', 'loading'],
     'iframe': ['src', 'allowfullscreen', 'loading', 'allow'],
     'td': ['colspan', 'rowspan'],

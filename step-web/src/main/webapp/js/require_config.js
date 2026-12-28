@@ -7,6 +7,8 @@ requirejs.config({
         // IMPORTANT NOTICE: for the mobile app, we require the pattern of files below to be
         // "js/abc.min\"
         ///////////////////////////////////////////////////////////////////////////////////////
+    // STEP_SERVER_VERSION_TOKEN is replace with the version number (e.g.: 26.12.4) with
+    // com.google.code.maven-replacer-plugin at step-web/pom.xml
         sidebar: ["js/step.sidebar-STEP_SERVER_VERSION_TOKEN.min"],
         quick_lexicon : ["js/step.quick-lexicon-STEP_SERVER_VERSION_TOKEN.min"],
         qtip : ["js/step.qtip-STEP_SERVER_VERSION_TOKEN.min"],

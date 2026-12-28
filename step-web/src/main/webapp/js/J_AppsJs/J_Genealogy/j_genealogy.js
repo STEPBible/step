@@ -483,7 +483,7 @@ class _ClassInitialisationHandler extends ClassJFrameworkMultiframeCommunication
 	this._loadFile(urlPart1 + '/css/select2-bootstrap.css');
 	this._loadFile(urlPart1 + '/scss/step-template.css');
 	this._loadFile(urlPart1 + '/international/en.js');
-	this._loadFile(urlPart1 + '/libs/jquery-1.10.2.min.js');
+	this._loadFile(urlPart1 + '/libs/jquery-3.7.1.min.js');
 	this._loadFile(urlPart1 + '/libs/underscore-min.js');
 	this._loadFile(urlPart1 + '/libs/bootstrap.min.js');
 	this._loadFile(urlPart1 + '/libs/backbone.js');

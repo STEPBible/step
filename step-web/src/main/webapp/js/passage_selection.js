@@ -347,9 +347,9 @@ step.passageSelect = {
 		html +=
 			'</div>' +
 			'<span id="ot_header" class="stepFgBg" style="font-size:18px"><b>' + __s.old_testament + '</b></span>' +
-			'<div id="ot_table"/>' +
+			'<div id="ot_table"></div>' +
 			'<span id="nt_header" class="stepFgBg" style="font-size:18px"><b>' + __s.new_testament + '</b></span>' +
-			'<div id="nt_table"/>' +
+			'<div id="nt_table"></div>' +
 			'</div>';
 		return html;
 	},
@@ -451,7 +451,7 @@ step.passageSelect = {
 			userInput = userInput.replace(/[\n\r]/g, '').replace(/[\t]/g, ' ').replace(/\s\s+/g, ' ').replace(/,,/g, ',').replace(/^\s+/g, '')
 			userInput = userInput.replace(/[–—]/g, '-'); // replace n-dash and m-dash with hyphen
 		}
-		var url = SEARCH_AUTO_SUGGESTIONS + userInput + "/limit%3D" + REFERENCE + URL_SEPARATOR + VERSION + "%3D" + this.version + URL_SEPARATOR + "?lang=" + this.userLang;
+		var url = SEARCH_AUTO_SUGGESTIONS + step.util.encodeUrlText(userInput) + "/limit%3D" + REFERENCE + URL_SEPARATOR + VERSION + "%3D" + this.version + URL_SEPARATOR + "?lang=" + this.userLang;
 		$.getJSON(url, function (data) {
 			if (data.length > 0) {
 				if (data[0].suggestion.passage) {

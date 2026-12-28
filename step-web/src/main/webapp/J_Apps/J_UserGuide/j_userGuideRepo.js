@@ -14,7 +14,10 @@
    (src/main/webapp) or the root of the repository: we look for the guide
    inside it.
 
-   Without a folder, pages are read from the web server (read-only).
+   Where the server allows editing (UserGuideEditFilter.java), there is no
+   folder: the user logs in and Save changes the live guide.
+
+   Otherwise, without a folder, pages are read from the web server (read-only).
 */
 
 /******************************************************************************/
@@ -25,6 +28,10 @@ const _IMAGE_DIR = ['images', 'J_AppsImages', 'J_UserGuide'];
 const _NAV_FILE = 'j_userGuide_nav.json';
 const _CANDIDATE_ROOTS = [[], ['src', 'main', 'webapp'], ['step-web'], ['step-web', 'src', 'main', 'webapp'], ['step', 'step-web', 'src', 'main', 'webapp']];
 const _DB = 'jUserGuideEditor', _STORE = 'handles';
+// The guide as the server shows it, edits included (UserGuideEditFilter.java).
+const _LIVE_URL = new URL('live/', import.meta.url).pathname;
+const _SESSION_URL = _LIVE_URL + 'session';
+const _TOKEN = 'jUserGuideToken'; // localStorage; the viewer shows "Edit this page" when it is there.
 
 
 /******************************************************************************/
@@ -76,6 +83,13 @@ async function _dir (base, parts, create = false)
 
 
 /******************************************************************************/
+async function _sha256 (bytes)
+{
+    return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+
+/******************************************************************************/
 class _ClassJUserGuideRepo
 {
     /**************************************************************************/
@@ -84,10 +98,85 @@ class _ClassJUserGuideRepo
 	this.root = null;          // The webapp root (contains html/, images/ ...).
 	this.pickedName = '';      // Name of the folder the user chose.
 	this.pendingHandle = null; // Remembered folder needing permission again.
+	this.server = false;       // Does the server itself take the changes?
+	this._token = null;        // Set once logged in to the server.
+	this._hashes = new Map();  // URL -> hash of the version we read.
     }
 
-    get canWrite () { return !!this.root; }
-    get supported () { return 'showDirectoryPicker' in window; }
+    get canWrite () { return this.server ? !!this._token : !!this.root; }
+    get supported () { return this.server || 'showDirectoryPicker' in window; }
+
+
+    /**************************************************************************/
+    /**************************************************************************/
+    /**                                                                      **/
+    /**                               Server                                 **/
+    /**                                                                      **/
+    /**************************************************************************/
+    /**************************************************************************/
+
+    /**************************************************************************/
+    async _checkServer ()
+    {
+	const token = localStorage.getItem(_TOKEN);
+	const r = await fetch(_SESSION_URL, { cache: 'no-store', headers: token ? { 'X-UserGuide-Token': token } : {} });
+	if (!r.ok) return;
+	const session = await r.json();
+	this.server = session.enabled;
+	if (session.loggedIn) this._token = token; else localStorage.removeItem(_TOKEN);
+    }
+
+
+    /**************************************************************************/
+    /* Throws Error('password') or Error('tooMany'). */
+
+    async login (password)
+    {
+	const r = await fetch(_SESSION_URL, { method: 'POST', body: password });
+	if (!r.ok) throw new Error(r.status === 403 ? 'password' : r.status === 429 ? 'tooMany' : r.status + ' ' + r.statusText);
+	this._token = (await r.json()).token;
+	localStorage.setItem(_TOKEN, this._token);
+    }
+
+
+    /**************************************************************************/
+    async _fetchText (url)
+    {
+	const r = await fetch(url, { cache: 'no-cache' });
+	if (!r.ok) throw new Error(r.status + ' ' + r.statusText);
+	const bytes = await r.arrayBuffer();
+	if (this.server) this._hashes.set(url, await _sha256(bytes));
+	return new TextDecoder().decode(bytes);
+    }
+
+
+    /**************************************************************************/
+    /* Throws Error('login') if the session has expired, Error('conflict') if
+       somebody else changed the file since we read it. */
+
+    async _send (method, url, content)
+    {
+	const bytes = typeof content === 'string' ? new TextEncoder().encode(content) : content;
+	const r = await fetch(url, { method: method, body: bytes, headers: { 'X-UserGuide-Token': this._token || '', 'X-Base-Hash': this._hashes.get(url) || '' } });
+	if (r.status === 401)
+	{
+	    this._token = null;
+	    localStorage.removeItem(_TOKEN);
+	    throw new Error('login');
+	}
+	if (r.status === 409) throw new Error('conflict');
+	if (!r.ok) throw new Error(r.status + ' ' + r.statusText);
+	if (method === 'PUT') this._hashes.set(url, await _sha256(bytes)); else this._hashes.delete(url);
+    }
+
+
+    /**************************************************************************/
+    /* Hands the whole guide, as it is now, to the public servers. */
+
+    async publish ()
+    {
+	await this._send('POST', _LIVE_URL + 'publish', '');
+    }
 
 
     /**************************************************************************/
@@ -97,7 +186,8 @@ class _ClassJUserGuideRepo
 
     async restore ()
     {
-	if (!this.supported) return false;
+	await this._checkServer();
+	if (this.server || !this.supported) return false;
 	const handle = await _recall();
 	if (!handle) return false;
 	const permission = await handle.queryPermission({ mode: 'readwrite' });
@@ -166,9 +256,7 @@ class _ClassJUserGuideRepo
     {
 	if (this.root)
 	    return JSON.parse(await this._readText(_GUIDE_DIR, _NAV_FILE));
-	const r = await fetch('/' + _GUIDE_DIR.join('/') + '/' + _NAV_FILE, { cache: 'no-cache' });
-	if (!r.ok) throw new Error(r.status + ' ' + r.statusText);
-	return r.json();
+	return JSON.parse(await this._fetchText(_LIVE_URL + _NAV_FILE));
     }
 
 
@@ -180,8 +268,12 @@ class _ClassJUserGuideRepo
 	    try { return await this._readText(_GUIDE_DIR.concat(['pages']), id + '.html'); }
 	    catch (e) { return ''; }
 	}
-	const r = await fetch('/' + _GUIDE_DIR.join('/') + '/pages/' + encodeURIComponent(id) + '.html', { cache: 'no-cache' });
-	return r.ok ? r.text() : '';
+	try { return await this._fetchText(_LIVE_URL + 'pages/' + encodeURIComponent(id) + '.html'); }
+	catch (e)
+	{
+	    if (this.server) throw e; // An empty page could be saved over the real one.
+	    return '';
+	}
     }
 
 
@@ -232,6 +324,7 @@ class _ClassJUserGuideRepo
     /**************************************************************************/
     async writePage (id, html)
     {
+	if (this.server) return this._send('PUT', _LIVE_URL + 'pages/' + id + '.html', html);
 	await this._write(_GUIDE_DIR.concat(['pages']), id + '.html', html);
     }
 
@@ -239,6 +332,7 @@ class _ClassJUserGuideRepo
     /**************************************************************************/
     async deletePage (id)
     {
+	if (this.server) return this._send('DELETE', _LIVE_URL + 'pages/' + id + '.html');
 	const dir = await _dir(this.root, _GUIDE_DIR.concat(['pages']));
 	try { await dir.removeEntry(id + '.html'); } catch (e) { /* Already gone. */ }
     }
@@ -250,7 +344,9 @@ class _ClassJUserGuideRepo
 
     async writeNav (nav)
     {
-	await this._write(_GUIDE_DIR, _NAV_FILE, JSON.stringify(nav, null, 1) + '\n');
+	const json = JSON.stringify(nav, null, 1) + '\n';
+	if (this.server) return this._send('PUT', _LIVE_URL + _NAV_FILE, json);
+	await this._write(_GUIDE_DIR, _NAV_FILE, json);
     }
 
 
@@ -266,6 +362,11 @@ class _ClassJUserGuideRepo
 	const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1', bytes))).slice(0, 8)
 	      .map(b => b.toString(16).padStart(2, '0')).join('');
 	const name = hash + '.' + (m[1] === 'jpeg' ? 'jpg' : m[1]);
+	if (this.server)
+	{
+	    await this._send('PUT', _LIVE_URL + 'images/' + name, bytes);
+	    return _LIVE_URL + 'images/' + name;
+	}
 	await this._write(_IMAGE_DIR, name, bytes);
 	return '/' + _IMAGE_DIR.join('/') + '/' + name;
     }

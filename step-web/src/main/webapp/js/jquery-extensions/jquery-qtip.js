@@ -1152,7 +1152,7 @@
                                         event) || event || cache.event || mouse || {};
 
                         // Use event coordinates for position
-                        if(type !== 'static') { position = container.offset(); }
+                        if(type !== 'static') { position = safeOffset(container) || { left: 0, top: 0 }; }
                         position = { left: event.pageX - position.left, top: event.pageY - position.top };
 
                         // Scroll events are a pain, some browsers
@@ -1204,7 +1204,7 @@
                         else {
                             targetWidth = target.outerWidth(FALSE);
                             targetHeight = target.outerHeight(FALSE);
-                            position = target.offset();
+                            position = safeOffset(target) || { left: 0, top: 0 };
                         }
 
                         // Parse returned plugin values into proper variables
@@ -2884,6 +2884,12 @@
             }
         });
 
+        // jQuery 3 throws from .offset() on window/document (no getClientRects); jQuery 1 returned undefined.
+        function safeOffset(elem) {
+            var node = elem && elem[0];
+            return (node && node.getClientRects) ? elem.offset() : undefined;
+        }
+
         ;PLUGINS.viewport = function(api, position, posOptions, targetWidth, targetHeight, elemWidth, elemHeight)
         {
             var target = posOptions.target,
@@ -2914,13 +2920,13 @@
                 height: viewport[0] === window ? viewport.height() : viewport.outerHeight(FALSE),
                 scrollleft: fixed ? 0 : viewport.scrollLeft(),
                 scrolltop: fixed ? 0 : viewport.scrollTop(),
-                offset: viewport.offset() || { left: 0, top: 0 }
+                offset: safeOffset(viewport) || { left: 0, top: 0 }
             };
             container = {
                 elem: container,
                 scrollLeft: container.scrollLeft(),
                 scrollTop: container.scrollTop(),
-                offset: container.offset() || { left: 0, top: 0 }
+                offset: safeOffset(container) || { left: 0, top: 0 }
             };
 
             // Generic calculation method

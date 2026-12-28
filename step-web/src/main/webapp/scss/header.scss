@@ -98,6 +98,10 @@
       display: inline-block;
       margin-bottom: 6px;
       margin-top: 6px;
+
+      img.hidden-not-narrow {
+        margin-left: 2px;
+      }
     }
 
     a, .subtitle, .subtitle:hover {

@@ -31,7 +31,7 @@
     </components>
   </files>
   <launchers>
-    <launcher name="STEP" id="28" useJavaMinVersionOverride="true" javaMinVersionOverride="1.8">
+    <launcher name="STEP" id="28" icnsFile="step-icon.icns" useJavaMinVersionOverride="true" javaMinVersionOverride="1.8">
       <executable name="step" iconSet="true" stderrFile="${installer:sys.userHome}/.${compiler:sys.shortName}/logs/install4j-error.log" stderrMode="append" stdoutFile="${installer:sys.userHome}/.${compiler:sys.shortName}/logs/install4j-output.log" stdoutMode="append" executableMode="gui" dpiAware="false" />
       <splashScreen show="true" bitmapFile="splash.png" />
       <java mainClass="com.tyndalehouse.step.server.STEPTomcatServer">
@@ -54,6 +54,8 @@ sh /opt/step/post-install.sh</customScript>
         <file path="step-icon-32.png" />
         <file path="step-icon-48.png" />
         <file path="step-icon-128.png" />
+        <file path="step-icon-256.png" />
+        <file path="step-icon-512.png" />
       </iconImageFiles>
     </launcher>
   </launchers>

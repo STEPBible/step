@@ -185,8 +185,10 @@ public class STEPTomcatServer {
 
         Image icon;
         try {
-            icon = ImageIO.read(getClass().getResource("/step.png")).getScaledInstance(16, 16,
-                    Image.SCALE_DEFAULT);
+            // Java 8 has no macOS template images, so the colour is fixed: white suits the macOS
+            // menu bar, teal also shows on the light taskbars of Windows and Linux
+            final boolean isMac = System.getProperty("os.name").startsWith("Mac");
+            icon = ImageIO.read(getClass().getResource(isMac ? "/step.png" : "/step-teal.png"));
 
         } catch (final IOException e1) {
             LOGGER.error("Failed to load image", e1);
@@ -194,6 +196,7 @@ public class STEPTomcatServer {
         }
 
         final TrayIcon trayIcon = new TrayIcon(icon);
+        trayIcon.setImageAutoSize(true);
         final MenuItem aboutItem = new MenuItem(htmlMessages.getString("help_about"));
         final MenuItem launchStepBrowser = new MenuItem(htmlMessages.getString("launch_browser"));
         final MenuItem exitItem = new MenuItem(htmlMessages.getString("tools_exit"));

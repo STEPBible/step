@@ -318,9 +318,6 @@ public class STEPTomcatServer {
     private Tomcat start() throws Exception {
         final Tomcat tomcat = new Tomcat();
         tomcat.setPort(this.stepPort);
-        // Tomcat 8.5 created the HTTP connector on start(); Tomcat 9 only does it when asked, and
-        // without one the server starts but never listens on the port.
-        tomcat.getConnector();
 
         try (Socket c = new Socket()) {
             c.connect(socket, MAX_WAIT_TO_TEST_PORT_IN_USE_MS);
@@ -349,6 +346,11 @@ public class STEPTomcatServer {
                     LOGGER.error("Cannot create temp directory for tomcat at [{}]", folderPrefix);
                     throw exTmpDir;
                 }
+                // Tomcat 8.5 created the HTTP connector on start(); Tomcat 9 only does it when asked, and
+                // without one the server starts but never listens on the port.
+                // This must stay after setBaseDir(): getConnector() creates the server, which fixes the
+                // base directory to ./tomcat.<port> and makes a later setBaseDir() have no effect.
+                tomcat.getConnector();
                 final String absolutePath = new File(this.warPath).getAbsolutePath();
                 tomcat.addWebapp("", absolutePath);
                 LOGGER.debug("Starting tomcat with path [{}] on port [{}]", absolutePath, this.stepPort);

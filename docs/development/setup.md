@@ -182,9 +182,9 @@ restart.
 
 The old Confluence instructions used the Smart Tomcat plugin with an external
 Tomcat 9. That still works, but you have to allow `|` in URLs: add
-`relaxedQueryChars="[|]"` to the Connector, or set
-`-Dtomcat.util.http.parser.HttpParser.requestTargetAllow=|`.
-`STEPTomcatServer` sets the latter itself.
+`relaxedPathChars="|"` and `relaxedQueryChars="|"` to the Connector. Tomcat 9
+ignores the old `requestTargetAllow` system property. `STEPTomcatServer` sets
+both Connector attributes itself.
 
 ## System properties
 

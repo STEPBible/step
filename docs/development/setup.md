@@ -17,7 +17,7 @@ scripts/run-local.sh                              # http://localhost:8989/?debug
 
 ### Recommended: mise
 
-[mise](https://mise.jdx.dev) installs the exact JDK 8 (Azul Zulu), Maven and Node
+[mise](https://mise.jdx.dev) installs the JDK 8 (Azul Zulu) and Maven
 versions pinned in [`mise.toml`](../../mise.toml), the same way on macOS, Windows
 and Linux. It only changes the shell it is activated in, so it doesn't touch
 your other projects.
@@ -28,13 +28,12 @@ mise install            # run in the repo root; reads mise.toml
 mise exec -- mvn -v     # or activate mise in your shell (https://mise.jdx.dev/getting-started.html)
 ```
 
-With mise active, `JAVA_HOME`, `mvn` and `node` are the pinned ones, and you can
+With mise active, `JAVA_HOME` and `mvn` are the pinned ones, and you can
 skip the JDK and Maven sections below. You still need Git, JSword and the Bible
-modules (steps 2 and 4). The Maven build doesn't need Node: it's there for the
-browser tests in [`e2e/`](../../e2e/README.md).
+modules (steps 2 and 4).
 
-Status of the backends: `java = "zulu-8"` and `node` are mise core and have Windows
-builds; `maven` resolves to mise's `aqua` registry entry, which also has a Windows
+Status of the backends: `java = "zulu-8"` is mise core and has a Windows
+build; `maven` resolves to mise's `aqua` registry entry, which also has a Windows
 build. These were written without access to a Windows machine, so a Windows
 contributor should confirm `mise install` works and report back.
 

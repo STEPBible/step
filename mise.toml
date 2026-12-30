@@ -1,9 +1,8 @@
 # Tool versions for STEP development. `mise install` (https://mise.jdx.dev) sets
 # up all of them on macOS, Windows and Linux. Optional: the Maven build still
-# works with any JDK 8 + Maven, and downloads its own pinned Node.
+# works with any JDK 8 + Maven, and doesn't need Node.
 #
-# Keep `node` in step with the Node version the Maven build downloads
-# (step-web/pom.xml, once the front-end build lands) and with the e2e workflow.
+# Keep `node` on the same major version as the e2e workflow.
 
 [tools]
 # Azul Zulu 8: Temurin has no Apple Silicon JDK 8. JDK 8 only; newer JDKs don't work.

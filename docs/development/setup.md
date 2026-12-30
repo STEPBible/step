@@ -30,8 +30,8 @@ mise exec -- mvn -v     # or activate mise in your shell (https://mise.jdx.dev/g
 
 With mise active, `JAVA_HOME`, `mvn` and `node` are the pinned ones, and you can
 skip the JDK and Maven sections below. You still need Git, JSword and the Bible
-modules (steps 2 and 4). Node is only needed for running front-end tools by
-hand: the Maven build downloads its own copy.
+modules (steps 2 and 4). The Maven build doesn't need Node: it's there for the
+browser tests in [`e2e/`](../../e2e/README.md).
 
 Status of the backends: `java = "zulu-8"` and `node` are mise core and have Windows
 builds; `maven` resolves to mise's `aqua` registry entry, which also has a Windows

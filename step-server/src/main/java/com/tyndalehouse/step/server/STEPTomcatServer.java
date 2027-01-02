@@ -351,6 +351,11 @@ public class STEPTomcatServer {
                 // This must stay after setBaseDir(): getConnector() creates the server, which fixes the
                 // base directory to ./tomcat.<port> and makes a later setBaseDir() have no effect.
                 tomcat.getConnector();
+                // STEP's links and bookmarks carry a raw '|' (?q=version=ESV|reference=John.3). Tomcat 8.5 let the
+                // tomcat.util.http.parser.HttpParser.requestTargetAllow system property allow it; Tomcat 9 ignores that and
+                // answers 400, so the connector has to say so.
+                tomcat.getConnector().setProperty("relaxedPathChars", "|");
+                tomcat.getConnector().setProperty("relaxedQueryChars", "|");
                 final String absolutePath = new File(this.warPath).getAbsolutePath();
                 tomcat.addWebapp("", absolutePath);
                 LOGGER.debug("Starting tomcat with path [{}] on port [{}]", absolutePath, this.stepPort);

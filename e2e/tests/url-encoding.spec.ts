@@ -47,3 +47,31 @@ test.describe('typed text in server requests', () => {
     expect(url).toContain('/getExactForms/two%20words/false');
   });
 });
+
+/**
+ * STEP separates the parts of a query with '|'. The app mostly writes '@' now, but cross-reference links, sample
+ * searches, the User Guide and old bookmarks still carry a raw '|', and browsers send it as it is. Tomcat 9
+ * answers 400 unless the connector allows it (STEPTomcatServer). Only a request through Tomcat can show that:
+ * the server contract tests call the controllers directly.
+ */
+test.describe("a raw '|' in a URL", () => {
+  const links = [
+    { from: 'a cross-reference link', url: '/?q=version=KJV|reference=John.3.16' },
+    { from: 'a sample search link', url: '/?q=version=KJV|reference=John.3.16&options=HVGUN&display=INTERLINEAR' },
+  ];
+  for (const { from, url } of links) {
+    test(`${from} opens the passage`, async ({ page }) => {
+      const response = await page.goto(url);
+      expect(response?.url()).toContain('|');
+      expect(response?.status()).toBe(200);
+      await expect(verses(page).first()).toBeVisible();
+      expect(await page.locator('.passageContentHolder').first().innerText()).toContain('loved');
+    });
+  }
+
+  test('a REST path is answered', async ({ request }) => {
+    const response = await request.get('/rest/search/masterSearch/version=KJV|reference=John.3.16');
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain('loved');
+  });
+});

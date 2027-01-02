@@ -1592,7 +1592,7 @@ class ClassDataHandler
 	    personRecord.display = false;
 	    
 	    if ('' != personRecord.summaryDescription)
-		personRecord.summaryDescription = personRecord.summaryDescription.replaceAll('<br>', ' ');
+		personRecord.summaryDescription = personRecord.summaryDescription.replace(/<br>/g, ' ');
 	    
 	    personRecord.genderOrGroupIndicator = genderOrGroupIndicator(personRecord);
 	    personRecord.allDStrongs.forEach((entry) => { this._StrongsMap.set(entry, ix) });

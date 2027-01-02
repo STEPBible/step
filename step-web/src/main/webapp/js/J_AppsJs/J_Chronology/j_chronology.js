@@ -2171,7 +2171,7 @@ class _ClassJChronologyPresentationHandler
         let associatedText = await JFrameworkChapterSummaries.instance().getChapterSummary(chapterThunk.ref);
         if (!associatedText) continue;
         associatedText = JChronologyData.withLinks(associatedText);
-        associatedText = '<p>' + link + ': ' + associatedText.replaceAll('¶', '</p><p class="indentedPara">') + '</p><br>';
+        associatedText = '<p>' + link + ': ' + associatedText.replace(/¶/g, '</p><p class="indentedPara">') + '</p><br>';
         chapterSummaries += associatedText;
       }
 
@@ -2291,7 +2291,7 @@ class _ClassJChronologyUtilities
 
   static withDurationColours (s)
   {
-    return s.replaceAll('jChronDurationLink', 'span');
+    return s.replace(/jChronDurationLink/g, 'span');
   }
 
 

@@ -103,7 +103,7 @@ export class J_OptionsTableInitialiserCommon
     _reformatTypicalNamesField (text)
     {
 	let reformatted = text.replace(/^\/+|\/+$/g, ""); // Remove first and last slashes.
-	reformatted = reformatted.replaceAll("/", "<br>");
+	reformatted = reformatted.replace(/\//g, "<br>");
 	return reformatted;
     }
 

@@ -2427,11 +2427,11 @@ step.util = {
 						currentResult = currentResult.substring(0, pos1) + currentResult.substring(pos2 + 5);
 					}
 				}
-				qLexTxt += currentResult.replaceAll('<br>', '').replaceAll('<BR>', '')
-					.replaceAll('<p></p>', '').replaceAll('<br />', '').replaceAll('tabindex=\'-1\'', '');
+				qLexTxt += currentResult.replace(/<br>/g, '').replace(/<BR>/g, '')
+					.replace(/<p><\/p>/g, '').replace(/<br \/>/g, '').replace(/tabindex='-1'/g, '');
 			}
-			qLexTxt = qLexTxt.replaceAll("<a name=", "<span name=").replaceAll("</a>", "</span>");
-			qLexTxt = qLexTxt.replaceAll("passageContentHolder", "").replaceAll("'verse ltrDirection'", "''").replaceAll("'verseLink'", "''").replaceAll("'verseNumber'", "''");
+			qLexTxt = qLexTxt.replace(/<a name=/g, "<span name=").replace(/<\/a>/g, "</span>");
+			qLexTxt = qLexTxt.replace(/passageContentHolder/g, "").replace(/'verse ltrDirection'/g, "''").replace(/'verseLink'/g, "''").replace(/'verseNumber'/g, "''");
 			if (data.total > data.pageSize)
 				qLexTxt += '<p>Showing the first ' + results.length + ' of ' + data.total + ' verses.  Click at where your mouse is located to see all verses.</p>';
 			qLexTxt += '<p style="margin-bottom:2px">ESV: The Holy Bible, English Standard Version ©2011 Crossway Bibles, a division of Good News Publishers.  All rights reserved.</p>';
@@ -3243,8 +3243,8 @@ step.util = {
 					'</div>' +
 					'<br>';
 			var bookOrderInBible = step.searchSelect.idx2osisChapterJsword[curOsisID];
-			var keysForCommentary = JSON.parse(summary["commentary_keys"].replaceAll("'", '"').replaceAll('\\"',"'"));
-			var namesForCommentary = JSON.parse(summary["commentary_names"].replaceAll("'", '"').replaceAll('\\"',"'"));
+			var keysForCommentary = JSON.parse(summary["commentary_keys"].replace(/'/g, '"').replace(/\\"/g,"'"));
+			var namesForCommentary = JSON.parse(summary["commentary_names"].replace(/'/g, '"').replace(/\\"/g,"'"));
 			var bgColors =   ["Navy", "DarkRed", "DarkOliveGreen", "Indigo", "DarkSlateGray", "Maroon"];
 			var commentarySummary = "";
 			var isKoreanUser = ((step.userLanguageCode || "").toLowerCase().indexOf("ko") === 0);
@@ -3387,8 +3387,8 @@ step.util = {
 				}
 			}
 			if ((typeof summary["other_commentary_name"] === "string") && (typeof summary["other_commentary_url"] === "string")) {
-				var otherCommentaryNames = JSON.parse(summary["other_commentary_name"].replaceAll("'", '"').replaceAll('\\"',"'"));
-				var otherCommentaryURLs = JSON.parse(summary["other_commentary_url"].replaceAll("'", '"').replaceAll('\\"',"'"));
+				var otherCommentaryNames = JSON.parse(summary["other_commentary_name"].replace(/'/g, '"').replace(/\\"/g,"'"));
+				var otherCommentaryURLs = JSON.parse(summary["other_commentary_url"].replace(/'/g, '"').replace(/\\"/g,"'"));
 				commentarySummary += '<h5>Link';
 				commentarySummary += (otherCommentaryNames.length > 1) ? 's' : '';
 				commentarySummary += ' to additional commentar';

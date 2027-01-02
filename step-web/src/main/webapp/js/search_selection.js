@@ -119,7 +119,7 @@ step.searchSelect = {
         this.searchOnSpecificType = "";
         this.searchModalCurrentPage = 1;
 		$("#langButtonForm").show();
-		this.previousUserInput = this.searchUserInput.replaceAll("*", "");
+		this.previousUserInput = this.searchUserInput.replace(/\*/g, "");
         this.searchUserInput = "";
         this.searchRange = "Gen-Rev";
         this.previousSearchTokens = [];
@@ -585,7 +585,7 @@ step.searchSelect = {
 				});
 			});
 			$('textarea#userTextInput').focus();
-			this._handleEnteredSearchWord(null, this.searchUserInput.replaceAll("*", ""));
+			this._handleEnteredSearchWord(null, this.searchUserInput.replace(/\*/g, ""));
 		}
 		else if ((this.searchModalCurrentPage == 2) || (this.searchModalCurrentPage == 3)) {
 			this.searchOnSpecificType = "";
@@ -1692,7 +1692,7 @@ step.searchSelect = {
 										}
 									}
 									if ($('textarea#userTextInput').val().indexOf("*") == -1)
-										text2Display = text2Display.replaceAll("*", "");
+										text2Display = text2Display.replace(/\*/g, "");
 								}
 								else if (searchLangSelected !== "en") { // Only run the following if it is not English search (e.g.: Greek or Hebrew search).  Do not run to reduce wait time because it will go an fetch definitions of words
 									str2Search = data[i].suggestion.strongNumber;
@@ -1756,7 +1756,7 @@ step.searchSelect = {
 											if (str2Search.slice(-1) === "*") {
 												var string2Show = str2Search;
 												if ($('textarea#userTextInput').val().indexOf("*") == -1)
-													string2Show = string2Show.replaceAll("*", "");
+													string2Show = string2Show.replace(/\*/g, "");
 												suffixToDisplay += "(" + __s.words_that_start_with + " " + string2Show + ")";
 											}
 											suffixToDisplay += '<span class="srchFrequency"> ' + data[i].count + ' x</span>'; // This is needed for TEXT_SEARCH

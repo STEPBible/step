@@ -51,7 +51,7 @@ class _J_Utils
 	/* Dedupe case-insensitively, keeping the first instance (with its own casing). */
 	const seen = new Set();
 	const elements = nameList.replace(/^\/|\/$/g, "")
-              .replaceAll("-", " ")
+              .replace(/-/g, " ")
               .split("/")
               .filter(e => e !== "")
               .filter(e => { const k = e.toLowerCase(); return seen.has(k) ? false : (seen.add(k), true); });

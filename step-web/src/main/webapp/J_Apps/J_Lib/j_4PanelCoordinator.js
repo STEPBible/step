@@ -104,7 +104,7 @@ export class J_ClassInfoBoxPanelHandler extends J_ClassPanelHandler
 	const ixs = _JsonDataForGeneralNouns.getFromMultiValuedField("dStrong", dStrong, true);
 	if (!ixs || 1 != ixs.length) return;
 	const rec = _JsonDataForGeneralNouns.convertIndexesToRecords(ixs)[0];
-	const title = rec.importantNames.replaceAll("/", " / ");
+	const title = rec.importantNames.replace(/\//g, " / ");
 	const content = J_Utils.resolveInfoBoxLinks(rec.summary, false);
 	this._infoBox.showPopup({ titleHtml: title, contentHtml: content, anchor: elementWhichWasClicked });
     }

@@ -353,9 +353,9 @@ class _ClassJChronologyData
     withLinks (s)
     {
 	return s
-	    .replaceAll('<jLink', '<span class="jframework-linkAsButton"')
-	    .replaceAll('jLink', 'span')
-	    .replaceAll('clickHandler', "onclick='JEventHandlers.handleLink(event)'");
+	    .replace(/<jLink/g, '<span class="jframework-linkAsButton"')
+	    .replace(/jLink/g, 'span')
+	    .replace(/clickHandler/g, "onclick='JEventHandlers.handleLink(event)'");
     }
 
 
@@ -366,7 +366,7 @@ class _ClassJChronologyData
     withoutLinks (s)
     {
 	return s.replace(/<jLink[^>]*>/g, '')
-	        .replaceAll('</jLink>', '');
+	        .replace(/<\/jLink>/g, '');
     }
 
 

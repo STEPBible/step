@@ -742,7 +742,7 @@ var SidebarView = Backbone.View.extend({
 
 	_relatedNosNotDisplayed: function(relatedNos, detailLex) {
         if (typeof relatedNos === "string")
-            relatedNos=JSON.parse(relatedNos.replaceAll("'", '"'));
+            relatedNos=JSON.parse(relatedNos.replace(/'/g, '"'));
 		var relatedNosToDisplay = [];
 		if (relatedNos) {
 			for (var i = 0; i < relatedNos.length; i++) {

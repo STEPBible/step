@@ -2961,16 +2961,26 @@ step.searchSelect = {
 		var userLang = step.userLanguageCode;
 		if (userLang === "zh_TW")
 			userLang = "zh-tw";
-		var languageNames;
-		try {
-			languageNames = new Intl.DisplayNames([userLang], {
-				type: 'language'
-			});	
-		}
-		catch (err) {
-			languageNames = new Intl.DisplayNames(["en"], {
-				type: 'language'
-			});
+		// Intl.DisplayNames is missing before Chrome 81, Firefox 86 and Safari 14.1, so it can't be assumed.
+		// Without it (or without the user's language in it) the names come from the Bible's own languageName
+		// (English), and then from the language code.
+		var languageNames = null;
+		if (typeof Intl !== "undefined" && typeof Intl.DisplayNames === "function") {
+			try {
+				languageNames = new Intl.DisplayNames([userLang], {
+					type: 'language'
+				});
+			}
+			catch (err) {
+				try {
+					languageNames = new Intl.DisplayNames(["en"], {
+						type: 'language'
+					});
+				}
+				catch (err2) {
+					languageNames = null;
+				}
+			}
 		}
 		var numOfLangs = 0;
 		var activePassageData = step.util.activePassage().get("searchTokens") || [];
@@ -2988,13 +2998,15 @@ step.searchSelect = {
 								var langName = bibleObj.originalLanguage;
 								if ((typeof langName !== "string") || (langName === "") || (langName === langCode)) {
 									try {
-										langName = languageNames.of(langCode);
+										langName = languageNames ? languageNames.of(langCode) : bibleObj.languageName;
 									}
 									catch (err) {
 										langName = bibleObj.languageName;
 									}
 									if (langName === langCode)
 										langName = bibleObj.languageName;
+									if ((typeof langName !== "string") || (langName === ""))
+										langName = langCode;
 								}
 								if (langs.indexOf(langName) == -1) {
 									numOfLangs ++;

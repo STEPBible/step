@@ -14,6 +14,20 @@ import { openSearchDialog, searchBox, submitSearch, languageTab, exactWordLink }
  */
 
 test.describe('search dialog', () => {
+  // Intl.DisplayNames is missing before Chrome 81 and Safari 14.1. The dialog names the Bible's language
+  // with it, so it must fall back (to the name the server sends) instead of failing to render.
+  test('opens in a browser without Intl.DisplayNames', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.addInitScript(() => {
+      delete (Intl as unknown as Record<string, unknown>).DisplayNames;
+    });
+    await openSearchDialog(page);
+    await expect(languageTab(page, 'English')).toBeVisible();
+    await expect(page.getByText('What you can enter:')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
   test('opens from the toolbar with the box focused and examples shown', async ({ page }) => {
     await openSearchDialog(page);
     await expect(searchBox(page)).toBeFocused();

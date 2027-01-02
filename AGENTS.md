@@ -117,6 +117,11 @@ Notes:
    records, `List.of`, text blocks, and so on. The desktop installer bundles a
    Java 8 JRE. Browser JS must be ES5: no arrow functions, `let`/`const`,
    classes or template literals. The build minifies it with YUI Compressor.
+   The build doesn't catch built-in methods that are too new, so check those
+   yourself: avoid anything missing from early 2020 browsers (Chrome 80,
+   Firefox 74, Safari 13.1), such as `replaceAll`, `.at()`, `structuredClone`
+   and `Intl.DisplayNames`. Use an older equivalent (`.replace(/x/g, …)`), or a
+   feature check with a fallback.
 5. **Performance on poor networks matters.** Many users are on slow or metered
    connections. Don't add CDN dependencies, large libraries or web fonts
    casually. Assets must ship inside the WAR, because the desktop app is offline.
